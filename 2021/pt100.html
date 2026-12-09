@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convertidor PT100 / PT1000</title>
+<meta name="description" content="Conversión entre resistencia y temperatura para sondas RTD de platino PT100 y PT1000 según IEC 60751.">
+<style>:root {
+  --bg: #0b1020;
+  --surface: rgba(255, 255, 255, 0.045);
+  --surface-2: rgba(255, 255, 255, 0.075);
+  --border: rgba(255, 255, 255, 0.10);
+  --text: #e8ecf8;
+  --muted: #9aa4c0;
+  --accent: #6ea8fe;
+  --ok: #34d399;
+  --warn: #fbbf24;
+  --bad: #f472b6;
+  --radius: 14px;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Consolas, "Liberation Mono", monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  line-height: 1.55;
+  font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+  background:
+    radial-gradient(900px 480px at 10% -12%, rgba(110, 168, 254, 0.16), transparent 62%),
+    radial-gradient(700px 460px at 92% -6%, rgba(52, 211, 153, 0.10), transparent 62%),
+    var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap { width: min(1100px, 100% - 32px); margin: 0 auto; }
+
+/* --- Cabecera y pie, mismo esquema que los proyectos anteriores ---------- */
+
+.site-head {
+  background: color-mix(in srgb, var(--accent) 7%, var(--bg));
+  border-bottom: 1px solid var(--border);
+  padding: 18px 0 15px;
+}
+.head-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
+.brand { display: flex; align-items: center; gap: 14px; }
+.brand a {
+  display: block; color: var(--text); text-decoration: none;
+  font-size: 1.5rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.05;
+}
+.brand small {
+  display: block; font-size: 0.68rem; font-weight: 400; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--muted); margin-top: 6px;
+}
+.back { font-size: 0.8rem; color: var(--muted); text-decoration: none; margin-left: auto; }
+.back:hover { color: var(--accent); text-decoration: underline; }
+/* --- Cajas de texto ------------------------------------------------------ */
+
+.intro, .nota { grid-column: 1 / -1; }
+.intro p { margin: 0; font-size: 0.95rem; line-height: 1.5; text-wrap: pretty; }
+.nota p { margin: 0; font-size: 0.78rem; color: var(--muted); text-wrap: pretty; }
+
+/* --- Rejilla ------------------------------------------------------------- */
+
+.layout {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: 18px;
+  padding: 20px 0 40px;
+  align-items: start;
+}
+@media (max-width: 880px) { .layout { grid-template-columns: 1fr; } }
+
+.panel, .card-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+.panel h2, .card-box h2 {
+  margin: 0 0 12px; font-size: 0.78rem; letter-spacing: 0.10em;
+  text-transform: uppercase; color: var(--muted); font-weight: 600;
+}
+.results { display: grid; gap: 14px; min-width: 0; }
+
+/* --- Selectores segmentados --------------------------------------------- */
+
+fieldset.seg { border: 0; padding: 0; margin: 0 0 14px; }
+fieldset.seg legend {
+  padding: 0; margin-bottom: 6px; font-size: 0.72rem;
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted);
+}
+.seg-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.seg-row label { position: relative; display: block; cursor: pointer; }
+.seg-row input {
+  position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%;
+  margin: 0; cursor: pointer;
+}
+.seg-row span {
+  display: block; text-align: center; padding: 9px 10px; font-size: 0.84rem;
+  font-weight: 600; border-radius: 10px; border: 1px solid var(--border);
+  background: rgba(0, 0, 0, 0.22); color: var(--muted); transition: 0.15s;
+}
+.seg-row label:hover span { border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+.seg-row input:checked + span {
+  color: #0b1020; background: var(--accent); border-color: var(--accent);
+}
+.seg-row input:focus-visible + span {
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}
+
+/* --- Campo de entrada ---------------------------------------------------- */
+
+.field { display: block; margin-top: 4px; }
+.field > span:first-child {
+  display: block; font-size: 0.72rem; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 6px;
+}
+.input-wrap { display: flex; align-items: stretch; }
+.input-wrap input {
+  flex: 1 1 auto; min-width: 0; width: 100%;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid var(--border); border-right: 0;
+  border-radius: 10px 0 0 10px;
+  color: var(--text); padding: 11px 12px;
+  font-family: var(--mono); font-size: 1.05rem; font-variant-numeric: tabular-nums;
+}
+.input-wrap input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.input-wrap .unit {
+  display: flex; align-items: center; padding: 0 12px;
+  border: 1px solid var(--border); border-left: 0; border-radius: 0 10px 10px 0;
+  background: var(--surface-2); color: var(--muted);
+  font-family: var(--mono); font-size: 0.9rem;
+}
+
+.hint { font-size: 0.72rem; color: var(--muted); margin: 8px 0 0; }
+.hint code, details code {
+  font-family: var(--mono); font-size: 0.74rem;
+  background: rgba(255, 255, 255, 0.06); padding: 1px 5px; border-radius: 5px;
+}
+
+.quick { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; align-items: center; }
+.quick-label { font-size: 0.72rem; color: var(--muted); }
+.chip {
+  font: inherit; font-size: 0.72rem; font-weight: 600; cursor: pointer;
+  padding: 4px 9px; border-radius: 999px;
+  color: var(--muted); background: transparent;
+  border: 1px solid var(--border); font-family: var(--mono);
+}
+.chip:hover { color: var(--text); border-color: var(--accent); }
+.chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* --- Aviso de rango ------------------------------------------------------ */
+
+.alert {
+  display: flex; gap: 10px; font-size: 0.86rem;
+  padding: 12px 14px; border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--warn) 45%, transparent);
+  background: color-mix(in srgb, var(--warn) 9%, transparent);
+}
+.alert[hidden] { display: none; }
+.alert[data-code="input"] {
+  border-color: color-mix(in srgb, var(--bad) 45%, transparent);
+  background: color-mix(in srgb, var(--bad) 9%, transparent);
+}
+.alert::before {
+  content: "!";
+  font-family: var(--mono); font-weight: 700; color: var(--warn);
+}
+.alert[data-code="input"]::before { color: var(--bad); }
+
+/* --- Resultado ----------------------------------------------------------- */
+
+.out {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 18px 16px;
+  text-align: center;
+}
+.out.invalid { border-color: color-mix(in srgb, var(--warn) 35%, transparent); }
+.out-kicker {
+  margin: 0; font-size: 0.72rem; letter-spacing: 0.09em;
+  text-transform: uppercase; color: var(--muted);
+}
+.out-main {
+  margin: 4px 0 6px; display: flex; align-items: baseline; gap: 8px;
+  flex-wrap: wrap; justify-content: center;
+}
+.out-main .num {
+  font-family: var(--mono); font-size: clamp(1.8rem, 6vw, 2.9rem);
+  font-weight: 600; letter-spacing: -0.03em; line-height: 1.1;
+  font-variant-numeric: tabular-nums; color: var(--text);
+}
+.out-unit {
+  font-family: var(--mono);
+  font-size: clamp(1.8rem, 6vw, 2.9rem);
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--accent);
+}
+.out-sub { margin: 0; font-size: 0.86rem; color: var(--muted); }
+.out-sub b { color: var(--text); font-family: var(--mono); font-weight: 600; }
+
+/* --- Tablas -------------------------------------------------------------- */
+
+table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+caption { text-align: left; }
+th, td { padding: 7px 8px; border-bottom: 1px solid var(--border); text-align: right; }
+th:first-child, td:first-child { text-align: left; }
+thead th {
+  font-size: 0.68rem; letter-spacing: 0.07em; text-transform: uppercase;
+  color: var(--muted); font-weight: 600;
+}
+tbody th { font-weight: 600; }
+td.num, th.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+tr.na { color: color-mix(in srgb, var(--muted) 65%, transparent); }
+tr.na td.num { text-decoration: line-through; text-decoration-thickness: 1px; }
+
+#points .col-sensor { color: var(--muted); }
+#points .col-sensor.active { color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); }
+#points th.col-sensor.active { color: var(--accent); }
+.table-wrap { overflow-x: auto; }
+
+/* --- Varios -------------------------------------------------------------- */
+
+details { margin-top: 0; font-size: 0.84rem; color: var(--muted); }
+details summary { cursor: pointer; color: var(--text); font-weight: 600; }
+details summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+details p { margin: 8px 0; }
+details ul { margin: 8px 0; padding-left: 20px; }
+details li { margin: 3px 0; }
+
+.empty { margin: 0; font-size: 0.82rem; color: var(--muted); }
+
+.site-foot {
+  border-top: 1px solid var(--border);
+  padding: 18px 0 30px;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+.foot-inner { display: flex; flex-wrap: wrap; gap: 10px 20px; justify-content: space-between; align-items: center; }
+.foot-inner a { color: var(--muted); text-decoration: none; }
+.foot-inner a:hover { color: var(--accent); text-decoration: underline; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <div class="brand">
+      <a href="./">Convertidor PT100 / PT1000<small>Resistencia ↔ temperatura</small></a>
+    </div>
+    <a class="back" href="https://espadaser.github.io/">← Project index</a>
+  </div>
+</header>
+
+<main class="wrap layout" id="calculadora">
+
+  <section class="card-box intro">
+    <p>Conversión directa e inversa para sondas de platino de 100 Ω y 1 kΩ, en el rango de −200 °C a +850 °C.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="titulo-entrada">
+    <h2 id="titulo-entrada">Entrada</h2>
+
+    <fieldset class="seg">
+      <legend>Sensor</legend>
+      <div class="seg-row">
+        <label><input type="radio" name="sensor" value="pt100" checked><span>PT100 · 100 Ω</span></label>
+        <label><input type="radio" name="sensor" value="pt1000"><span>PT1000 · 1 kΩ</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="seg">
+      <legend>Conversión</legend>
+      <div class="seg-row">
+        <label><input type="radio" name="mode" value="r2t" checked><span>R → T</span></label>
+        <label><input type="radio" name="mode" value="t2r"><span>T → R</span></label>
+      </div>
+    </fieldset>
+
+    <label class="field" for="input">
+      <span id="input-label">Resistencia</span>
+      <span class="input-wrap">
+        <input id="input" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"
+               enterkeyhint="done" value="100,000" aria-describedby="input-hint">
+        <span class="unit" id="input-unit" aria-hidden="true">Ω</span>
+      </span>
+    </label>
+    <p class="hint" id="input-hint">De 18,520 Ω a 390,481 Ω. Acepta coma o punto decimal.</p>
+
+    <div class="quick" id="quick"></div>
+  </section>
+
+  <section class="results" aria-label="Resultado">
+    <div class="alert" id="warning" role="alert" hidden></div>
+
+    <div class="out" id="out" aria-live="polite" aria-atomic="true"></div>
+
+    <div class="card-box" id="tolerancias">
+      <h2>Tolerancias IEC 60751</h2>
+      <div id="tol"><p class="empty">Calculando…</p></div>
+    </div>
+
+    <div class="card-box" id="puntos">
+      <h2>Puntos notables</h2>
+      <div class="table-wrap">
+        <table id="points"></table>
+      </div>
+      <p class="hint">Valores de referencia de la norma, redondeados a 3 decimales. La columna del sensor activo aparece resaltada.</p>
+    </div>
+
+    <details class="card-box" id="metodo">
+      <summary>Cómo se calcula</summary>
+      <p>Coeficientes de la IEC 60751: <code>A = 3,9083e-3</code>, <code>B = −5,775e-7</code> y <code>C = −4,183e-12</code>, con <code>R0 = 100 Ω</code> (PT100) o <code>1000 Ω</code> (PT1000).</p>
+      <p>Tramo positivo, <code>0 ≤ T ≤ 850 °C</code>: <code>R(T) = R0 · (1 + A·T + B·T²)</code>.</p>
+      <p>Tramo negativo, <code>−200 ≤ T &lt; 0 °C</code>: <code>R(T) = R0 · (1 + A·T + B·T² + C·(T−100)·T³)</code>.</p>
+      <p>La inversa usa la forma cerrada de la parábola para <code>T ≥ 0</code> y bisección sobre <code>R(T) − R = 0</code> para el tramo negativo, con precisión mejor que 1e-9 °C.</p>
+      <ul>
+        <li>No modela autocalentamiento, ni cableado a 2/3/4 hilos, ni la clase real del sensor.</li>
+        <li>Fuera de −200…+850 °C no se calcula nada: la norma no cubre ese rango.</li>
+        <li>La clase C se declara solo hasta ±600 °C; AA, A y B hasta +850 °C.</li>
+      </ul>
+    </details>
+  </section>
+
+  <section class="card-box nota">
+    <p>La estructura web ha sido generada con apoyo de IA, pero las ecuaciones y el motor de cálculo original para la conversión temperatura-resistencia en sensores PT100 y PT1000 son de implementación propia.</p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-inner">
+      <span>Convertidor PT100 / PT1000 @ 2021</span>
+      <a href="https://espadaser.github.io/">← Project index</a>
+    </div>
+  </div>
+</footer>
+
+<script>(()=>{var C=.0039083,g=-5775e-10,R=-4183e-15,u=-200,c=850,L={pt100:{id:"pt100",label:"PT100",r0:100,decimals:3},pt1000:{id:"pt1000",label:"PT1000",r0:1e3,decimals:3}},T=[{t:-200,pt100:18.52,pt1000:185.201},{t:-100,pt100:60.256,pt1000:602.558},{t:0,pt100:100,pt1000:1e3},{t:50,pt100:119.397,pt1000:1193.971},{t:100,pt100:138.506,pt1000:1385.055},{t:200,pt100:175.856,pt1000:1758.56},{t:400,pt100:247.092,pt1000:2470.92}],M={AA:{id:"AA",a:.1,b:.0017,tMax:c},A:{id:"A",a:.15,b:.002,tMax:c},B:{id:"B",a:.3,b:.005,tMax:c},C:{id:"C",a:.6,b:.01,tMax:600}};function m(t="pt100"){if(typeof t=="string"){let e=L[t.toLowerCase()];if(!e)throw new Error(`Sensor desconocido: ${t}`);return e}if(typeof t=="number"&&Number.isFinite(t)&&t>0)return{id:"custom",label:"RTD",r0:t,decimals:3};if(t&&Number.isFinite(t.r0)&&t.r0>0)return t;throw new Error("Sensor no v\xE1lido")}function $(t,e="pt100"){let{r0:a}=m(e);if(!Number.isFinite(t))return NaN;let n=t*t,r=1+C*t+g*n;return t>=0?a*r:a*(r+R*(t-100)*n*t)}function S(t,e="pt100"){let a=m(e);if(!Number.isFinite(t)||t<=0)return NaN;let n=t/a.r0;if(n>=1){let r=C*C-4*g*(1-n);if(r<0)return NaN;let o=(-C+Math.sqrt(r))/(2*g);return Math.abs(o)<1e-12?0:o}return A(t,a.r0)}function A(t,e){let a=u,n=0;for(let r=0;r<200;r++){let o=(a+n)/2;if($(o,e)<t?a=o:n=o,n-a<1e-12)break}return(a+n)/2}function f(t="pt100"){let e=m(t);return{min:$(u,e),max:$(c,e),r0:e.r0}}function P(t){return Number.isFinite(t)&&t>=u&&t<=c}function w(t,e="pt100"){if(!Number.isFinite(t))return!1;let a=m(e),{min:n,max:r}=f(a),o=.5*10**-a.decimals;return t>=n-o&&t<=r+o}function O(t,e){let a=M[String(t).toUpperCase()];if(!a)throw new Error(`Clase desconocida: ${t}`);return Number.isFinite(e)?a.a+a.b*Math.abs(e):NaN}function y(t){return Object.values(M).map(e=>{let a=O(e.id,t);return{id:e.id,tolerance:a,min:t-a,max:t+a,applies:Number.isFinite(t)&&t>=-e.tMax&&t<=e.tMax}})}function q(t){if(typeof t=="number")return Number.isFinite(t)?t:NaN;let e=String(t??"").trim().replace(/[\s\u00a0\u202f]/g,"").replace(/(ohmios|ohm|Ω|°C|ºC|celsius)/gi,"");if(!e)return NaN;if(e.includes(",")&&e.includes(".")?e.lastIndexOf(",")>e.lastIndexOf(".")?e=e.replace(/\./g,"").replace(",","."):e=e.replace(/,/g,""):e.includes(",")&&(e=e.replace(",",".")),!/^[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(e))return NaN;let a=Number(e);return Number.isFinite(a)?a:NaN}function h(t,e=3){if(!Number.isFinite(t))return"\u2014";let a=Number(t.toPrecision(12)),n=Math.abs(a).toFixed(e),[r,o]=n.split("."),l=r.replace(/\B(?=(\d{3})+(?!\d))/g,".");return`${a<0&&!/^0(\.0+)?$/.test(n)?"-":""}${l}${e>0?`,${o}`:""}`}function i(t){return h(t,3)}function p(t,e="pt100"){return h(t,m(e).decimals)}function d(t,e="pt100"){return`${p(t,e)} \u03A9`}function F(t,e,a="pt100"){let n=m(a),r={sensor:n.id,mode:t},o=typeof e=="number"?e:q(e);if(!Number.isFinite(o))return{...r,ok:!1,code:"input",message:"Introduce un n\xFAmero: se acepta coma o punto decimal (por ejemplo 100,5)."};if(t==="t2r")return P(o)?{...r,ok:!0,temperature:o,resistance:$(o,n),tolerances:y(o)}:{...r,ok:!1,code:"range",limits:{temperature:[u,c]},message:`Fuera de rango: el ${n.label} est\xE1 especificado entre ${i(u)} \xB0C y +${i(c)} \xB0C.`};if(t==="r2t"){if(!w(o,n)){let{min:b,max:E}=f(n);return{...r,ok:!1,code:"range",limits:{resistance:[b,E]},message:`Fuera de rango: el ${n.label} admite de ${d(b,n)} a ${d(E,n)} (${i(u)} \xB0C a +${i(c)} \xB0C).`}}let l=Math.min(c,Math.max(u,S(o,n)));return{...r,ok:!0,temperature:l,resistance:$(l,n),tolerances:y(l)}}throw new Error(`Modo desconocido: ${t}`)}var s=t=>document.querySelector(t),N=t=>Array.from(document.querySelectorAll(t)),_={r2t:"\u03A9",t2r:"\xB0C"};function k(){return s('input[name="sensor"]:checked').value}function v(){return s('input[name="mode"]:checked').value}function H(t,e){let a=e==="t2r";if(s("#input-label").textContent=a?"Temperatura":"Resistencia",s("#input-unit").textContent=_[e],s("#input").placeholder=a?"0,000":p(f(t).r0,t),a)s("#input-hint").textContent=`De ${i(u)} \xB0C a +${i(c)} \xB0C. Acepta coma o punto decimal (0,5 y 0.5 valen lo mismo).`;else{let{min:n,max:r}=f(t);s("#input-hint").textContent=`De ${d(n,t)} a ${d(r,t)}. Acepta coma o punto decimal y separador de millares.`}for(let n of N("#points .col-sensor"))n.classList.toggle("active",n.dataset.sensor===t);for(let n of N("#points th.col-sensor"))n.classList.toggle("active",n.dataset.sensor===t);j(t,e)}var I=[-100,0,100];function j(t,e){let a=`${t}:${e}`;if(s("#quick").dataset.key===a)return;s("#quick").dataset.key=a;let n=I.map(r=>{let o=e==="t2r"?r:T.find(b=>b.t===r)[t],l=e==="t2r"?`${h(r,0)} \xB0C`:d(o,t);return`<button type="button" class="chip" data-value="${o}">${l}</button>`});s("#quick").innerHTML=`<span class="quick-label">Ejemplos:</span>${n.join("")}`}function B(t,e){let a=s("#out"),n=s("#warning"),r=s("#tol");if(!t.ok){a.classList.add("invalid"),n.hidden=!1,n.dataset.code=t.code,n.textContent=t.message,a.innerHTML=`
+      <p class="out-kicker">${t.code==="range"?"Entrada fuera de rango":"Entrada no v\xE1lida"}</p>
+      <p class="out-main">\u2014</p>
+      <p class="out-sub">No se calcula nada fuera del rango normativo del sensor.</p>`,r.innerHTML='<p class="empty">Sin tolerancias: no hay temperatura calculada.</p>';return}n.hidden=!0,a.classList.remove("invalid");let o=e==="t2r"?{value:p(t.resistance,t.sensor),unit:"\u03A9",kicker:"Resistencia"}:{value:i(t.temperature),unit:"\xB0C",kicker:"Temperatura"};a.innerHTML=`
+    <p class="out-kicker">${o.kicker} \xB7 ${t.sensor.toUpperCase()}</p>
+    <p class="out-main"><span class="num">${o.value}</span><span class="out-unit">${o.unit}</span></p>`,D(t,r)}function D(t,e){let a=t.tolerances.map(n=>`
+      <tr class="${n.applies?"":"na"}">
+        <th scope="row">${n.id}</th>
+        <td class="num">\xB1 ${h(n.tolerance,3)} \xB0C</td>
+        <td class="num">${i(n.min).replace(/-/g,"\u2212")} \u2026 ${i(n.max).replace(/-/g,"\u2212")} \xB0C</td>
+      </tr>`).join("");e.innerHTML=`
+    <table class="tol">
+      <caption class="sr-only">Tolerancias IEC 60751 para ${i(t.temperature)} \xB0C</caption>
+      <thead>
+        <tr><th scope="col">Clase</th><th scope="col">Tolerancia</th><th scope="col">Banda de temperatura</th></tr>
+      </thead>
+      <tbody>${a}</tbody>
+    </table>
+    <p class="hint">\xB1(a + b\xB7|T|) seg\xFAn la clase. La clase C solo est\xE1 especificada hasta \xB1600 \xB0C; las filas atenuadas quedan fuera de su alcance.</p>`}function U(){let t=T.map(e=>`
+      <tr>
+        <th scope="row" class="num">${h(e.t,0)}</th>
+        <td class="num col-sensor" data-sensor="pt100">${p(e.pt100,"pt100")}</td>
+        <td class="num col-sensor" data-sensor="pt1000">${p(e.pt1000,"pt1000")}</td>
+      </tr>`).join("");s("#points").innerHTML=`
+    <caption class="sr-only">Puntos notables de resistencia y temperatura (IEC 60751)</caption>
+    <thead>
+      <tr>
+        <th scope="col">T (\xB0C)</th>
+        <th scope="col" class="col-sensor" data-sensor="pt100">PT100 (\u03A9)</th>
+        <th scope="col" class="col-sensor" data-sensor="pt1000">PT1000 (\u03A9)</th>
+      </tr>
+    </thead>
+    <tbody>${t}</tbody>`}function x(){let t=k(),e=v();H(t,e),B(F(e,s("#input").value,t),e)}function X(){U(),N('input[name="sensor"]').forEach(t=>t.addEventListener("change",x)),N('input[name="mode"]').forEach(t=>t.addEventListener("change",()=>{let e=v(),a=k();s("#input").value=e==="t2r"?i(0):p(f(a).r0,a),x()})),s("#input").addEventListener("input",x),s("#quick").addEventListener("click",t=>{let e=t.target.closest("button.chip");if(!e)return;let a=v(),n=Number(e.dataset.value);s("#input").value=a==="t2r"?i(n):p(n,k()),x(),s("#input").focus()}),s("#input").value=p(100,"pt100"),x()}X();})();
+</script>
+</body>
+</html>

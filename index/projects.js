@@ -15,6 +15,17 @@
    ============================================================ */
 const PROJECTS = [
   {
+    title: "Convertidor PT100 / PT1000",
+    year: 2021,
+    category: "Instrumentación",
+    scope: "Personal",
+    description: "Conversión resistencia ↔ temperatura para sondas PT100 y PT1000 según IEC 60751, con tolerancias por clase y corrección de banda.",
+    icon: "signal",
+    tags: ["RTD", "IEC 60751"],
+    link: "2021/pt100.html",
+    color: "#7dd3fc"
+  },
+  {
     title: "SwissKitePower",
     year: 2013,
     category: "Energía",

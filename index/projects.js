@@ -15,6 +15,17 @@
    ============================================================ */
 const PROJECTS = [
   {
+    title: "Analizador de curvas I-V",
+    year: 2024,
+    category: "Energía",
+    scope: "Personal",
+    description: "Análisis de curvas I-V fotovoltaicas en el navegador: métricas, corrección a STC, comparativa nominal y detección de escalones.",
+    icon: "sun",
+    tags: ["Fotovoltaica", "Curvas I-V", "STC"],
+    link: "2024/analizadoriv.html",
+    color: "#34d399"
+  },
+  {
     title: "Convertidor PT100 / PT1000",
     year: 2021,
     category: "Instrumentación",

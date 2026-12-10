@@ -1,0 +1,118 @@
+/* ============================================================
+   PROJECTS (EN) · edit this file to add/remove cards
+   ============================================================ */
+const PROJECTS = [
+  {
+    title: "Intersolar Europe 2024",
+    year: 2024,
+    category: "Energy",
+    scope: "Professional",
+    description: "Attending Munich with our own booth alongside Entec Solar and Qualifying PhotoVoltaics (QPV), showcasing PV field instrumentation and PVET analytics.",
+    icon: "sun",
+    tags: ["Intersolar", "Entec Solar", "QPV"],
+    link: "2024/intersolar.html",
+    color: "#fbbf24"
+  },
+  {
+    title: "I-V Curve Analyzer",
+    year: 2024,
+    category: "Energy",
+    scope: "Personal",
+    description: "In-browser PV I-V curve analysis: electrical metrics, STC correction, nominal comparison, and step detection.",
+    icon: "sun",
+    tags: ["Photovoltaics", "I-V Curves", "STC"],
+    link: "2024/analizadoriv.html",
+    color: "#34d399"
+  },
+  {
+    title: "PT100 / PT1000 Converter",
+    year: 2021,
+    category: "Instrumentation",
+    scope: "Personal",
+    description: "Resistance ↔ temperature conversion for PT100 and PT1000 probes per IEC 60751, with tolerance classes and temperature bands.",
+    icon: "signal",
+    tags: ["RTD", "IEC 60751"],
+    link: "2021/pt100.html",
+    color: "#7dd3fc"
+  },
+  {
+    title: "SwissKitePower",
+    year: 2013,
+    category: "Energy",
+    scope: "Professional",
+    description: "Collaborative R&D project harnessing high-altitude wind energy through autonomous kites.",
+    icon: "kite",
+    iconSrc: "../2013/images/skp-logo.svg",
+    tags: ["Wind", "R&D"],
+    link: "2013/index.html",
+    color: "#38bdf8"
+  },
+  {
+    title: "PV Analyzer",
+    year: 2015,
+    category: "Energy",
+    scope: "Professional",
+    description: "Electrical testing solution to verify and diagnose the performance of photovoltaic arrays.",
+    icon: "sun",
+    tags: ["Photovoltaics", "Diagnostics"],
+    link: "2015/index.html",
+    color: "#fbbf24"
+  },
+  {
+    title: "Time Domain Reflectometer",
+    year: 2016,
+    category: "Instrumentation",
+    scope: "Professional",
+    description: "Prototype for measuring cable length using time-domain reflectometry.",
+    icon: "signal",
+    tags: ["Instrumentation", "Prototype"],
+    link: null,
+    color: "#a78bfa"
+  },
+  {
+    title: "QS Software",
+    year: 2017,
+    category: "Software",
+    scope: "Professional",
+    description: "Engineering software for analyzing reports generated with SmartPlant3D.",
+    icon: "grid",
+    tags: ["Engineering", "Automation"],
+    link: null,
+    color: "#34d399"
+  },
+  {
+    title: "Multiplication Bingo",
+    year: 2025,
+    category: "Education",
+    scope: "Personal",
+    description: "Interactive bingo game to practice multiplication tables in a fun way.",
+    icon: "dice",
+    tags: ["Education", "Interactive"],
+    link: "personal/bingo100.html",
+    color: "#f472b6"
+  },
+  {
+    title: "Bingo Speaker",
+    year: 2025,
+    category: "Education",
+    scope: "Personal",
+    description: "Voice companion that announces called numbers during a 90-ball bingo game.",
+    icon: "volume",
+    tags: ["Speech", "Bingo"],
+    link: "personal/bingospeaker.html",
+    color: "#fb923c"
+  },
+  {
+    title: "Bingo Card Generator",
+    year: 2025,
+    category: "Tools",
+    scope: "Personal",
+    description: "Generates 90-ball bingo cards ready to play, print, or share.",
+    icon: "cards",
+    tags: ["Bingo", "Generator"],
+    link: "personal/cartonbingo.html",
+    color: "#22d3ee"
+  }
+];
+
+const BASE = '';

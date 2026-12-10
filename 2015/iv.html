@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="PV Analyzer I-V Curve Tracer · project documentation, 2015.">
-<title>PV Analyzer · I-V Curve Tracer</title>
+<meta name="description" content="PV Analyzer · trazador de curvas I-V fotovoltaicas, documentación del proyecto 2015.">
+<title>PV Analyzer · Trazador de curvas I-V</title>
 <link href="style.css" rel="stylesheet">
 </head>
 <body>
@@ -13,87 +13,91 @@
   <div class="wrap head-inner">
     <div class="brand">
       <img class="brand-mark" src="images/pv-logo.svg" alt="">
-      <a href="index.html">PV Analyzer<small>I-V Curve Tracer</small></a>
+      <a href="index.html">PV Analyzer<small>Trazador de curvas I-V</small></a>
     </div>
-    <a class="back" href="https://espadaser.github.io/">← Project index</a>
+    <div class="head-actions">
+      <nav class="lang-switch" aria-label="Idioma">
+        <a href="iv.html" class="active" aria-current="page">ES</a>
+        <a href="../en/2015/iv.html" lang="en" hreflang="en">EN</a>
+      </nav>
+      <a class="back" href="../index.html">← Índice de proyectos</a>
+    </div>
     <nav class="nav" aria-label="Proyecto">
-      <a href="index.html">Home</a>
-      <a href="objective.html">Objective</a>
-      <a href="pv.html">PV Reference</a>
-      <a href="iv.html" class="active">I-V Curve Tracer</a>
-      <a href="future.html">Future</a>
-      <a href="contact.html">Contact</a>
+      <a href="index.html">Inicio</a>
+      <a href="objective.html">Objetivo</a>
+      <a href="pv.html">Referencia FV</a>
+      <a href="iv.html" class="active">Trazador I-V</a>
+      <a href="future.html">Futuro</a>
+      <a href="contact.html">Contacto</a>
     </nav>
   </div>
 </header>
 <main class="wrap">
   <div class="banner-grid">
-    <div class="banner-item"><img src="images/img1.png" alt="PV Analyzer screen"></div>
-    <div class="banner-item"><img src="images/img2.png" alt="PV Analyzer screen"></div>
-    <div class="banner-item"><img src="images/img3.png" alt="PV Analyzer screen"></div>
+    <div class="banner-item"><img src="images/img1.png" alt="Pantalla de PV Analyzer"></div>
+    <div class="banner-item"><img src="images/img2.png" alt="Pantalla de PV Analyzer"></div>
+    <div class="banner-item"><img src="images/img3.png" alt="Pantalla de PV Analyzer"></div>
   </div>
   <div class="card">
-<h2>The I-V Curve Tracer</h2>
-					<p>This device is the main element of the system as it is the one that actually performs the measurements in the desired panel, makes the calculations required to extrapolate the curve to STC conditions and stores the data. But it's not limited to that. The tracer uses a capacitive load to measure the current and voltage of a desired PV module to plot its I-V curve. </p>
+    <h2>El trazador de curvas I-V</h2>
+    <p>Este equipo constituye el elemento principal del sistema, ya que realiza las mediciones directamente sobre el módulo fotovoltaico, ejecuta los cálculos de extrapolación a condiciones STC y almacena los datos. Para ello utiliza una carga capacitiva que barre la tensión y la corriente del módulo hasta trazar su curva característica I-V.</p>
 
-					<h3>Functional requirements</h3>
-					<p>As with the PV reference, I had to establish the minimum functional requirements the device had to meet. The proposed device must:</p>
-					<ul>
-						<li>Support a maximum voltage of 100 V. This limits the Voc of the PV modules that can be measured, and it's a critical factor when sizing the capacitive load.</li>
-						<li>Support a maximum current of 10 A. This limits the Isc of the PV modules that can be measured and it's a critical factor when sizing the components of the power circuit, such as the fuses.</li>
-						<li>Measure the open-circuit voltage value of the desired PV module.</li>
-						<li>Measure the short-circuit current value of the desired PV module. </li>
-						<li>Be able to receive the incoming data of the PV reference sensor. As explained, the PV reference sends the data using radio signals. This is done using a wireless shield. </li>
-						<li>Be able to make calculations of the extrapolation of the I-V curve. </li>
-						<li>Be an autonomous device, with its own power source. </li>
-						<li>Be able to store all the data measured, as well as the calculated values. This is done with an SD card. </li>
-						<li>Be able to log the time and date of the measurements. This is done with a real-time clock. </li>
-						<li>Minimize the energy consumption, to increase the lifetime. </li>
-						<li>Provide accurate, precise and repeatable measurement results. </li>
-						<li>Be small in size.</li>
-						<li>Be light in weight.</li>
-						<li>Be low in cost.</li>
-						<li>Be safe to use. In the PV reference the magnitudes used were really low so there is no risk, but in this case 100 V and 10 A can be dangerous. This affects the insulation of the components.</li>
-						<li>Include the entire required elements in an enclosure that protects them from the environment and possible accidents.</li>
-					</ul>
-					<p>Although it was not initially a requirement, soon after development started I realized that the addition of a touch screen as a display and input device was really an important feature. As a result it was finally added to the device. This is important to understand some of the decisions made and its consequences because for example the addition of the display is a huge increase in the power consumption of the whole device. </p>
-						
-					<h3>Hardware components</h3>
-					<p>This section of the document aims to list and describe the elements used in the design of the I-V curve tracer. The components used are:</p>
-					<ul>
-						<li>A calibrated shunt resistor. Required to turn the short-circuit current of the PV module into a voltage difference signal that can be measured on the Arduino ADC. In this case the relation of the shunt resistor was 10 A = 60 mV.</li>
-						<li>An Arduino Due board.</li>
-						<li>A small PCB compatible with the Arduino board. This PCB is used to hold some of the signal circuits like the voltage divider of the PV module, the instrumentation amplifier for the current of the PV module, an auxiliary voltage divider to measure the voltage of the capacitors, and PCB connectors required for wiring. </li>
-						<li>Two small customized prototype boards for wiring the RTC to the SPI bus.</li>
-						<li>An Arduino-compatible wireless shield. Used to receive the measurements from the PV reference sensor using radio signals under the ZigBee protocol. It includes an XBee antenna. </li>
-						<li>An adapter PCB for the TFT LCD touchscreen for the Arduino Due board. The TFT LCD touchscreen, with an SD card slot.</li>
-						<li>A lithium-ion battery, used as the main power supply for all of the electronics. It uses 12 V and has a rated capacity of 4800 mAh. It is exactly the same model as the battery used in the PV reference sensor and the capacity test showed a similar value of 3200 mAh. It also includes its own charging device. </li>
-						<li>An external SD card storage device.</li>
-						<li>An accurate real-time clock (DS3231).</li>
-						<li>A capacitive load, made out of two capacitors EPCOS SIKOREL 100 V, 4700 µF, in parallel configuration.</li>
-						<li>A large power-circuit PCB that holds the three main power circuits and their signal circuits. This includes the discharge circuit, the negative pre-charge circuit, the measurement circuit, and all the logic used to activate them. </li>
-						<li>Two external 47 Ω resistors, used to dissipate the energy of the capacitive load under the discharge circuit with its proper heat sinks.</li>
-						<li>A battery holder, to keep the two batteries used for the negative pre-charge fixed. </li>
-						<li>An on-off switch, a push button, wires, connectors, banana plugs.</li>
-					</ul>
-					<p>After the good results and capabilities of the Arduino UNO in the PV reference sensor, I decided to go one step further by adding a TFT LCD touchscreen to the I-V curve tracer. One of the implications of introducing this element was the requirement of a more powerful board such as the Arduino Mega or the Arduino Due. In the end I chose the Arduino Due because its ADC has 12 bits of resolution, instead of the 10 bits of the Mega.</p>
-					
-					<div class="gallery">
-						<img src="images/iv1.jpg" alt="Capacitive load front" >
-						<img src="images/iv2.jpg" alt="Capacitive load inside" >
-					</div>
-				</div>
+    <h3>Requisitos funcionales</h3>
+    <p>Al igual que con el sensor de referencia, se definieron los requisitos mínimos del trazador:</p>
+    <ul>
+      <li>Soportar una tensión máxima de 100 V, lo que fija el límite de Voc medible y condiciona el dimensionado de la carga capacitiva.</li>
+      <li>Soportar una corriente máxima de 10 A, que acota la Isc admisible y dimensiona las protecciones y el circuito de potencia, incluidos los fusibles.</li>
+      <li>Medir la tensión en circuito abierto (Voc) del módulo ensayado.</li>
+      <li>Medir la corriente de cortocircuito (Isc) del módulo ensayado.</li>
+      <li>Recibir por radiofrecuencia mediante shield inalámbrico los datos enviados por el sensor de referencia FV.</li>
+      <li>Calcular la extrapolación de la curva I-V a condiciones estándar.</li>
+      <li>Ser un dispositivo autónomo con fuente de alimentación propia.</li>
+      <li>Almacenar todas las medidas y resultados calculados en tarjeta SD.</li>
+      <li>Registrar fecha y hora de cada medida mediante reloj en tiempo real (RTC).</li>
+      <li>Minimizar el consumo energético para maximizar la autonomía.</li>
+      <li>Ofrecer medidas precisas, exactas y repetibles.</li>
+      <li>Ser compacto, ligero y de bajo coste.</li>
+      <li>Garantizar un uso seguro: a diferencia de las bajas magnitudes de la referencia, manejar 100 V y 10 A exige un aislamiento adecuado de los componentes.</li>
+      <li>Integrar todo el conjunto en una envolvente protectora frente al entorno y accidentes.</li>
+    </ul>
+    <p>Aunque inicialmente no era un requisito obligatorio, pronto se evidenció el enorme valor añadido de incorporar una pantalla táctil como interfaz de visualización y control. Su inclusión condicionó decisiones posteriores, especialmente en consumo energético, al ser la pantalla el elemento de mayor demanda eléctrica del equipo.</p>
+
+    <h3>Componentes de hardware</h3>
+    <p>Los componentes empleados en el diseño del trazador de curvas I-V son:</p>
+    <ul>
+      <li>Una resistencia shunt calibrada (10 A = 60 mV) para convertir la corriente del módulo en una señal de tensión medible por el ADC de Arduino.</li>
+      <li>Una placa Arduino Due.</li>
+      <li>Una pequeña PCB auxiliar compatible con Arduino para los circuitos de señal: divisor de tensión del módulo FV, amplificador de instrumentación de corriente, divisor auxiliar para medir la tensión en los condensadores y conectores de cableado.</li>
+      <li>Dos placas prototipo para conectar el reloj en tiempo real (RTC) al bus SPI.</li>
+      <li>Un shield inalámbrico compatible con Arduino con antena XBee para recibir las lecturas ZigBee del sensor de referencia.</li>
+      <li>Una placa adaptadora y pantalla táctil TFT LCD con ranura para tarjeta SD sobre Arduino Due.</li>
+      <li>Una batería de ion-litio de 12 V y 4800 mAh nominales (3200 mAh reales medidos), idéntica a la del sensor de referencia, con su cargador.</li>
+      <li>Almacenamiento externo mediante tarjeta SD.</li>
+      <li>Un reloj en tiempo real de alta precisión (DS3231).</li>
+      <li>Una carga capacitiva formada por dos condensadores EPCOS SIKOREL de 100 V y 4700 µF conectados en paralelo.</li>
+      <li>Una placa PCB de potencia de gran tamaño que aloja los tres circuitos principales y su lógica de control: circuito de descarga, circuito de precarga negativa y circuito de medida.</li>
+      <li>Dos resistencias externas de 47 Ω con sus disipadores para disipar la energía de la carga capacitiva durante la descarga.</li>
+      <li>Un portapilas para alojar las dos baterías empleadas en la precarga negativa.</li>
+      <li>Interruptor, pulsador, cableado, conectores y bornas tipo banana.</li>
+    </ul>
+    <p>Tras los buenos resultados obtenidos con Arduino UNO en el sensor de referencia, la incorporación de la pantalla táctil TFT LCD obligó a dar el salto a una placa más potente como Arduino Mega o Arduino Due. Finalmente se eligió Arduino Due porque su conversor analógico-digital ofrece 12 bits de resolución frente a los 10 bits de la Mega.</p>
+
+    <div class="gallery">
+      <img src="images/iv1.jpg" alt="Vista frontal de la carga capacitiva">
+      <img src="images/iv2.jpg" alt="Interior del trazador de curvas I-V">
+    </div>
+  </div>
 
   <div class="panel logos-grid">
-      <a href="http://www.ies.upm.es"><img src="images/upm.png" alt="Institution logo"></a>
-      <a href="http://www.arduino.cc"><img src="images/arduino.png" alt="Institution logo"></a>
-      <a href="http://www.uc3m.es"><img src="images/uc3m.png" alt="Institution logo"></a>
+    <a href="http://www.ies.upm.es"><img src="images/upm.png" alt="Logo IES-UPM"></a>
+    <a href="http://www.arduino.cc"><img src="images/arduino.png" alt="Logo Arduino"></a>
+    <a href="http://www.uc3m.es"><img src="images/uc3m.png" alt="Logo UC3M"></a>
   </div>
 </main>
 <footer class="site-foot">
   <div class="wrap foot-inner">
     <span>PV Analyzer @ 2015</span>
-    <a href="https://espadaser.github.io/">← Project index</a>
+    <a href="../index.html">← Índice de proyectos</a>
   </div>
 </footer>
 </div>

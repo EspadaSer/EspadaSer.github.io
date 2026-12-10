@@ -36,7 +36,12 @@
   .avatar{width:64px;height:64px;border-radius:50%;object-fit:cover;border:1px solid var(--border)}
   .masthead h1{font-size:1.28rem;letter-spacing:-.02em;margin:0 0 4px;font-weight:650;text-wrap:balance}
   .masthead p{margin:0;color:var(--muted);font-size:.84rem;max-width:80ch;text-wrap:pretty}
-  .links{display:flex;gap:10px;align-items:center;justify-self:end}
+  .links{display:flex;gap:10px;align-items:center}
+  .head-actions{display:flex;align-items:center;gap:14px;justify-self:end}
+  .lang-switch{display:inline-flex;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:3px;gap:2px}
+  .lang-switch a{font-size:.74rem;font-weight:700;letter-spacing:.04em;text-decoration:none;color:var(--muted);padding:4px 9px;border-radius:999px;line-height:1.2;transition:color .18s,background .18s}
+  .lang-switch a:hover{color:var(--text)}
+  .lang-switch a.active{background:var(--accent);color:#0b1020}
   .links a{display:block;line-height:0;border-radius:12px;transition:transform .18s,filter .18s}
   .links a:hover{transform:translateY(-2px);filter:brightness(1.12)}
   .links img{width:72px;height:72px;display:block}
@@ -89,7 +94,7 @@
   @media(max-width:560px){.card{flex-basis:100%}}
   @media(max-width:640px){
     .masthead{grid-template-columns:auto minmax(0,1fr)}
-    .links{grid-column:1/-1;justify-self:start}
+    .head-actions{grid-column:1/-1;justify-self:start;flex-wrap:wrap}
     .sort{margin-left:0}
     .search{min-width:100%}
   }
@@ -116,10 +121,16 @@
       <h1>Sergio Espada Rubio</h1>
       <p>Ingeniero eléctrico especializado en renovables e instrumentación. Convierto problemas de campo en herramientas de medición, datos claros y software útil.</p>
     </div>
-    <nav class="links" aria-label="Enlaces externos">
-      <a href="https://github.com/EspadaSer" target="_blank" rel="noopener" aria-label="GitHub"><img src="index/links/github.svg" alt="GitHub"></a>
-      <a href="https://www.linkedin.com/in/sergio-espada/" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="index/links/linkedin.svg" alt="LinkedIn"></a>
-    </nav>
+    <div class="head-actions">
+      <nav class="lang-switch" aria-label="Idioma">
+        <a href="index.html" class="active" aria-current="page">ES</a>
+        <a href="en/index.html" lang="en" hreflang="en">EN</a>
+      </nav>
+      <nav class="links" aria-label="Enlaces externos">
+        <a href="https://github.com/EspadaSer" target="_blank" rel="noopener" aria-label="GitHub"><img src="index/links/github.svg" alt="GitHub"></a>
+        <a href="https://www.linkedin.com/in/sergio-espada/" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="index/links/linkedin.svg" alt="LinkedIn"></a>
+      </nav>
+    </div>
   </header>
 
   <section aria-label="Catálogo de proyectos">

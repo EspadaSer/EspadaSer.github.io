@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intersolar Europe 2024 · Entec Solar &amp; QPV · Sergio Espada</title>
+<meta name="description" content="Participation with our own booth at Intersolar Europe 2024 (Munich) alongside Entec Solar and Qualifying PhotoVoltaics (QPV), showcasing PV field instrumentation and PVET analytics.">
+<meta name="theme-color" content="#0b1020">
+<meta property="og:title" content="Intersolar Europe 2024 · Entec Solar &amp; Qualifying PhotoVoltaics">
+<meta property="og:description" content="Our presence with a dedicated booth at the world's leading exhibition for the solar industry in Munich: precision hardware, PV engineering, and PVET advanced analytics.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://espadaser.github.io/2024/images/intersolar-2024.jpg">
+<style>
+  :root {
+    --bg: #0b1020;
+    --surface: rgba(255, 255, 255, .045);
+    --surface-2: rgba(255, 255, 255, .075);
+    --border: rgba(255, 255, 255, .10);
+    --text: #e8ecf8;
+    --muted: #9aa4c0;
+    --accent: #fbbf24;
+    --accent-2: #38bdf8;
+    --radius: 15px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--text);
+    line-height: 1.6;
+    font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+    background:
+      radial-gradient(920px 500px at 8% -10%, rgba(251, 191, 36, .14), transparent 62%),
+      radial-gradient(760px 460px at 92% -4%, rgba(56, 189, 248, .13), transparent 62%),
+      var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { width: min(1100px, 100% - 32px); margin: 0 auto; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  .site-head {
+    background: color-mix(in srgb, var(--accent) 6%, var(--bg));
+    border-bottom: 1px solid var(--border);
+    padding: 18px 0 15px;
+  }
+  .head-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
+  .brand a {
+    display: block;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+  }
+  .brand small {
+    display: block;
+    font-size: 0.68rem;
+    font-weight: 400;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+  .head-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-left: auto;
+    flex-wrap: wrap;
+  }
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 2px;
+  }
+  .lang-switch a {
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    color: var(--muted);
+    padding: 4px 9px;
+    border-radius: 999px;
+    line-height: 1.2;
+    transition: color .18s, background .18s;
+  }
+  .lang-switch a:hover { color: var(--text); }
+  .lang-switch a.active { background: var(--accent); color: #0b1020; }
+  .back {
+    font-size: 0.82rem;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .back:hover { color: var(--accent); text-decoration: underline; }
+
+  main { padding: 26px 0 46px; display: grid; gap: 20px; }
+
+  .card-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+  }
+
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.98fr);
+    gap: 24px;
+    align-items: center;
+    background:
+      linear-gradient(135deg, rgba(251, 191, 36, .06), rgba(56, 189, 248, .05)),
+      var(--surface);
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 13%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 34%, transparent);
+    border-radius: 999px;
+    padding: 5px 12px;
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    margin: 0 0 14px;
+    font-size: clamp(1.55rem, 2.8vw, 2.2rem);
+    line-height: 1.18;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  .lead {
+    margin: 0 0 18px;
+    font-size: 1rem;
+    color: var(--text);
+    opacity: .92;
+    text-wrap: pretty;
+  }
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--muted);
+    background: rgba(255, 255, 255, .055);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 5px 10px;
+  }
+
+  figure.photo-frame {
+    margin: 0;
+    background: rgba(0, 0, 0, .25);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    overflow: hidden;
+  }
+  figure.photo-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+  figure.photo-frame figcaption {
+    padding: 10px 14px;
+    font-size: 0.78rem;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    background: rgba(11, 16, 32, .65);
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .three-col {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .section-kicker {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--accent-2);
+    margin-bottom: 8px;
+  }
+  h2 {
+    margin: 0 0 10px;
+    font-size: 1.22rem;
+    letter-spacing: -0.015em;
+  }
+  p { margin: 0 0 12px; color: var(--muted); text-wrap: pretty; }
+  p:last-child { margin-bottom: 0; }
+  strong { color: var(--text); font-weight: 600; }
+
+  .pillar {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform .18s, border-color .18s, background .18s;
+  }
+  .pillar::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: var(--p-color, var(--accent));
+  }
+  .pillar:hover {
+    transform: translateY(-2px);
+    background: var(--surface-2);
+    border-color: color-mix(in srgb, var(--p-color, var(--accent)) 48%, transparent);
+  }
+  .pillar .tag-top {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--p-color, var(--accent));
+    margin-bottom: 6px;
+  }
+  .pillar h3 {
+    margin: 0 0 8px;
+    font-size: 1.05rem;
+    letter-spacing: -0.01em;
+  }
+  .pillar p {
+    font-size: 0.9rem;
+    flex: 1;
+  }
+  .ext-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 14px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--p-color, var(--accent));
+    text-decoration: none;
+  }
+  .ext-link:hover { text-decoration: underline; }
+
+  .cta-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 24px;
+    border-color: color-mix(in srgb, var(--accent) 30%, var(--border));
+    background:
+      radial-gradient(500px 200px at 0% 50%, rgba(251, 191, 36, .10), transparent 70%),
+      var(--surface);
+  }
+  .cta-banner h2 { margin-bottom: 6px; font-size: 1.12rem; }
+  .cta-banner p { max-width: 72ch; font-size: 0.92rem; }
+  .btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #0b1020;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: filter .15s, transform .15s;
+  }
+  .btn-back:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+  .site-foot {
+    border-top: 1px solid var(--border);
+    padding: 18px 0 30px;
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+  .foot-inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .foot-inner a { color: var(--muted); text-decoration: none; }
+  .foot-inner a:hover { color: var(--accent); text-decoration: underline; }
+
+  @media (max-width: 880px) {
+    .hero { grid-template-columns: 1fr; }
+    .two-col, .three-col { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <div class="brand">
+      <a href="intersolar.html">Intersolar Europe 2024<small>Munich · Entec Solar &amp; Qualifying PhotoVoltaics</small></a>
+    </div>
+    <div class="head-actions">
+      <nav class="lang-switch" aria-label="Language">
+        <a href="../../2024/intersolar.html" lang="es" hreflang="es">ES</a>
+        <a href="intersolar.html" class="active" aria-current="page">EN</a>
+      </nav>
+      <a class="back" href="../index.html">← Project index</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card-box hero" aria-labelledby="titulo-hero">
+    <div>
+      <span class="eyebrow">Messe München · June 19–21, 2024 · Hall A</span>
+      <h1 id="titulo-hero">Photovoltaic innovation with our own booth at Intersolar Europe 2024</h1>
+      <p class="lead">We exhibited at the 2024 edition of Intersolar Europe with our own dedicated booth alongside <strong>Entec Solar</strong> and <strong>Qualifying PhotoVoltaics (QPV)</strong>, bringing field-grade PV instrumentation and advanced analytics to the international solar market to maximize plant performance.</p>
+      <div class="pills" aria-label="Key areas">
+        <span class="pill">Entec Solar</span>
+        <span class="pill">Qualifying PhotoVoltaics</span>
+        <span class="pill">PVET® Data Analytics</span>
+        <span class="pill">Field Instrumentation</span>
+      </div>
+    </div>
+    <figure class="photo-frame">
+      <img src="../../2024/images/intersolar-2024.jpg" alt="Sergio Espada at the Qualifying PhotoVoltaics and Entec Solar booth during Intersolar Europe 2024 in Munich">
+      <figcaption>At our booth in Hall A during Intersolar Europe 2024 (Munich), showcasing the joint offering of QPV, PVET, and Entec Solar.</figcaption>
+    </figure>
+  </section>
+
+  <section class="two-col" aria-label="Context and participation">
+    <article class="card-box">
+      <span class="section-kicker">The flagship event</span>
+      <h2>What is Intersolar Europe?</h2>
+      <p><strong>Intersolar Europe</strong> is the world's leading exhibition for the solar industry, held annually at <strong>Messe München</strong> (Germany) as part of <em>The smarter E Europe</em>.</p>
+      <p>Under the motto of connecting solar business worldwide, it brings together manufacturers, engineering firms, O&amp;M providers, project developers, and investors across the entire PV value chain to unveil new technologies, track market trends, and build high-value strategic partnerships.</p>
+    </article>
+
+    <article class="card-box">
+      <span class="section-kicker">Our presence</span>
+      <h2>A booth built to connect technology and business</h2>
+      <p>In June 2024 we stepped onto the exhibition floor with <strong>our own booth</strong> under the alliance of <strong>Qualifying PhotoVoltaics (QPV)</strong> and <strong>Entec Solar</strong>. Our space in Hall A became a direct meeting point for asset owners, technology partners, and technical leads from around the globe.</p>
+      <p>Across three intensive days we ran live demonstrations of our field measurement hardware and our digital platform, showing how combining accurate field measurements with smart analytics safeguards the profitability of every installed megawatt.</p>
+    </article>
+  </section>
+
+  <section aria-labelledby="titulo-propuesta">
+    <div class="three-col">
+      <article class="card-box pillar" style="--p-color:#fbbf24">
+        <span class="tag-top">Precision hardware</span>
+        <h3 id="titulo-propuesta">Entec Solar</h3>
+        <p>Design and manufacturing of specialized instrumentation for PV plant testing, commissioning, and quality control. At the booth we showcased our portable I-V curve tracers and sensors built to diagnose real-world field losses quickly and reliably.</p>
+        <a class="ext-link" href="https://entecsolar.es/" target="_blank" rel="noopener">Visit Entec Solar ↗</a>
+      </article>
+
+      <article class="card-box pillar" style="--p-color:#38bdf8">
+        <span class="tag-top">Engineering &amp; testing</span>
+        <h3>Qualifying PhotoVoltaics</h3>
+        <p>Independent technical consultancy and testing services designed to ensure the quality, bankability, and performance of solar PV assets throughout their lifecycle, backed by deep photovoltaic engineering expertise.</p>
+        <a class="ext-link" href="https://www.qpv.es/" target="_blank" rel="noopener">Visit QPV ↗</a>
+      </article>
+
+      <article class="card-box pillar" style="--p-color:#34d399">
+        <span class="tag-top">Advanced analytics</span>
+        <h3>PVET® Platform</h3>
+        <p><em>PhotoVoltaics Evaluation Tool</em>: the solar data analytics platform integrating SCADA feeds, meteorological data, and field test results to detect anomalies early, optimize maintenance, and maximize operational returns.</p>
+        <a class="ext-link" href="https://www.qpv.es/" target="_blank" rel="noopener">Discover PVET ↗</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="card-box cta-banner" aria-label="Exhibition takeaway">
+    <div>
+      <h2>Spanish engineering with global reach</h2>
+      <p>Exhibiting with our own booth at Intersolar Europe 2024 strengthened our presence at the heart of the European PV sector, deepening ties with international clients and opening new opportunities to bring Entec Solar instrumentation and QPV analytics to solar projects worldwide.</p>
+    </div>
+    <a class="btn-back" href="../index.html">Explore more projects</a>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-inner">
+      <span>Intersolar Europe @ 2024 · Entec Solar &amp; QPV</span>
+      <a href="../index.html">← Project index</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

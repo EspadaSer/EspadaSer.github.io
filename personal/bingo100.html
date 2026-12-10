@@ -89,9 +89,57 @@
       text-decoration: line-through;
       transform: scale(0.9);
     }
+    .top-bar {
+      max-width: 900px;
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: rgba(255,255,255,0.22);
+      border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 999px;
+      padding: 6px 14px;
+      backdrop-filter: blur(6px);
+    }
+    .top-bar .back {
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .top-bar .back:hover { text-decoration: underline; }
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(0,0,0,0.16);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-switch a {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: rgba(255,255,255,0.85);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .lang-switch a.active {
+      background: #fff;
+      color: #0b4f8a;
+    }
   </style>
 </head>
 <body>
+  <header class="top-bar">
+    <a class="back" href="../index.html">← Índice de proyectos</a>
+    <nav class="lang-switch" aria-label="Idioma">
+      <a href="bingo100.html" class="active" aria-current="page">ES</a>
+      <a href="../en/personal/bingo100.html" lang="en" hreflang="en">EN</a>
+    </nav>
+  </header>
   <h1>🎲 Bingo de las Multiplicaciones</h1>
 
   <!-- Contenedor para mensajes temporales -->

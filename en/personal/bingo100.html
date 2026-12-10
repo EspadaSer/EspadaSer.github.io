@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Multiplication Bingo</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 20px;
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+      min-height: 100vh;
+    }
+    h1 {
+      color: #fff;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+    }
+
+    #mensajes {
+      min-height: 30px;
+      margin-bottom: 15px;
+      color: white;
+      font-size: 18px;
+    }
+
+    .buttons {
+      margin-bottom: 20px;
+    }
+    button {
+      margin: 10px;
+      padding: 12px 25px;
+      font-size: 18px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.3s;
+      font-weight: bold;
+    }
+    button:hover { transform: scale(1.1); }
+    .btn-op-res { background-color: #4CAF50; color: white; }
+    .btn-op-only { background-color: #FF9800; color: white; }
+    .btn-list { background-color: #2196F3; color: white; }
+    .btn-carton { background-color: #9C27B0; color: white; }
+    .btn-reset { background-color: #e91e63; color: white; }
+    .btn-auto { background-color: #3f51b5; color: white; }
+    .btn-stop { background-color: #f44336; color: white; }
+
+    #output {
+      background: #fff;
+      padding: 20px;
+      border-radius: 15px;
+      width: 80%;
+      max-width: 600px;
+      min-height: 60px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      font-weight: bold;
+      color: #333;
+      margin: 20px auto;
+      white-space: pre-line;
+    }
+
+    #carton-container {
+      margin-top: 20px;
+      display: none;
+    }
+    #carton {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 5px;
+      margin: 20px auto;
+      max-width: 600px;
+    }
+    .celda {
+      background: #fff;
+      border-radius: 6px;
+      padding: 10px;
+      font-size: 16px;
+      font-weight: bold;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      transition: background 0.3s, transform 0.2s;
+    }
+    .celda.tachada {
+      background: #ff5252;
+      color: white;
+      text-decoration: line-through;
+      transform: scale(0.9);
+    }
+    .top-bar {
+      max-width: 900px;
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: rgba(255,255,255,0.22);
+      border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 999px;
+      padding: 6px 14px;
+      backdrop-filter: blur(6px);
+    }
+    .top-bar .back {
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .top-bar .back:hover { text-decoration: underline; }
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(0,0,0,0.16);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-switch a {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: rgba(255,255,255,0.85);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .lang-switch a.active {
+      background: #fff;
+      color: #0b4f8a;
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <a class="back" href="../index.html">← Project index</a>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../personal/bingo100.html" lang="es" hreflang="es">ES</a>
+      <a href="bingo100.html" class="active" aria-current="page">EN</a>
+    </nav>
+  </header>
+  <h1>🎲 Multiplication Bingo</h1>
+
+  <div id="mensajes"></div>
+
+  <div id="output">Click a button to begin...</div>
+  <div id="carton-container" style="display:none;">
+    <h2 style="color:white;">Results Board (1 to 100)</h2>
+    <div id="carton"></div>
+  </div>
+
+  <div class="buttons">
+    <button class="btn-op-res" id="btnRes">➕ Operation + result</button>
+    <button class="btn-op-only" id="btnOp">✖️ Operation only</button>
+    <button class="btn-list" id="btnList">📋 Show list</button>
+    <button class="btn-carton" id="btnCarton">🟩 Show board</button>
+    <button class="btn-reset" id="btnReset">🔄 Reset game</button>
+    <button class="btn-auto" id="btnAuto">▶️ Start auto-play</button>
+    <button class="btn-stop" id="btnStop">⏹️ Stop auto-play</button>
+  </div>
+
+  <script>
+    let lista = [];
+    let intervalo = null;
+    const output = document.getElementById("output");
+    const mensajes = document.getElementById("mensajes");
+    const carton = document.getElementById("carton");
+    const cartonContainer = document.getElementById("carton-container");
+    const btnCarton = document.getElementById("btnCarton");
+
+    for (let i = 1; i <= 100; i++) {
+      const celda = document.createElement("div");
+      celda.className = "celda";
+      celda.id = "num-" + i;
+      celda.textContent = i;
+      carton.appendChild(celda);
+    }
+
+    function generarOperacion() {
+      let value1, value2, value3;
+      do {
+        value1 = Math.floor(Math.random() * 10) + 1;
+        value2 = Math.floor(Math.random() * 10) + 1;
+        value3 = value1 * value2;
+      } while (lista.includes(value3));
+
+      lista.push(value3);
+      lista.sort((a, b) => a - b);
+
+      return {value1, value2, value3};
+    }
+
+    function mostrarOperacion(conResultado) {
+      const {value1, value2, value3} = generarOperacion();
+      let texto = `${value1} x ${value2}`;
+      if (conResultado) {
+        texto += ` = ${value3}`;
+      }
+
+      output.innerText = texto;
+      output.style.fontSize = (window.innerHeight * 0.2) + "px";
+
+      if (value3 >= 1 && value3 <= 100) {
+        const celda = document.getElementById("num-" + value3);
+        if (celda) {
+          celda.classList.add("tachada");
+        }
+      }
+    }
+
+    function mostrarLista() {
+      mostrarMensaje("📋 Generated results list:\n" + lista.join(", "), 5000);
+    }
+
+    function toggleCarton() {
+      if (cartonContainer.style.display === "none" || cartonContainer.style.display === "") {
+        cartonContainer.style.display = "block";
+        btnCarton.textContent = "🟥 Hide board";
+      } else {
+        cartonContainer.style.display = "none";
+        btnCarton.textContent = "🟩 Show board";
+      }
+    }
+
+    function reiniciarJuego() {
+      lista = [];
+      mostrarMensaje("🔄 Game reset. Start again!", 3000);
+      detenerAutoJuego();
+      for (let i = 1; i <= 100; i++) {
+        document.getElementById("num-" + i).classList.remove("tachada");
+      }
+      output.innerText = "";
+    }
+
+    function iniciarAutoJuego() {
+      if (!intervalo) {
+        setTimeout(() => mostrarOperacion(false), 1000);
+        intervalo = setInterval(() => mostrarOperacion(false), 5000);
+        mensajes.innerText = "▶️ Auto-play started (one operation every 5 seconds)";
+      }
+    }
+
+    function detenerAutoJuego() {
+      if (intervalo) {
+        clearInterval(intervalo);
+        intervalo = null;
+        mostrarMensaje("⏹️ Auto-play stopped", 3000);
+      }
+    }
+
+    function mostrarMensaje(texto, duracion = 3000) {
+      mensajes.innerText = texto;
+      if (duracion > 0) {
+        setTimeout(() => {
+          mensajes.innerText = "";
+        }, duracion);
+      }
+    }
+
+    document.getElementById("btnRes").addEventListener("click", () => mostrarOperacion(true));
+    document.getElementById("btnOp").addEventListener("click", () => mostrarOperacion(false));
+    document.getElementById("btnList").addEventListener("click", mostrarLista);
+    btnCarton.addEventListener("click", toggleCarton);
+    document.getElementById("btnReset").addEventListener("click", reiniciarJuego);
+    document.getElementById("btnAuto").addEventListener("click", iniciarAutoJuego);
+    document.getElementById("btnStop").addEventListener("click", detenerAutoJuego);
+  </script>
+</body>
+</html>

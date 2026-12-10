@@ -15,6 +15,17 @@
    ============================================================ */
 const PROJECTS = [
   {
+    title: "Intersolar Europe 2024",
+    year: 2024,
+    category: "Energía",
+    scope: "Profesional",
+    description: "Participación con stand propio en Múnich junto a Entec Solar y Qualifying PhotoVoltaics (QPV), presentando instrumentación y analítica PVET.",
+    icon: "sun",
+    tags: ["Intersolar", "Entec Solar", "QPV"],
+    link: "2024/intersolar.html",
+    color: "#fbbf24"
+  },
+  {
     title: "Analizador de curvas I-V",
     year: 2024,
     category: "Energía",

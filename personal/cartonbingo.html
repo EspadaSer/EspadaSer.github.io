@@ -119,10 +119,61 @@
             background: rgba(0,0,0,0.5); display: none; z-index: 99;
         }
 
-        @media print { .header-container { display: none; } }
+        @media print { .header-container, .top-bar { display: none; } }
+
+        .top-bar {
+            width: 100%;
+            max-width: 600px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            background: #ffffff;
+            border-radius: 999px;
+            padding: 7px 14px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            box-sizing: border-box;
+        }
+        .top-bar .back {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .top-bar .back:hover { text-decoration: underline; }
+        .lang-switch {
+            display: inline-flex;
+            align-items: center;
+            background: #e6ebf0;
+            border-radius: 999px;
+            padding: 3px;
+            gap: 2px;
+        }
+        .lang-switch a {
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: #4a5568;
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+        .lang-switch a.active {
+            background: var(--primary-color);
+            color: #fff;
+        }
     </style>
 </head>
 <body>
+
+    <header class="top-bar">
+        <a class="back" href="../index.html">← Índice de proyectos</a>
+        <nav class="lang-switch" aria-label="Idioma">
+            <a href="cartonbingo.html" class="active" aria-current="page">ES</a>
+            <a href="../en/personal/cartonbingo.html" lang="en" hreflang="en">EN</a>
+        </nav>
+    </header>
 
     <h1>Bingo Online</h1>
     

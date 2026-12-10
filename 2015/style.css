@@ -24,8 +24,10 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .brand-mark{width:52px;height:52px;flex:0 0 52px}
 .brand a{display:block;color:var(--ink);text-decoration:none;font-size:2.1rem;font-weight:700;letter-spacing:-.03em;line-height:1.05}
 .brand small{display:block;font-family:Arial,Helvetica,sans-serif;font-size:.72rem;font-weight:400;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-top:7px}
-.back{font-size:.8rem;color:var(--muted);text-decoration:none}
-.back:hover{color:var(--accent)}
+.back,.foot-back{display:inline-flex;align-items:center;line-height:0;border-radius:12px;text-decoration:none;transition:transform .18s,filter .18s}
+.back:hover,.foot-back:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.back img{width:52px;height:52px;display:block;border-radius:0}
+.foot-back img{width:44px;height:44px;display:block;border-radius:0}
 .head-actions{display:flex;align-items:center;gap:14px;margin-left:auto;flex-wrap:wrap}
 .lang-switch{display:inline-flex;align-items:center;background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
 .lang-switch a{font-size:.74rem;font-weight:700;letter-spacing:.04em;text-decoration:none;color:var(--muted);padding:4px 9px;border-radius:999px;line-height:1.2}

@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Municipal Energy Efficiency &amp; Lighting Audit · Madrid · Sergio Espada</title>
+<meta name="description" content="Field verification, DWG/KMZ mapping, and technical-accounting audit support for municipal public lighting and building energy-efficiency investments in Madrid (Altran Forensic).">
+<meta name="theme-color" content="#0b1020">
+<style>
+  :root {
+    --bg: #0b1020;
+    --surface: rgba(255, 255, 255, .045);
+    --surface-2: rgba(255, 255, 255, .075);
+    --border: rgba(255, 255, 255, .10);
+    --text: #e8ecf8;
+    --muted: #9aa4c0;
+    --accent: #22d3ee;
+    --accent-2: #34d399;
+    --warn: #fbbf24;
+    --radius: 15px;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0; min-height: 100vh; color: var(--text); line-height: 1.6;
+    font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+    background:
+      radial-gradient(920px 500px at 8% -10%, rgba(34, 211, 238, .14), transparent 62%),
+      radial-gradient(760px 460px at 92% -4%, rgba(52, 211, 153, .11), transparent 62%),
+      var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { width: min(1100px, 100% - 32px); margin: 0 auto; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .site-head { background: color-mix(in srgb, var(--accent) 6%, var(--bg)); border-bottom: 1px solid var(--border); padding: 18px 0 15px; }
+  .head-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
+  .brand a { display: block; color: var(--text); text-decoration: none; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.08; }
+  .brand small { display: block; font-size: 0.68rem; font-weight: 400; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+  .head-actions { display: flex; align-items: center; gap: 14px; margin-left: auto; flex-wrap: wrap; }
+  .lang-switch { display: inline-flex; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 3px; gap: 2px; }
+  .lang-switch a { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.04em; text-decoration: none; color: var(--muted); padding: 4px 9px; border-radius: 999px; line-height: 1.2; transition: color .18s, background .18s; }
+  .lang-switch a:hover { color: var(--text); }
+  .lang-switch a.active { background: var(--accent); color: #0b1020; }
+  .year-badge { font-family: var(--mono); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.04em; color: #0b1020; background: var(--accent); padding: 4px 10px; border-radius: 999px; line-height: 1.2; }
+  .back, .foot-back { display: inline-flex; align-items: center; line-height: 0; border-radius: 12px; text-decoration: none; transition: transform .18s, filter .18s; }
+  .back:hover, .foot-back:hover { transform: translateY(-2px); filter: brightness(1.12); }
+  .back svg { width: 52px; height: 52px; display: block; }
+  .foot-back svg { width: 44px; height: 44px; display: block; }
+
+  main { padding: 26px 0 46px; display: grid; gap: 20px; }
+  .card-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
+  .hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr); gap: 24px; align-items: center; background: linear-gradient(135deg, rgba(34, 211, 238, .06), rgba(52, 211, 153, .05)), var(--surface); }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); background: color-mix(in srgb, var(--accent) 13%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 34%, transparent); border-radius: 999px; padding: 5px 12px; margin-bottom: 14px; }
+  .hero h1 { margin: 0 0 14px; font-size: clamp(1.5rem, 2.7vw, 2.15rem); line-height: 1.18; letter-spacing: -0.025em; text-wrap: balance; }
+  .lead { margin: 0 0 18px; font-size: 0.98rem; color: var(--text); opacity: .92; text-wrap: pretty; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill { font-size: 0.76rem; font-weight: 600; color: var(--muted); background: rgba(255, 255, 255, .055); border: 1px solid var(--border); border-radius: 8px; padding: 5px 10px; }
+
+  figure.photo-frame { margin: 0; background: rgba(0, 0, 0, .25); border: 1px solid var(--border); border-radius: 13px; overflow: hidden; }
+  .photo-slot { aspect-ratio: 4 / 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 22px; text-align: center; background: radial-gradient(circle at 50% 45%, rgba(34, 211, 238, .09), transparent 70%), repeating-linear-gradient(-45deg, rgba(255, 255, 255, .018) 0 10px, transparent 10px 20px); border-bottom: 1px dashed rgba(255, 255, 255, .16); }
+  .photo-slot svg { width: 38px; height: 38px; stroke: var(--accent); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; opacity: .85; }
+  .photo-slot strong { font-size: 0.86rem; color: var(--text); letter-spacing: -0.01em; }
+  .photo-slot span { font-family: var(--mono); font-size: 0.73rem; color: var(--muted); max-width: 34ch; }
+  figure.photo-frame img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+  figure.photo-frame figcaption { padding: 10px 14px; font-size: 0.78rem; color: var(--muted); background: rgba(11, 16, 32, .65); }
+
+  .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .three-col { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .section-kicker { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+  h2 { margin: 0 0 10px; font-size: 1.2rem; letter-spacing: -0.015em; }
+  p { margin: 0 0 12px; color: var(--muted); text-align: justify; }
+  p:last-child { margin-bottom: 0; }
+  strong { color: var(--text); font-weight: 600; }
+
+  .pillar { position: relative; overflow: hidden; display: flex; flex-direction: column; transition: transform .18s, border-color .18s, background .18s; }
+  .pillar::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--p-color, var(--accent)); }
+  .pillar:hover { transform: translateY(-2px); background: var(--surface-2); border-color: color-mix(in srgb, var(--p-color, var(--accent)) 48%, transparent); }
+  .pillar .tag-top { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--p-color, var(--accent)); margin-bottom: 6px; }
+  .pillar h3 { margin: 0 0 8px; font-size: 1.04rem; letter-spacing: -0.01em; }
+  .pillar p { font-size: 0.9rem; flex: 1; }
+
+  .metrics-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 14px 0; }
+  .kpi { background: rgba(0, 0, 0, .24); border: 1px solid var(--border); border-radius: 11px; padding: 10px 12px; }
+  .kpi b { display: block; font-family: var(--mono); font-size: 1.15rem; line-height: 1.2; color: var(--text); font-variant-numeric: tabular-nums; }
+  .kpi b.ok { color: var(--accent-2); }
+  .kpi b.warn { color: var(--warn); }
+  .kpi span { display: block; font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-top: 3px; }
+  .bullet-list { margin: 10px 0 0; padding-left: 18px; color: var(--muted); font-size: 0.89rem; text-align: justify; }
+  .bullet-list li { margin-bottom: 6px; }
+  .bullet-list li:last-child { margin-bottom: 0; }
+
+  .field-split { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 22px; align-items: center; }
+
+  .cta-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; border-color: color-mix(in srgb, var(--accent) 30%, var(--border)); background: radial-gradient(500px 200px at 0% 50%, rgba(34, 211, 238, .10), transparent 70%), var(--surface); }
+  .cta-banner h2 { margin-bottom: 6px; font-size: 1.12rem; }
+  .cta-banner p { max-width: 74ch; font-size: 0.92rem; }
+  .btn-back { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 10px; background: var(--accent); color: #0b1020; font-size: 0.85rem; font-weight: 700; text-decoration: none; white-space: nowrap; transition: filter .15s, transform .15s; }
+  .btn-back:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+  .site-foot { border-top: 1px solid var(--border); padding: 18px 0 30px; color: var(--muted); font-size: 0.82rem; }
+  .foot-inner { display: flex; flex-wrap: wrap; gap: 10px 20px; justify-content: space-between; align-items: center; }
+  .foot-inner a { color: var(--muted); text-decoration: none; }
+  .foot-inner a:hover { color: var(--accent); text-decoration: underline; }
+
+  @media (max-width: 880px) { .hero, .field-split { grid-template-columns: 1fr; } .two-col, .three-col { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .metrics-grid { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <div class="brand">
+      <a href="eficiencia-energetica-municipal.html">Energy Efficiency · Street Lighting<small>Municipal Energy Services · Altran</small></a>
+    </div>
+    <div class="head-actions">
+      <nav class="lang-switch" aria-label="Language">
+        <a href="../../2018/eficiencia-energetica-municipal.html" lang="es" hreflang="es">ES</a>
+        <a href="eficiencia-energetica-municipal.html" class="active" aria-current="page">EN</a>
+      </nav>
+      <span class="year-badge" aria-label="Portfolio year">2018</span>
+      <a class="back" href="../index.html" title="Project index" aria-label="Project index">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Project index">
+          <g transform="rotate(-4 32 32)">
+            <rect x="4" y="14" width="56" height="36" rx="18" fill="#FFD166" stroke="#243049" stroke-width="3.2"/>
+            <circle cx="50" cy="21" r="3" fill="#fff" opacity=".7"/>
+            <g stroke="#243049" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="27" cy="32" r="11.5" fill="#fff"/>
+              <path d="M15.5 32h23M27 20.5v23M19 25c3 3 13 3 16 0M19 39c3-3 13-3 16 0" fill="none"/>
+              <circle cx="36" cy="25" r="1.8" fill="#243049" stroke="none"/>
+            </g>
+            <g>
+              <circle cx="52" cy="44" r="8.5" fill="#fff" stroke="#243049" stroke-width="2.8"/>
+              <path d="M49 47l6-6M50 41h5v5" fill="none" stroke="#243049" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </g>
+        </svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card-box hero" aria-labelledby="titulo-hero">
+    <div>
+      <span class="eyebrow">Altran Forensic · Energy Efficiency · 2018</span>
+      <h1 id="titulo-hero">Field verification and valuation of public lighting and municipal energy-efficiency investments</h1>
+      <p class="lead">On-site technical inspection and field data structuring for an independent expert report verifying investments executed by an Energy Service Company (ESCO) under a municipal mixed energy-services contract in the Madrid region (public lighting, municipal buildings, and schools).</p>
+      <div class="pills" aria-label="Core competencies">
+        <span class="pill">Street Lighting &amp; Telemanagement</span>
+        <span class="pill">Field Inspection</span>
+        <span class="pill">DWG &amp; KMZ Mapping</span>
+        <span class="pill">NIA-530 / ISO 2859-1 Sampling</span>
+        <span class="pill">Technical-Accounting Audit</span>
+      </div>
+    </div>
+
+    <figure class="photo-frame">
+      <img src="../../2018/images/sectorizacion-alumbrado-dwg.png" alt="CAD urban street-lighting plan showing light points and control cabinets for inspection routing" style="aspect-ratio: auto; object-fit: contain; background: #ffffff;">
+      <figcaption>Geographic zoning of lighting control cabinets and municipal areas for field-inspection routing.</figcaption>
+    </figure>
+  </section>
+
+  <section aria-labelledby="titulo-labor">
+    <div class="card-box" style="margin-bottom: 18px;">
+      <span class="section-kicker">My role and contribution</span>
+      <h2 id="titulo-labor">What did I do on this project?</h2>
+      <p>In 2018 I worked on field deployment and technical data consolidation for <strong>Altran Forensic</strong>, verifying implemented street-lighting upgrades on site and structuring field records for cross-checking against prior energy audits and bid schedules.</p>
+    </div>
+
+    <div class="three-col">
+      <article class="card-box pillar" style="--p-color:#22d3ee">
+        <span class="tag-top">Field Engineering</span>
+        <h3>Cabinet &amp; luminaire surveys</h3>
+        <p>Systematic on-site inspection of control cabinets, luminaires, and lamps (<code>HPS</code>, <code>MH</code>, and <code>LED</code> retrofits, optical blocks, voltage stabilizers/flux reducers, and remote telemanagement units), building geotagged photo records.</p>
+      </article>
+
+      <article class="card-box pillar" style="--p-color:#34d399">
+        <span class="tag-top">Mapping &amp; Data</span>
+        <h3>DWG, KMZ &amp; field sheet alignment</h3>
+        <p>Planned inspection routes using municipal <strong>DWG</strong> drawings and <strong>KMZ</strong> layers, standardizing field data sheets per control cabinet and building to reconcile physical assets with administrative schedules.</p>
+      </article>
+
+      <article class="card-box pillar" style="--p-color:#fbbf24">
+        <span class="tag-top">Forensic Methodology</span>
+        <h3>Statistical &amp; audit traceability</h3>
+        <p>Supported comparisons across technical proposals, prior inspection sheets, municipal building electricity consumption histories, and accounting records under a <strong>Pareto</strong> and statistical sampling framework.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="two-col" aria-label="Technical scope and methodology">
+    <article class="card-box">
+      <span class="section-kicker">Contract scale</span>
+      <h2>Public lighting &amp; municipal buildings</h2>
+      <div class="metrics-grid">
+        <div class="kpi">
+          <b class="warn">350 – 500</b>
+          <span>Total inventoried works</span>
+        </div>
+        <div class="kpi">
+          <b class="ok">AP + Buildings</b>
+          <span>Street lighting &amp; municipal facilities</span>
+        </div>
+        <div class="kpi">
+          <b>P4 &amp; P5</b>
+          <span>Thermal, water &amp; lighting scopes</span>
+        </div>
+        <div class="kpi">
+          <b>DWG + KMZ</b>
+          <span>Baseline inspection mapping</span>
+        </div>
+      </div>
+      <ul class="bullet-list">
+        <li><strong>Street lighting (largest share):</strong> cabinet upgrades, voltage stabilizers/dimmers, optical block and luminaire replacements, legalizations, and remote control systems.</li>
+        <li><strong>Municipal buildings &amp; schools:</strong> boiler-room thermal upgrades, indoor lighting, electrical improvements, and water management across sports, educational, and civic buildings.</li>
+      </ul>
+    </article>
+
+    <article class="card-box">
+      <span class="section-kicker">Expert methodology</span>
+      <h2>Standards-based sampling &amp; audit trail</h2>
+      <div class="metrics-grid">
+        <div class="kpi">
+          <b>NIA-530</b>
+          <span>Audit sampling standard</span>
+        </div>
+        <div class="kpi">
+          <b>ISO 2859-1</b>
+          <span>Attribute inspection standard</span>
+        </div>
+        <div class="kpi">
+          <b>Pareto</b>
+          <span>Prioritized attribute sampling</span>
+        </div>
+        <div class="kpi">
+          <b>End-to-end</b>
+          <span>Tender → Bid → Invoice → Site</span>
+        </div>
+      </div>
+      <ul class="bullet-list">
+        <li><strong>Evidentiary chain:</strong> tracing investments from tender requirements and bid schedules through delivery notes, invoices, payment proofs, general ledger entries, and site photos.</li>
+        <li><strong>Consumption cross-check:</strong> consolidated historical electricity meter data per building to verify baseline energy performance.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="card-box field-split" aria-labelledby="titulo-campo">
+    <div>
+      <span class="section-kicker">From CAD drawings to the street</span>
+      <h2 id="titulo-campo">Urban asset inventory &amp; quality control</h2>
+      <p>Auditing assets spread across an entire municipality requires partitioning the urban grid in <strong>DWG</strong> and <strong>KMZ</strong>, standardizing field checklists, and validating each control cabinet against prior inspection records.</p>
+      <p>This workflow converted bulky, fragmented sources (multi-thousand-page technical bids, CAD layouts, and inspection PDFs) into structured matrices quantifying the effective deployment of energy investments.</p>
+    </div>
+
+    <figure class="photo-frame">
+      <img src="../../2018/images/muestreo-estratificado-alumbrado.svg" alt="Pareto bar chart of relative asset distribution across audited municipal scopes">
+      <figcaption>Relative Pareto distribution of inventoried actions across street lighting and municipal facilities.</figcaption>
+    </figure>
+  </section>
+
+  <section class="card-box cta-banner" aria-label="Professional impact summary">
+    <div>
+      <h2>Energy efficiency verified on the ground</h2>
+      <p>Combining field electrical engineering, CAD/GIS mapping, and statistical audit methods to substantiate objective valuations of municipal energy-service investments.</p>
+    </div>
+    <a class="btn-back" href="../index.html">Explore more projects</a>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-inner">
+      <span>Energy Efficiency Audit @ 2018</span>
+      <a class="foot-back" href="../index.html" title="Project index" aria-label="Project index">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Project index">
+          <g transform="rotate(-4 32 32)">
+            <rect x="4" y="14" width="56" height="36" rx="18" fill="#FFD166" stroke="#243049" stroke-width="3.2"/>
+            <circle cx="50" cy="21" r="3" fill="#fff" opacity=".7"/>
+            <g stroke="#243049" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="27" cy="32" r="11.5" fill="#fff"/>
+              <path d="M15.5 32h23M27 20.5v23M19 25c3 3 13 3 16 0M19 39c3-3 13-3 16 0" fill="none"/>
+              <circle cx="36" cy="25" r="1.8" fill="#243049" stroke="none"/>
+            </g>
+            <g>
+              <circle cx="52" cy="44" r="8.5" fill="#fff" stroke="#243049" stroke-width="2.8"/>
+              <path d="M49 47l6-6M50 41h5v5" fill="none" stroke="#243049" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </g>
+        </svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

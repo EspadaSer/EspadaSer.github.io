@@ -48,6 +48,50 @@ const PROJECTS = [
     color: "#7dd3fc"
   },
   {
+    title: "Contract Management CSP (110 MW)",
+    year: 2018,
+    category: "Energía",
+    scope: "Profesional",
+    description: "Gestión contractual y trazabilidad técnica en la central termosolar de torre central Crescent Dunes (Nevada, EE. UU.).",
+    icon: "sun",
+    tags: ["CSP", "Contract Mgmt", "EE. UU."],
+    link: "2018/contract-management-csp.html",
+    color: "#fbbf24"
+  },
+  {
+    title: "Auditoría Factura Eléctrica Retail",
+    year: 2018,
+    category: "Energía",
+    scope: "Profesional",
+    description: "Automatización VBA/Power BI y peritaje de facturación eléctrica POOL-OMIP sobre 249 locales en España.",
+    icon: "grid",
+    tags: ["OMIP", "VBA", "Power BI"],
+    link: "2018/auditoria-factura-electrica-retail.html",
+    color: "#34d399"
+  },
+  {
+    title: "Eficiencia Energética Municipal",
+    year: 2018,
+    category: "Energía",
+    scope: "Profesional",
+    description: "Inspección de campo en alumbrado público, cruce DWG/KMZ y soporte al peritaje de inversiones municipales en Madrid.",
+    icon: "signal",
+    tags: ["Alumbrado", "DWG/KMZ", "ISO 2859-1"],
+    link: "2018/eficiencia-energetica-municipal.html",
+    color: "#22d3ee"
+  },
+  {
+    title: "Due Diligence Técnica · Bangladesh (735 MW)",
+    year: 2017,
+    category: "Energía",
+    scope: "Profesional",
+    description: "Auditoría técnica e inspección in situ de dos ciclos combinados (Bibiyana South 400 MW y Siddhirganj 335 MW) tras el concurso de Isolux Corsán.",
+    icon: "grid",
+    tags: ["Due Diligence", "CCGT", "Bangladesh"],
+    link: "2017/dd-bangladesh.html",
+    color: "#38bdf8"
+  },
+  {
     title: "SwissKitePower",
     year: 2013,
     category: "Energía",

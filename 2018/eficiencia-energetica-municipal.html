@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auditoría de Eficiencia Energética y Alumbrado · Madrid · Sergio Espada</title>
+<meta name="description" content="Inspección de campo, cruce con planos DWG/KMZ y soporte al peritaje de valoración de inversiones en alumbrado público y edificios municipales (Comunidad de Madrid) en Altran Forensic.">
+<meta name="theme-color" content="#0b1020">
+<style>
+  :root {
+    --bg: #0b1020;
+    --surface: rgba(255, 255, 255, .045);
+    --surface-2: rgba(255, 255, 255, .075);
+    --border: rgba(255, 255, 255, .10);
+    --text: #e8ecf8;
+    --muted: #9aa4c0;
+    --accent: #22d3ee;
+    --accent-2: #34d399;
+    --warn: #fbbf24;
+    --radius: 15px;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0; min-height: 100vh; color: var(--text); line-height: 1.6;
+    font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+    background:
+      radial-gradient(920px 500px at 8% -10%, rgba(34, 211, 238, .14), transparent 62%),
+      radial-gradient(760px 460px at 92% -4%, rgba(52, 211, 153, .11), transparent 62%),
+      var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { width: min(1100px, 100% - 32px); margin: 0 auto; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .site-head { background: color-mix(in srgb, var(--accent) 6%, var(--bg)); border-bottom: 1px solid var(--border); padding: 18px 0 15px; }
+  .head-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
+  .brand a { display: block; color: var(--text); text-decoration: none; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.08; }
+  .brand small { display: block; font-size: 0.68rem; font-weight: 400; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+  .head-actions { display: flex; align-items: center; gap: 14px; margin-left: auto; flex-wrap: wrap; }
+  .lang-switch { display: inline-flex; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 3px; gap: 2px; }
+  .lang-switch a { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.04em; text-decoration: none; color: var(--muted); padding: 4px 9px; border-radius: 999px; line-height: 1.2; transition: color .18s, background .18s; }
+  .lang-switch a:hover { color: var(--text); }
+  .lang-switch a.active { background: var(--accent); color: #0b1020; }
+  .year-badge { font-family: var(--mono); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.04em; color: #0b1020; background: var(--accent); padding: 4px 10px; border-radius: 999px; line-height: 1.2; }
+  .back, .foot-back { display: inline-flex; align-items: center; line-height: 0; border-radius: 12px; text-decoration: none; transition: transform .18s, filter .18s; }
+  .back:hover, .foot-back:hover { transform: translateY(-2px); filter: brightness(1.12); }
+  .back svg { width: 52px; height: 52px; display: block; }
+  .foot-back svg { width: 44px; height: 44px; display: block; }
+
+  main { padding: 26px 0 46px; display: grid; gap: 20px; }
+  .card-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
+  .hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr); gap: 24px; align-items: center; background: linear-gradient(135deg, rgba(34, 211, 238, .06), rgba(52, 211, 153, .05)), var(--surface); }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); background: color-mix(in srgb, var(--accent) 13%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 34%, transparent); border-radius: 999px; padding: 5px 12px; margin-bottom: 14px; }
+  .hero h1 { margin: 0 0 14px; font-size: clamp(1.5rem, 2.7vw, 2.15rem); line-height: 1.18; letter-spacing: -0.025em; text-wrap: balance; }
+  .lead { margin: 0 0 18px; font-size: 0.98rem; color: var(--text); opacity: .92; text-wrap: pretty; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill { font-size: 0.76rem; font-weight: 600; color: var(--muted); background: rgba(255, 255, 255, .055); border: 1px solid var(--border); border-radius: 8px; padding: 5px 10px; }
+
+  figure.photo-frame { margin: 0; background: rgba(0, 0, 0, .25); border: 1px solid var(--border); border-radius: 13px; overflow: hidden; }
+  .photo-slot { aspect-ratio: 4 / 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 22px; text-align: center; background: radial-gradient(circle at 50% 45%, rgba(34, 211, 238, .09), transparent 70%), repeating-linear-gradient(-45deg, rgba(255, 255, 255, .018) 0 10px, transparent 10px 20px); border-bottom: 1px dashed rgba(255, 255, 255, .16); }
+  .photo-slot svg { width: 38px; height: 38px; stroke: var(--accent); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; opacity: .85; }
+  .photo-slot strong { font-size: 0.86rem; color: var(--text); letter-spacing: -0.01em; }
+  .photo-slot span { font-family: var(--mono); font-size: 0.73rem; color: var(--muted); max-width: 34ch; }
+  figure.photo-frame img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+  figure.photo-frame figcaption { padding: 10px 14px; font-size: 0.78rem; color: var(--muted); background: rgba(11, 16, 32, .65); }
+
+  .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .three-col { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .section-kicker { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+  h2 { margin: 0 0 10px; font-size: 1.2rem; letter-spacing: -0.015em; }
+  p { margin: 0 0 12px; color: var(--muted); text-align: justify; }
+  p:last-child { margin-bottom: 0; }
+  strong { color: var(--text); font-weight: 600; }
+
+  .pillar { position: relative; overflow: hidden; display: flex; flex-direction: column; transition: transform .18s, border-color .18s, background .18s; }
+  .pillar::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--p-color, var(--accent)); }
+  .pillar:hover { transform: translateY(-2px); background: var(--surface-2); border-color: color-mix(in srgb, var(--p-color, var(--accent)) 48%, transparent); }
+  .pillar .tag-top { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--p-color, var(--accent)); margin-bottom: 6px; }
+  .pillar h3 { margin: 0 0 8px; font-size: 1.04rem; letter-spacing: -0.01em; }
+  .pillar p { font-size: 0.9rem; flex: 1; }
+
+  .metrics-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 14px 0; }
+  .kpi { background: rgba(0, 0, 0, .24); border: 1px solid var(--border); border-radius: 11px; padding: 10px 12px; }
+  .kpi b { display: block; font-family: var(--mono); font-size: 1.15rem; line-height: 1.2; color: var(--text); font-variant-numeric: tabular-nums; }
+  .kpi b.ok { color: var(--accent-2); }
+  .kpi b.warn { color: var(--warn); }
+  .kpi span { display: block; font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-top: 3px; }
+  .bullet-list { margin: 10px 0 0; padding-left: 18px; color: var(--muted); font-size: 0.89rem; text-align: justify; }
+  .bullet-list li { margin-bottom: 6px; }
+  .bullet-list li:last-child { margin-bottom: 0; }
+
+  .field-split { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 22px; align-items: center; }
+
+  .cta-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; border-color: color-mix(in srgb, var(--accent) 30%, var(--border)); background: radial-gradient(500px 200px at 0% 50%, rgba(34, 211, 238, .10), transparent 70%), var(--surface); }
+  .cta-banner h2 { margin-bottom: 6px; font-size: 1.12rem; }
+  .cta-banner p { max-width: 74ch; font-size: 0.92rem; }
+  .btn-back { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 10px; background: var(--accent); color: #0b1020; font-size: 0.85rem; font-weight: 700; text-decoration: none; white-space: nowrap; transition: filter .15s, transform .15s; }
+  .btn-back:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+  .site-foot { border-top: 1px solid var(--border); padding: 18px 0 30px; color: var(--muted); font-size: 0.82rem; }
+  .foot-inner { display: flex; flex-wrap: wrap; gap: 10px 20px; justify-content: space-between; align-items: center; }
+  .foot-inner a { color: var(--muted); text-decoration: none; }
+  .foot-inner a:hover { color: var(--accent); text-decoration: underline; }
+
+  @media (max-width: 880px) { .hero, .field-split { grid-template-columns: 1fr; } .two-col, .three-col { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .metrics-grid { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <div class="brand">
+      <a href="eficiencia-energetica-municipal.html">Eficiencia Energética · Alumbrado<small>Servicios Energéticos Municipales · Altran</small></a>
+    </div>
+    <div class="head-actions">
+      <nav class="lang-switch" aria-label="Idioma">
+        <a href="eficiencia-energetica-municipal.html" class="active" aria-current="page">ES</a>
+        <a href="../en/2018/eficiencia-energetica-municipal.html" lang="en" hreflang="en">EN</a>
+      </nav>
+      <span class="year-badge" aria-label="Año en portfolio">2018</span>
+      <a class="back" href="../index.html" title="Índice de proyectos" aria-label="Índice de proyectos">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Índice de proyectos">
+          <g transform="rotate(-4 32 32)">
+            <rect x="4" y="14" width="56" height="36" rx="18" fill="#FFD166" stroke="#243049" stroke-width="3.2"/>
+            <circle cx="50" cy="21" r="3" fill="#fff" opacity=".7"/>
+            <g stroke="#243049" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="27" cy="32" r="11.5" fill="#fff"/>
+              <path d="M15.5 32h23M27 20.5v23M19 25c3 3 13 3 16 0M19 39c3-3 13-3 16 0" fill="none"/>
+              <circle cx="36" cy="25" r="1.8" fill="#243049" stroke="none"/>
+            </g>
+            <g>
+              <circle cx="52" cy="44" r="8.5" fill="#fff" stroke="#243049" stroke-width="2.8"/>
+              <path d="M49 47l6-6M50 41h5v5" fill="none" stroke="#243049" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </g>
+        </svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card-box hero" aria-labelledby="titulo-hero">
+    <div>
+      <span class="eyebrow">Altran Forensic · Eficiencia Energética · 2018</span>
+      <h1 id="titulo-hero">Verificación de inversiones en alumbrado público y eficiencia energética municipal</h1>
+      <p class="lead">Inspección técnica en campo y estructuración de datos para el peritaje independiente de justificación y valoración de inversiones realizadas por una empresa de servicios energéticos (ESE) dentro de un contrato mixto municipal en la Comunidad de Madrid (alumbrado público, edificios municipales y centros educativos).</p>
+      <div class="pills" aria-label="Competencias clave">
+        <span class="pill">Alumbrado Público &amp; Telegestión</span>
+        <span class="pill">Inspección en Campo</span>
+        <span class="pill">Planos DWG &amp; KMZ</span>
+        <span class="pill">Muestreo NIA-530 / ISO 2859-1</span>
+        <span class="pill">Auditoría Técnico-Contable</span>
+      </div>
+    </div>
+
+    <figure class="photo-frame">
+      <img src="images/sectorizacion-alumbrado-dwg.png" alt="Plano CAD sectorizado de alumbrado público con puntos de luz y centros de mando para rutas de inspección" style="aspect-ratio: auto; object-fit: contain; background: #ffffff;">
+      <figcaption>Sectorización geográfica de centros de mando y zonas de alumbrado para planificación de visitas en campo.</figcaption>
+    </figure>
+  </section>
+
+  <section aria-labelledby="titulo-labor">
+    <div class="card-box" style="margin-bottom: 18px;">
+      <span class="section-kicker">Mi rol y aportación</span>
+      <h2 id="titulo-labor">¿Qué hice en este proyecto?</h2>
+      <p>En 2018 trabajé en el despliegue de campo y consolidación técnica de datos para <strong>Altran Forensic</strong>, verificando in situ las actuaciones ejecutadas en el alumbrado urbano y estructurando la información de partida para su contraste frente a las auditorías energéticas previas y las partidas ofertadas.</p>
+    </div>
+
+    <div class="three-col">
+      <article class="card-box pillar" style="--p-color:#22d3ee">
+        <span class="tag-top">Trabajo de Campo</span>
+        <h3>Inspección de luminarias y cuadros</h3>
+        <p>Levantamiento sistemático en campo de centros de mando, luminarias y lámparas instaladas (bloques ópticos, tecnología <code>VSAP</code>, <code>HM</code> y <code>LED</code>, estabilizadores/reductores de flujo y equipos de telegestión), recopilando fichas de campo y reportaje fotográfico georreferenciado.</p>
+      </article>
+
+      <article class="card-box pillar" style="--p-color:#34d399">
+        <span class="tag-top">Cartografía &amp; Datos</span>
+        <h3>Cruce DWG, KMZ y hojas de campo</h3>
+        <p>Planificación de rutas sobre planos urbanos en <strong>DWG</strong> y capas <strong>KMZ</strong>, normalizando las hojas de recogida de datos por centro de mando y edificio para conciliar lo ejecutado en vía pública con los registros administrativos.</p>
+      </article>
+
+      <article class="card-box pillar" style="--p-color:#fbbf24">
+        <span class="tag-top">Metodología Forense</span>
+        <h3>Trazabilidad técnica y estadística</h3>
+        <p>Soporte al análisis comparativo entre oferta técnica, fichas de inspección previas, consumos eléctricos de edificios municipales y verificación contable bajo un esquema de <strong>Diagrama de Pareto</strong> y muestreo estadístico.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="two-col" aria-label="Alcance técnico y metodología">
+    <article class="card-box">
+      <span class="section-kicker">Magnitud del contrato auditado</span>
+      <h2>Alumbrado público y edificios municipales</h2>
+      <div class="metrics-grid">
+        <div class="kpi">
+          <b class="warn">350 – 500</b>
+          <span>Actuaciones totales inventariadas</span>
+        </div>
+        <div class="kpi">
+          <b class="ok">AP + Edificios</b>
+          <span>Alumbrado urbano y centros públicos</span>
+        </div>
+        <div class="kpi">
+          <b>P4 &amp; P5</b>
+          <span>Prestaciones térmicas, agua y luz</span>
+        </div>
+        <div class="kpi">
+          <b>DWG + KMZ</b>
+          <span>Cartografía base de inspección</span>
+        </div>
+      </div>
+      <ul class="bullet-list">
+        <li><strong>Alumbrado público (mayor peso inversor):</strong> renovación de cuadros trifásicos, estabilizadores de tensión, sustitución de luminarias/bloques ópticos y sistemas de telegestión por centro de mando.</li>
+        <li><strong>Edificios municipales y colegios:</strong> mejoras en instalaciones térmicas (calderas), iluminación interior, electricidad y gestión de agua en centros deportivos, educativos y administrativos.</li>
+      </ul>
+    </article>
+
+    <article class="card-box">
+      <span class="section-kicker">Diseño metodológico del peritaje</span>
+      <h2>Muestreo normativo y trazabilidad</h2>
+      <div class="metrics-grid">
+        <div class="kpi">
+          <b>NIA-530</b>
+          <span>Norma de muestreo de auditoría</span>
+        </div>
+        <div class="kpi">
+          <b>ISO 2859-1</b>
+          <span>Inspección por atributos</span>
+        </div>
+        <div class="kpi">
+          <b>Pareto</b>
+          <span>Priorización por peso de inversión</span>
+        </div>
+        <div class="kpi">
+          <b>100 % trazable</b>
+          <span>Pliego → Oferta → Factura → Sitio</span>
+        </div>
+      </div>
+      <ul class="bullet-list">
+        <li><strong>Cadena probatoria:</strong> vinculación de cada inversión desde el pliego y la oferta hasta el albarán, factura, justificante de pago, asiento contable y evidencia física en sitio.</li>
+        <li><strong>Cruce de consumos:</strong> consolidación de históricos de consumo eléctrico por edificio para contrastar la línea base energética del contrato.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="card-box field-split" aria-labelledby="titulo-campo">
+    <div>
+      <span class="section-kicker">Del plano a la calle</span>
+      <h2 id="titulo-campo">Logística de inventario urbano y control de calidad</h2>
+      <p>Auditar instalaciones distribuidas por todo un término municipal exige dividir la ciudad por zonas en <strong>DWG</strong> y <strong>KMZ</strong>, estandarizar plantillas de recogida en campo y validar cada centro de mando frente a las fichas previas de inspección.</p>
+      <p>Este trabajo permitió transformar documentación dispersa (ofertas técnicas de gran volumen, planos CAD y hojas de visita) en matrices limpias para cuantificar el grado real de implantación de las inversiones energéticas.</p>
+    </div>
+
+    <figure class="photo-frame">
+      <img src="images/muestreo-estratificado-alumbrado.svg" alt="Gráfico de barras de priorización Pareto por ámbito de actuación auditado">
+      <figcaption>Distribución relativa y priorización Pareto de las actuaciones inventariadas por ámbito técnico.</figcaption>
+    </figure>
+  </section>
+
+  <section class="card-box cta-banner" aria-label="Resumen de impacto profesional">
+    <div>
+      <h2>Eficiencia energética verificada sobre el terreno</h2>
+      <p>Combinación de ingeniería eléctrica de campo, gestión cartográfica y metodología de auditoría estadística para respaldar la valoración objetiva de inversiones en servicios energéticos municipales.</p>
+    </div>
+    <a class="btn-back" href="../index.html">Explorar más proyectos</a>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-inner">
+      <span>Auditoría Eficiencia Energética @ 2018</span>
+      <a class="foot-back" href="../index.html" title="Índice de proyectos" aria-label="Índice de proyectos">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Índice de proyectos">
+          <g transform="rotate(-4 32 32)">
+            <rect x="4" y="14" width="56" height="36" rx="18" fill="#FFD166" stroke="#243049" stroke-width="3.2"/>
+            <circle cx="50" cy="21" r="3" fill="#fff" opacity=".7"/>
+            <g stroke="#243049" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="27" cy="32" r="11.5" fill="#fff"/>
+              <path d="M15.5 32h23M27 20.5v23M19 25c3 3 13 3 16 0M19 39c3-3 13-3 16 0" fill="none"/>
+              <circle cx="36" cy="25" r="1.8" fill="#243049" stroke="none"/>
+            </g>
+            <g>
+              <circle cx="52" cy="44" r="8.5" fill="#fff" stroke="#243049" stroke-width="2.8"/>
+              <path d="M49 47l6-6M50 41h5v5" fill="none" stroke="#243049" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </g>
+        </svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

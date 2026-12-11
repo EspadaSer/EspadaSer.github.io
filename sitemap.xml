@@ -2,12 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://espadaser.github.io/</loc>
-    <lastmod>2026-12-10T11:00:00Z</lastmod>
+    <lastmod>2026-12-11T20:07:00Z</lastmod>
     <priority>1.00</priority>
   </url>
   <url>
     <loc>https://espadaser.github.io/en/</loc>
-    <lastmod>2026-12-10T11:00:00Z</lastmod>
+    <lastmod>2026-12-11T20:07:00Z</lastmod>
     <priority>1.00</priority>
   </url>
   <url>
@@ -38,6 +38,46 @@
   <url>
     <loc>https://espadaser.github.io/en/2021/pt100.html</loc>
     <lastmod>2026-12-10T11:00:00Z</lastmod>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://espadaser.github.io/2018/contract-management-csp.html</loc>
+    <lastmod>2026-12-11T20:07:00Z</lastmod>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://espadaser.github.io/en/2018/contract-management-csp.html</loc>
+    <lastmod>2026-12-11T20:07:00Z</lastmod>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://espadaser.github.io/2018/auditoria-factura-electrica-retail.html</loc>
+    <lastmod>2026-12-11T20:07:00Z</lastmod>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://espadaser.github.io/en/2018/auditoria-factura-electrica-retail.html</loc>
+    <lastmod>2026-12-11T20:07:00Z</lastmod>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://espadaser.github.io/2018/eficiencia-energetica-municipal.html</loc>
+    <lastmod>2026-12-11T20:07:00Z</lastmod>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://espadaser.github.io/en/2018/eficiencia-energetica-municipal.html</loc>
+    <lastmod>2026-12-11T20:07:00Z</lastmod>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://espadaser.github.io/2017/dd-bangladesh.html</loc>
+    <lastmod>2026-12-11T20:07:00Z</lastmod>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://espadaser.github.io/en/2017/dd-bangladesh.html</loc>
+    <lastmod>2026-12-11T20:07:00Z</lastmod>
     <priority>0.80</priority>
   </url>
   <url>

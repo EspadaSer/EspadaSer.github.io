@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Due Diligence Técnica · Bangladesh (735 MW) · Sergio Espada</title>
+<meta name="description" content="Due Diligence técnica e ingeniería forense para dos centrales de ciclo combinado en Bangladesh (Bibiyana South 400 MW y Siddhirganj 335 MW), realizada en Altran para una entidad financiera española y un socio EPC internacional.">
+<meta name="theme-color" content="#0b1020">
+<style>
+  :root {
+    --bg: #0b1020;
+    --surface: rgba(255, 255, 255, .045);
+    --surface-2: rgba(255, 255, 255, .075);
+    --border: rgba(255, 255, 255, .10);
+    --text: #e8ecf8;
+    --muted: #9aa4c0;
+    --accent: #38bdf8;
+    --accent-2: #34d399;
+    --warn: #fbbf24;
+    --radius: 15px;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--text);
+    line-height: 1.6;
+    font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+    background:
+      radial-gradient(920px 500px at 8% -10%, rgba(56, 189, 248, .15), transparent 62%),
+      radial-gradient(760px 460px at 92% -4%, rgba(52, 211, 153, .11), transparent 62%),
+      var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { width: min(1100px, 100% - 32px); margin: 0 auto; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  /* --- Cabecera y pie (estilo EspadaSer.github.io) ----------------------- */
+  .site-head {
+    background: color-mix(in srgb, var(--accent) 6%, var(--bg));
+    border-bottom: 1px solid var(--border);
+    padding: 18px 0 15px;
+  }
+  .head-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
+  .brand a {
+    display: block;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+  }
+  .brand small {
+    display: block;
+    font-size: 0.68rem;
+    font-weight: 400;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+  .head-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-left: auto;
+    flex-wrap: wrap;
+  }
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 2px;
+  }
+  .lang-switch a {
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    color: var(--muted);
+    padding: 4px 9px;
+    border-radius: 999px;
+    line-height: 1.2;
+    transition: color .18s, background .18s;
+  }
+  .lang-switch a:hover { color: var(--text); }
+  .lang-switch a.active { background: var(--accent); color: #0b1020; }
+  .year-badge {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #0b1020;
+    background: var(--accent);
+    padding: 4px 10px;
+    border-radius: 999px;
+    line-height: 1.2;
+  }
+  .back, .foot-back {
+    display: inline-flex;
+    align-items: center;
+    line-height: 0;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: transform .18s, filter .18s;
+  }
+  .back:hover, .foot-back:hover { transform: translateY(-2px); filter: brightness(1.12); }
+  .back svg { width: 52px; height: 52px; display: block; }
+  .foot-back svg { width: 44px; height: 44px; display: block; }
+
+  /* --- Contenido principal ------------------------------------------------ */
+  main { padding: 26px 0 46px; display: grid; gap: 20px; }
+
+  .card-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+  }
+
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+    gap: 24px;
+    align-items: center;
+    background:
+      linear-gradient(135deg, rgba(56, 189, 248, .06), rgba(52, 211, 153, .05)),
+      var(--surface);
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 13%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 34%, transparent);
+    border-radius: 999px;
+    padding: 5px 12px;
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    margin: 0 0 14px;
+    font-size: clamp(1.5rem, 2.7vw, 2.15rem);
+    line-height: 1.18;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  .lead {
+    margin: 0 0 18px;
+    font-size: 0.98rem;
+    color: var(--text);
+    opacity: .92;
+    text-wrap: pretty;
+  }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--muted);
+    background: rgba(255, 255, 255, .055);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 5px 10px;
+  }
+
+  /* --- Espacios reservados para imágenes ---------------------------------- */
+  figure.photo-frame {
+    margin: 0;
+    background: rgba(0, 0, 0, .25);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    overflow: hidden;
+  }
+  .photo-slot {
+    aspect-ratio: 4 / 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 22px;
+    text-align: center;
+    background:
+      radial-gradient(circle at 50% 45%, rgba(56, 189, 248, .09), transparent 70%),
+      repeating-linear-gradient(
+        -45deg,
+        rgba(255, 255, 255, .018) 0 10px,
+        transparent 10px 20px
+      );
+    border-bottom: 1px dashed rgba(255, 255, 255, .16);
+  }
+  .photo-slot svg {
+    width: 38px;
+    height: 38px;
+    stroke: var(--accent);
+    fill: none;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: .85;
+  }
+  .photo-slot strong {
+    font-size: 0.86rem;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+  .photo-slot span {
+    font-family: var(--mono);
+    font-size: 0.73rem;
+    color: var(--muted);
+    max-width: 34ch;
+  }
+  figure.photo-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+  figure.photo-frame figcaption {
+    padding: 10px 14px;
+    font-size: 0.78rem;
+    color: var(--muted);
+    background: rgba(11, 16, 32, .65);
+  }
+
+  /* --- Secciones y tarjetas ----------------------------------------------- */
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .three-col {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .section-kicker {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  h2 {
+    margin: 0 0 10px;
+    font-size: 1.2rem;
+    letter-spacing: -0.015em;
+  }
+  p { margin: 0 0 12px; color: var(--muted); text-align: justify; }
+  p:last-child { margin-bottom: 0; }
+  strong { color: var(--text); font-weight: 600; }
+
+  .pillar {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform .18s, border-color .18s, background .18s;
+  }
+  .pillar::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: var(--p-color, var(--accent));
+  }
+  .pillar:hover {
+    transform: translateY(-2px);
+    background: var(--surface-2);
+    border-color: color-mix(in srgb, var(--p-color, var(--accent)) 48%, transparent);
+  }
+  .pillar .tag-top {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--p-color, var(--accent));
+    margin-bottom: 6px;
+  }
+  .pillar h3 {
+    margin: 0 0 8px;
+    font-size: 1.04rem;
+    letter-spacing: -0.01em;
+  }
+  .pillar p { font-size: 0.9rem; flex: 1; }
+
+  /* --- KPIs de cada central ----------------------------------------------- */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 14px 0;
+  }
+  .kpi {
+    background: rgba(0, 0, 0, .24);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 10px 12px;
+  }
+  .kpi b {
+    display: block;
+    font-family: var(--mono);
+    font-size: 1.02rem;
+    line-height: 1.2;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi b.ok { color: var(--accent-2); }
+  .kpi b.warn { color: var(--warn); }
+  .kpi span {
+    display: block;
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+  .bullet-list {
+    margin: 10px 0 0;
+    padding-left: 18px;
+    color: var(--muted);
+    font-size: 0.89rem;
+    text-align: justify;
+  }
+  .bullet-list li { margin-bottom: 6px; }
+  .bullet-list li:last-child { margin-bottom: 0; }
+
+  /* --- Bloque inspección + imagen 2 --------------------------------------- */
+  .field-split {
+    display: grid;
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+    gap: 24px;
+    align-items: center;
+  }
+
+  /* --- Banner cierre ------------------------------------------------------ */
+  .cta-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 24px;
+    border-color: color-mix(in srgb, var(--accent) 30%, var(--border));
+    background:
+      radial-gradient(500px 200px at 0% 50%, rgba(56, 189, 248, .10), transparent 70%),
+      var(--surface);
+  }
+  .cta-banner h2 { margin-bottom: 6px; font-size: 1.12rem; }
+  .cta-banner p { max-width: 74ch; font-size: 0.92rem; }
+  .btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #0b1020;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: filter .15s, transform .15s;
+  }
+  .btn-back:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+  /* --- Pie ---------------------------------------------------------------- */
+  .site-foot {
+    border-top: 1px solid var(--border);
+    padding: 18px 0 30px;
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+  .foot-inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .foot-inner a { color: var(--muted); text-decoration: none; }
+  .foot-inner a:hover { color: var(--accent); text-decoration: underline; }
+
+  @media (max-width: 880px) {
+    .hero, .field-split { grid-template-columns: 1fr; }
+    .two-col, .three-col { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) {
+    .metrics-grid { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <div class="brand">
+      <a href="dd-bangladesh.html">Due Diligence · Bangladesh<small>Bibiyana South (400 MW) &amp; Siddhirganj (335 MW) · Altran</small></a>
+    </div>
+    <div class="head-actions">
+      <nav class="lang-switch" aria-label="Idioma">
+        <a href="dd-bangladesh.html" class="active" aria-current="page">ES</a>
+        <a href="../en/2017/dd-bangladesh.html" lang="en" hreflang="en">EN</a>
+      </nav>
+      <span class="year-badge" aria-label="Año en portfolio">2017</span>
+      <a class="back" href="../index.html" title="Índice de proyectos" aria-label="Índice de proyectos">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Índice de proyectos">
+          <g transform="rotate(-4 32 32)">
+            <rect x="4" y="14" width="56" height="36" rx="18" fill="#FFD166" stroke="#243049" stroke-width="3.2"/>
+            <circle cx="50" cy="21" r="3" fill="#fff" opacity=".7"/>
+            <g stroke="#243049" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="27" cy="32" r="11.5" fill="#fff"/>
+              <path d="M15.5 32h23M27 20.5v23M19 25c3 3 13 3 16 0M19 39c3-3 13-3 16 0" fill="none"/>
+              <circle cx="36" cy="25" r="1.8" fill="#243049" stroke="none"/>
+            </g>
+            <g>
+              <circle cx="52" cy="44" r="8.5" fill="#fff" stroke="#243049" stroke-width="2.8"/>
+              <path d="M49 47l6-6M50 41h5v5" fill="none" stroke="#243049" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </g>
+        </svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- HERO -->
+  <section class="card-box hero" aria-labelledby="titulo-hero">
+    <div>
+      <span class="eyebrow">Altran Forensic &amp; Contract Management · Trabajo de campo</span>
+      <h1 id="titulo-hero">Technical Due Diligence de dos centrales de ciclo combinado (735 MW) en Bangladesh</h1>
+      <p class="lead">Auditoría técnica e independiente realizada para <strong>una entidad financiera española</strong> y <strong>un socio EPC internacional</strong> ante la entrada en concurso de su socio <strong>Isolux Corsán</strong>, con el objetivo de determinar el grado real de avance, los riesgos contractuales y la viabilidad de finalización de las plantas <strong>Bibiyana South (400 MW)</strong> y <strong>Siddhirganj (335 MW)</strong>.</p>
+      <div class="pills" aria-label="Competencias clave">
+        <span class="pill">Technical Due Diligence</span>
+        <span class="pill">Ingeniería Forense</span>
+        <span class="pill">Project Cost &amp; Control</span>
+        <span class="pill">Primavera P6</span>
+        <span class="pill">Navisworks 3D</span>
+        <span class="pill">Inspección en Campo</span>
+      </div>
+    </div>
+
+    <!-- IMAGEN 1 -->
+    <figure class="photo-frame">
+      <img src="images/IMG_20170617_120502.jpg" alt="Autor durante la inspección técnica sobre el terreno frente al edificio de turbinas y la subestación eléctrica">
+      <figcaption>Durante la inspección técnica sobre el terreno junto al bloque de generación y la subestación eléctrica en Bangladesh.</figcaption>
+    </figure>
+  </section>
+
+  <!-- MI LABOR EN EL PROYECTO (VISIBILIDAD PARA RR. HH.) -->
+  <section aria-labelledby="titulo-labor">
+    <div class="card-box" style="margin-bottom: 18px;">
+      <span class="section-kicker">Mi rol y aportación</span>
+      <h2 id="titulo-labor">¿Qué hice en este proyecto?</h2>
+      <p>Como ingeniero eléctrico y consultor dentro del equipo multidisciplinar de <strong>Altran Forensic &amp; Contract Management Solutions</strong> (y cofirmante del informe técnico oficial de Due Diligence), participé en el análisis documental, el control técnico-económico y la verificación presencial en ambas plantas en Bangladesh, transformando documentación dispersa del contratista en métricas auditables para la toma de decisiones de la entidad financiadora.</p>
+    </div>
+
+    <div class="three-col">
+      <article class="card-box pillar" style="--p-color:#38bdf8">
+        <span class="tag-top">Procura &amp; Costes</span>
+        <h3>Conciliación de pedidos y avance real</h3>
+        <p>Auditoría de órdenes de compra (POs), conciliación de ficheros de costes pendientes frente a pedidos y evaluación del estado real de fabricación, entrega EXW y garantías con tecnólogos y suministradores internacionales de equipos principales y auxiliares.</p>
+      </article>
+
+      <article class="card-box pillar" style="--p-color:#34d399">
+        <span class="tag-top">Ingeniería &amp; Planning</span>
+        <h3>Verificación técnica y cronogramas</h3>
+        <p>Revisión de listados de ingeniería (EDL/VDDL, clasificación IFA–IFC y carencia de documentación <em>As-Built</em>), contraste frente a modelos 3D en <strong>Navisworks</strong> y análisis de desviaciones, lógica rota y camino crítico sobre programas <strong>Primavera P6</strong> (<code>.xer</code>) y <em>Deltek Acumen Fuse</em>.</p>
+      </article>
+
+      <article class="card-box pillar" style="--p-color:#fbbf24">
+        <span class="tag-top">Misión en Campo &amp; Riesgos</span>
+        <h3>Inspección en sitio y reporting</h3>
+        <p>Desplazamiento a Bibiyana y Siddhirganj para inspeccionar el avance físico real frente a certificaciones mensuales, detectar equipos dañados, restricciones logísticas por el monzón y riesgos contractuales (reclamaciones, garantías y reactivación de subcontratas).</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- RESULTADOS VERIFICADOS EN AMBAS PLANTAS -->
+  <section class="two-col" aria-label="Resultados auditados por planta">
+    <article class="card-box">
+      <span class="section-kicker">Central 1 · En fase inicial de obra</span>
+      <h2>Bibiyana South · 400 MW CCGT</h2>
+      <div class="metrics-grid">
+        <div class="kpi">
+          <b class="warn">Brecha elevada</b>
+          <span>Avance real frente al reportado</span>
+        </div>
+        <div class="kpi">
+          <b>Desviación alta</b>
+          <span>Plazo previsto frente a línea base</span>
+        </div>
+        <div class="kpi">
+          <b>Bajo umbral</b>
+          <span>Calidad de red (Acumen Fuse)</span>
+        </div>
+        <div class="kpi">
+          <b>En evaluación</b>
+          <span>Reclamaciones de plazo y coste</span>
+        </div>
+      </div>
+      <ul class="bullet-list">
+        <li><strong>Desfase en Procura:</strong> divergencia relevante entre el avance físico real y el certificado; equipos principales fabricados pero bloqueados en fábrica (EXW) y necesidad de reasignar el suministro de la caldera de recuperación (HRSG).</li>
+        <li><strong>Logística fluvial y monzón:</strong> embarcadero temporal inacabado y afectado por lluvias estacionales, condicionando el transporte de equipos pesados a las ventanas de navegabilidad del río.</li>
+        <li><strong>Obra civil temprana:</strong> cimentación por pilotes ejecutada parcialmente con tareas pendientes de desmonte y riesgo de paralización o desmovilización del subcontratista civil.</li>
+      </ul>
+    </article>
+
+    <article class="card-box">
+      <span class="section-kicker">Central 2 · Ciclo abierto próximo a PAC</span>
+      <h2>Siddhirganj · 335 MW CCGT</h2>
+      <div class="metrics-grid">
+        <div class="kpi">
+          <b class="ok">Fase avanzada</b>
+          <span>Ejecución global verificada</span>
+        </div>
+        <div class="kpi">
+          <b>Retraso notable</b>
+          <span>Desviación respecto al baseline</span>
+        </div>
+        <div class="kpi">
+          <b>Lógica débil</b>
+          <span>Integridad del cronograma</span>
+        </div>
+        <div class="kpi">
+          <b>Exposición alta</b>
+          <span>Reclamaciones bajo análisis</span>
+        </div>
+      </div>
+      <ul class="bullet-list">
+        <li><strong>Ciclo Abierto vs. Combinado:</strong> obra civil y montaje mecánico prácticamente completados en la fase de ciclo abierto, frente a un grado de avance sensiblemente menor en el alcance de ciclo combinado.</li>
+        <li><strong>Comisionado y aceptación (PAC):</strong> identificación de pendientes críticos previos a la aceptación provisional (bancos de baterías dañados, compresores, válvulas, comunicación DCS y garantías vencidas).</li>
+        <li><strong>Auditoría documental:</strong> revisión masiva de entregables de ingeniería (IFA–IFC), consultas técnicas (RFIs) y no conformidades (NCRs), detectando carencias relevantes de planos <em>As-Built</em>.</li>
+      </ul>
+    </article>
+  </section>
+
+  <!-- METODOLOGÍA EN CAMPO + IMAGEN 2 -->
+  <section class="card-box field-split" aria-labelledby="titulo-campo">
+    <div>
+      <span class="section-kicker">Contraste documental vs. realidad física</span>
+      <h2 id="titulo-campo">Inspección técnica en Bangladesh y contraste con modelo 3D</h2>
+      <p>La revisión documental se complementó con la inspección directa de ambas plantas para validar sobre el terreno el estado real de las unidades constructivas frente a las certificaciones mensuales y los modelos 3D de ingeniería (<strong>Navisworks</strong>).</p>
+      <p>Este trabajo permitió identificar riesgos operativos críticos que no figuraban en los informes de seguimiento estándar: deterioro de almacenes y materiales expuestos al monzón, ausencia de partes de recepción, horas de asistencia técnica agotadas y costes de reactivación de subcontratas desmovilizadas.</p>
+    </div>
+
+    <!-- IMAGEN 2 -->
+    <figure class="photo-frame">
+      <img src="images/foto-modelo-3d-navisworks.png" alt="Comparativa paralela entre fotografía real de obra en Bangladesh y la misma vista en el modelo 3D Navisworks" style="aspect-ratio: auto; object-fit: contain;">
+      <figcaption>Comparativa directa entre el estado físico en obra (izquierda) y el modelo 3D de referencia en Navisworks (derecha).</figcaption>
+    </figure>
+  </section>
+
+  <!-- CIERRE -->
+  <section class="card-box cta-banner" aria-label="Resumen de impacto profesional">
+    <div>
+      <h2>Ingeniería independiente para decisiones financieras de alto impacto</h2>
+      <p>El proyecto consolidó una base objetiva de avance real, plazos en distintos escenarios y exposición contractual sobre <strong>735 MW</strong> de generación eléctrica, aportando visibilidad directa a financiación y dirección de proyecto en un entorno EPC internacional complejo.</p>
+    </div>
+    <a class="btn-back" href="../index.html">Explorar más proyectos</a>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-inner">
+      <span>Due Diligence Bangladesh @ 2017 · Altran · Bibiyana South &amp; Siddhirganj</span>
+      <a class="foot-back" href="../index.html" title="Índice de proyectos" aria-label="Índice de proyectos">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Índice de proyectos">
+          <g transform="rotate(-4 32 32)">
+            <rect x="4" y="14" width="56" height="36" rx="18" fill="#FFD166" stroke="#243049" stroke-width="3.2"/>
+            <circle cx="50" cy="21" r="3" fill="#fff" opacity=".7"/>
+            <g stroke="#243049" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="27" cy="32" r="11.5" fill="#fff"/>
+              <path d="M15.5 32h23M27 20.5v23M19 25c3 3 13 3 16 0M19 39c3-3 13-3 16 0" fill="none"/>
+              <circle cx="36" cy="25" r="1.8" fill="#243049" stroke="none"/>
+            </g>
+            <g>
+              <circle cx="52" cy="44" r="8.5" fill="#fff" stroke="#243049" stroke-width="2.8"/>
+              <path d="M49 47l6-6M50 41h5v5" fill="none" stroke="#243049" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </g>
+        </svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

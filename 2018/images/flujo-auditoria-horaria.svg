@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Arquitectura automatizada de auditoría eléctrica: ingestión VBA, cruce OMIP-OMIE y trazabilidad probatoria">
+  <defs>
+    <linearGradient id="bgA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1020"/>
+      <stop offset="100%" stop-color="#131c36"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bgA)"/>
+  <g font-family="Inter, system-ui, -apple-system, sans-serif">
+    <!-- Title -->
+    <text x="44" y="54" fill="#e2e8f0" font-size="20" font-weight="700">Arquitectura de Auditoría Eléctrica · Trazabilidad por CUPS</text>
+    <text x="44" y="78" fill="#94a3b8" font-size="13">Flujo automatizado desde fuentes horarias y facturas hasta la evidencia visual pericial</text>
+
+    <!-- Column 1: Data Sources -->
+    <rect x="44" y="108" width="212" height="332" rx="14" fill="#111931" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.5"/>
+    <text x="64" y="138" fill="#38bdf8" font-size="12" font-weight="700" letter-spacing="0.06em">1 · FUENTES DE ENTRADA</text>
+
+    <rect x="62" y="158" width="176" height="58" rx="10" fill="#0b1020" stroke="#1e293b"/>
+    <text x="76" y="182" fill="#e2e8f0" font-size="13.5" font-weight="700">Facturas PDF</text>
+    <text x="76" y="202" fill="#94a3b8" font-size="11.5">Epígrafes mensuales e IVA/IGIC</text>
+
+    <rect x="62" y="228" width="176" height="58" rx="10" fill="#0b1020" stroke="#1e293b"/>
+    <text x="76" y="252" fill="#e2e8f0" font-size="13.5" font-weight="700">Liquidaciones Excel</text>
+    <text x="76" y="272" fill="#94a3b8" font-size="11.5">Consumo horario de contador</text>
+
+    <rect x="62" y="298" width="176" height="58" rx="10" fill="#0b1020" stroke="#1e293b"/>
+    <text x="76" y="322" fill="#e2e8f0" font-size="13.5" font-weight="700">Mercado OMIP / OMIE</text>
+    <text x="76" y="342" fill="#94a3b8" font-size="11.5">Referencias horarias y futuros</text>
+
+    <rect x="62" y="368" width="176" height="54" rx="10" fill="#0b1020" stroke="#34d399" stroke-opacity="0.4"/>
+    <text x="76" y="392" fill="#34d399" font-size="13.5" font-weight="700">Contrato Marco</text>
+    <text x="76" y="410" fill="#94a3b8" font-size="11.5">Fórmula fija pactada</text>
+
+    <!-- Arrow 1->2 -->
+    <path d="M 262 274 L 288 274" stroke="#34d399" stroke-width="2.5" stroke-linecap="round"/>
+    <polygon points="284,267 296,274 284,281" fill="#34d399"/>
+
+    <!-- Column 2: Processing Engine -->
+    <rect x="298" y="108" width="212" height="332" rx="14" fill="#111931" stroke="#34d399" stroke-opacity="0.5" stroke-width="1.5"/>
+    <text x="318" y="138" fill="#34d399" font-size="12" font-weight="700" letter-spacing="0.06em">2 · MOTOR DE ANÁLISIS</text>
+
+    <rect x="316" y="158" width="176" height="122" rx="10" fill="#0b1020" stroke="#34d399" stroke-opacity="0.45"/>
+    <text x="330" y="184" fill="#34d399" font-size="14" font-weight="800">Macros VBA</text>
+    <text x="330" y="206" fill="#cbd5e1" font-size="12">• Barrido automático de carpetas</text>
+    <text x="330" y="226" fill="#cbd5e1" font-size="12">• Extracción horaria homogénea</text>
+    <text x="330" y="246" fill="#cbd5e1" font-size="12">• Base única auditada</text>
+    <text x="330" y="266" fill="#94a3b8" font-size="11.5">Trazabilidad por CUPS y mes</text>
+
+    <rect x="316" y="294" width="176" height="128" rx="10" fill="#0b1020" stroke="#38bdf8" stroke-opacity="0.45"/>
+    <text x="330" y="320" fill="#38bdf8" font-size="14" font-weight="800">Power BI &amp; Lógica</text>
+    <text x="330" y="342" fill="#cbd5e1" font-size="12">• Curva horaria de consumo</text>
+    <text x="330" y="362" fill="#cbd5e1" font-size="12">• Reconstrucción contractual</text>
+    <text x="330" y="382" fill="#cbd5e1" font-size="12">• Desagregación por epígrafe</text>
+    <text x="330" y="402" fill="#94a3b8" font-size="11.5">Sin mezclar conceptos ATR</text>
+
+    <!-- Arrow 2->3 -->
+    <path d="M 516 274 L 542 274" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"/>
+    <polygon points="538,267 550,274 538,281" fill="#fbbf24"/>
+
+    <!-- Column 3: Forensic Separation -->
+    <rect x="552" y="108" width="204" height="332" rx="14" fill="#111931" stroke="#fbbf24" stroke-opacity="0.5" stroke-width="1.5"/>
+    <text x="570" y="138" fill="#fbbf24" font-size="12" font-weight="700" letter-spacing="0.06em">3 · EVIDENCIA PERICIAL</text>
+
+    <rect x="570" y="158" width="168" height="126" rx="10" fill="#0b1020" stroke="#34d399" stroke-opacity="0.5"/>
+    <text x="584" y="184" fill="#34d399" font-size="13" font-weight="700">Conceptos Validados</text>
+    <text x="584" y="206" fill="#cbd5e1" font-size="11.5">• Peajes ATR y Capacidad</text>
+    <text x="584" y="224" fill="#cbd5e1" font-size="11.5">• Ajuste OS e Interrumpibilidad</text>
+    <text x="584" y="242" fill="#cbd5e1" font-size="11.5">• FNEE, margen y tributos</text>
+    <text x="584" y="266" fill="#94a3b8" font-size="11">Aislamiento no controvertido</text>
+
+    <rect x="570" y="298" width="168" height="124" rx="10" fill="#0b1020" stroke="#f87171" stroke-opacity="0.6"/>
+    <text x="584" y="324" fill="#f87171" font-size="13" font-weight="700">Foco Controvertido</text>
+    <text x="584" y="346" fill="#cbd5e1" font-size="11.5">Sustitución del coste fijo</text>
+    <text x="584" y="364" fill="#cbd5e1" font-size="11.5">pactado por índice variable</text>
+    <text x="584" y="384" fill="#fbbf24" font-size="11.5" font-weight="600">Mercado Diario + OMIP-OMIE</text>
+    <text x="584" y="406" fill="#94a3b8" font-size="11">Soporte visual tipo Sankey</text>
+
+    <!-- Bottom Summary Strip -->
+    <rect x="44" y="462" width="712" height="96" rx="14" fill="#0e162c" stroke="#334155"/>
+    <text x="64" y="492" fill="#e2e8f0" font-size="14" font-weight="700">Resultado metodológico · Trazabilidad completa factura a factura</text>
+    <text x="64" y="518" fill="#cbd5e1" font-size="12.5">• Conciliación inequívoca entre resúmenes en PDF, desgloses horarios y contrato firmado.</text>
+    <text x="64" y="538" fill="#cbd5e1" font-size="12.5">• Visualización directa ante tribunal separando componentes regulados de la partida en litigio.</text>
+  </g>
+</svg>

@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technical Due Diligence · Bangladesh (735 MW) · Sergio Espada</title>
+<meta name="description" content="Independent Technical Due Diligence and forensic engineering for two combined-cycle power plants in Bangladesh (Bibiyana South 400 MW and Siddhirganj 335 MW), carried out at Altran for a Spanish lender and an international EPC partner.">
+<meta name="theme-color" content="#0b1020">
+<style>
+  :root {
+    --bg: #0b1020;
+    --surface: rgba(255, 255, 255, .045);
+    --surface-2: rgba(255, 255, 255, .075);
+    --border: rgba(255, 255, 255, .10);
+    --text: #e8ecf8;
+    --muted: #9aa4c0;
+    --accent: #38bdf8;
+    --accent-2: #34d399;
+    --warn: #fbbf24;
+    --radius: 15px;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--text);
+    line-height: 1.6;
+    font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+    background:
+      radial-gradient(920px 500px at 8% -10%, rgba(56, 189, 248, .15), transparent 62%),
+      radial-gradient(760px 460px at 92% -4%, rgba(52, 211, 153, .11), transparent 62%),
+      var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { width: min(1100px, 100% - 32px); margin: 0 auto; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  /* --- Header & footer (EspadaSer.github.io style) ----------------------- */
+  .site-head {
+    background: color-mix(in srgb, var(--accent) 6%, var(--bg));
+    border-bottom: 1px solid var(--border);
+    padding: 18px 0 15px;
+  }
+  .head-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
+  .brand a {
+    display: block;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+  }
+  .brand small {
+    display: block;
+    font-size: 0.68rem;
+    font-weight: 400;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+  .head-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-left: auto;
+    flex-wrap: wrap;
+  }
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 2px;
+  }
+  .lang-switch a {
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    color: var(--muted);
+    padding: 4px 9px;
+    border-radius: 999px;
+    line-height: 1.2;
+    transition: color .18s, background .18s;
+  }
+  .lang-switch a:hover { color: var(--text); }
+  .lang-switch a.active { background: var(--accent); color: #0b1020; }
+  .year-badge {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #0b1020;
+    background: var(--accent);
+    padding: 4px 10px;
+    border-radius: 999px;
+    line-height: 1.2;
+  }
+  .back, .foot-back {
+    display: inline-flex;
+    align-items: center;
+    line-height: 0;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: transform .18s, filter .18s;
+  }
+  .back:hover, .foot-back:hover { transform: translateY(-2px); filter: brightness(1.12); }
+  .back svg { width: 52px; height: 52px; display: block; }
+  .foot-back svg { width: 44px; height: 44px; display: block; }
+
+  /* --- Main content ------------------------------------------------------- */
+  main { padding: 26px 0 46px; display: grid; gap: 20px; }
+
+  .card-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+  }
+
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+    gap: 24px;
+    align-items: center;
+    background:
+      linear-gradient(135deg, rgba(56, 189, 248, .06), rgba(52, 211, 153, .05)),
+      var(--surface);
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 13%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 34%, transparent);
+    border-radius: 999px;
+    padding: 5px 12px;
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    margin: 0 0 14px;
+    font-size: clamp(1.5rem, 2.7vw, 2.15rem);
+    line-height: 1.18;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  .lead {
+    margin: 0 0 18px;
+    font-size: 0.98rem;
+    color: var(--text);
+    opacity: .92;
+  }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--muted);
+    background: rgba(255, 255, 255, .055);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 5px 10px;
+  }
+
+  /* --- Images ------------------------------------------------------------- */
+  figure.photo-frame {
+    margin: 0;
+    background: rgba(0, 0, 0, .25);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    overflow: hidden;
+  }
+  figure.photo-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+  figure.photo-frame figcaption {
+    padding: 10px 14px;
+    font-size: 0.78rem;
+    color: var(--muted);
+    background: rgba(11, 16, 32, .65);
+  }
+
+  /* --- Sections & cards --------------------------------------------------- */
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .three-col {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .section-kicker {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  h2 {
+    margin: 0 0 10px;
+    font-size: 1.2rem;
+    letter-spacing: -0.015em;
+  }
+  p { margin: 0 0 12px; color: var(--muted); text-align: justify; }
+  p:last-child { margin-bottom: 0; }
+  strong { color: var(--text); font-weight: 600; }
+
+  .pillar {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform .18s, border-color .18s, background .18s;
+  }
+  .pillar::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: var(--p-color, var(--accent));
+  }
+  .pillar:hover {
+    transform: translateY(-2px);
+    background: var(--surface-2);
+    border-color: color-mix(in srgb, var(--p-color, var(--accent)) 48%, transparent);
+  }
+  .pillar .tag-top {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--p-color, var(--accent));
+    margin-bottom: 6px;
+  }
+  .pillar h3 {
+    margin: 0 0 8px;
+    font-size: 1.04rem;
+    letter-spacing: -0.01em;
+  }
+  .pillar p { font-size: 0.9rem; flex: 1; }
+
+  /* --- Plant KPIs --------------------------------------------------------- */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 14px 0;
+  }
+  .kpi {
+    background: rgba(0, 0, 0, .24);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 10px 12px;
+  }
+  .kpi b {
+    display: block;
+    font-family: var(--mono);
+    font-size: 1.02rem;
+    line-height: 1.2;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi b.ok { color: var(--accent-2); }
+  .kpi b.warn { color: var(--warn); }
+  .kpi span {
+    display: block;
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+  .bullet-list {
+    margin: 10px 0 0;
+    padding-left: 18px;
+    color: var(--muted);
+    font-size: 0.89rem;
+    text-align: justify;
+  }
+  .bullet-list li { margin-bottom: 6px; }
+  .bullet-list li:last-child { margin-bottom: 0; }
+
+  /* --- Field comparison + wide image 2 ------------------------------------ */
+  .field-split {
+    display: grid;
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+    gap: 24px;
+    align-items: center;
+  }
+
+  /* --- Closing CTA -------------------------------------------------------- */
+  .cta-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 24px;
+    border-color: color-mix(in srgb, var(--accent) 30%, var(--border));
+    background:
+      radial-gradient(500px 200px at 0% 50%, rgba(56, 189, 248, .10), transparent 70%),
+      var(--surface);
+  }
+  .cta-banner h2 { margin-bottom: 6px; font-size: 1.12rem; }
+  .cta-banner p { max-width: 74ch; font-size: 0.92rem; }
+  .btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #0b1020;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: filter .15s, transform .15s;
+  }
+  .btn-back:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+  /* --- Footer ------------------------------------------------------------- */
+  .site-foot {
+    border-top: 1px solid var(--border);
+    padding: 18px 0 30px;
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+  .foot-inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .foot-inner a { color: var(--muted); text-decoration: none; }
+  .foot-inner a:hover { color: var(--accent); text-decoration: underline; }
+
+  @media (max-width: 880px) {
+    .hero, .field-split { grid-template-columns: 1fr; }
+    .two-col, .three-col { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) {
+    .metrics-grid { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <div class="brand">
+      <a href="dd-bangladesh.html">Due Diligence · Bangladesh<small>Bibiyana South (400 MW) &amp; Siddhirganj (335 MW) · Altran</small></a>
+    </div>
+    <div class="head-actions">
+      <nav class="lang-switch" aria-label="Language">
+        <a href="../../2017/dd-bangladesh.html" lang="es" hreflang="es">ES</a>
+        <a href="dd-bangladesh.html" class="active" aria-current="page">EN</a>
+      </nav>
+      <span class="year-badge" aria-label="Portfolio year">2017</span>
+      <a class="back" href="../index.html" title="Project index" aria-label="Project index">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Project index">
+          <g transform="rotate(-4 32 32)">
+            <rect x="4" y="14" width="56" height="36" rx="18" fill="#FFD166" stroke="#243049" stroke-width="3.2"/>
+            <circle cx="50" cy="21" r="3" fill="#fff" opacity=".7"/>
+            <g stroke="#243049" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="27" cy="32" r="11.5" fill="#fff"/>
+              <path d="M15.5 32h23M27 20.5v23M19 25c3 3 13 3 16 0M19 39c3-3 13-3 16 0" fill="none"/>
+              <circle cx="36" cy="25" r="1.8" fill="#243049" stroke="none"/>
+            </g>
+            <g>
+              <circle cx="52" cy="44" r="8.5" fill="#fff" stroke="#243049" stroke-width="2.8"/>
+              <path d="M49 47l6-6M50 41h5v5" fill="none" stroke="#243049" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </g>
+        </svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- HERO -->
+  <section class="card-box hero" aria-labelledby="titulo-hero">
+    <div>
+      <span class="eyebrow">Altran Forensic &amp; Contract Management · Field Assignment</span>
+      <h1 id="titulo-hero">Technical Due Diligence of two combined-cycle power plants (735 MW) in Bangladesh</h1>
+      <p class="lead">Independent technical audit conducted for a <strong>Spanish financing institution</strong> and an <strong>international EPC partner</strong> following the insolvency of <strong>Isolux Corsán</strong>, aimed at establishing actual construction progress, contractual exposure, and completion feasibility for <strong>Bibiyana South (400 MW)</strong> and <strong>Siddhirganj (335 MW)</strong>.</p>
+      <div class="pills" aria-label="Key competencies">
+        <span class="pill">Technical Due Diligence</span>
+        <span class="pill">Forensic Engineering</span>
+        <span class="pill">Project Cost &amp; Control</span>
+        <span class="pill">Primavera P6</span>
+        <span class="pill">Navisworks 3D</span>
+        <span class="pill">Field Inspection</span>
+      </div>
+    </div>
+
+    <!-- IMAGE 1 -->
+    <figure class="photo-frame">
+      <img src="../../2017/images/IMG_20170617_120502.jpg" alt="Author on site during the technical field inspection in front of the turbine building and switchyard">
+      <figcaption>On site during the technical field inspection next to the power block and high-voltage switchyard in Bangladesh.</figcaption>
+    </figure>
+  </section>
+
+  <!-- MY ROLE -->
+  <section aria-labelledby="titulo-labor">
+    <div class="card-box" style="margin-bottom: 18px;">
+      <span class="section-kicker">My role &amp; contribution</span>
+      <h2 id="titulo-labor">What did I do in this project?</h2>
+      <p>As an electrical engineer and consultant within the multidisciplinary team of <strong>Altran Forensic &amp; Contract Management Solutions</strong> (and co-signatory of the official Due Diligence technical report), I contributed to the documentary audit, technical-economic control, and on-site verification at both plants in Bangladesh, turning fragmented contractor records into auditable metrics for lender decision-making.</p>
+    </div>
+
+    <div class="three-col">
+      <article class="card-box pillar" style="--p-color:#38bdf8">
+        <span class="tag-top">Procurement &amp; Cost</span>
+        <h3>PO reconciliation &amp; true progress</h3>
+        <p>Audit of purchase orders (POs), reconciliation of pending cost ledgers against issued orders, and assessment of actual manufacturing status, EXW release conditions, and warranties with international OEMs and main/auxiliary equipment suppliers.</p>
+      </article>
+
+      <article class="card-box pillar" style="--p-color:#34d399">
+        <span class="tag-top">Engineering &amp; Planning</span>
+        <h3>Technical verification &amp; schedules</h3>
+        <p>Review of engineering deliverable lists (EDL/VDDL, IFA–IFC status, and <em>As-Built</em> documentation gaps), verification against 3D models in <strong>Navisworks</strong>, and schedule analysis covering broken logic, critical path, and baseline variances using <strong>Primavera P6</strong> (<code>.xer</code>) and <em>Deltek Acumen Fuse</em>.</p>
+      </article>
+
+      <article class="card-box pillar" style="--p-color:#fbbf24">
+        <span class="tag-top">Field Mission &amp; Risk</span>
+        <h3>On-site inspection &amp; risk reporting</h3>
+        <p>Field mission to Bibiyana and Siddhirganj to verify actual physical execution against monthly progress certificates, identify damaged or weathered equipment, monsoon river logistics constraints, and contractual risks (claims, bonds, and subcontractor remobilization).</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- VERIFIED PLANT RESULTS (NEUTRALIZED) -->
+  <section class="two-col" aria-label="Audited plant findings">
+    <article class="card-box">
+      <span class="section-kicker">Plant 1 · Early construction stage</span>
+      <h2>Bibiyana South · 400 MW CCGT</h2>
+      <div class="metrics-grid">
+        <div class="kpi">
+          <b class="warn">Significant gap</b>
+          <span>Actual vs. reported progress</span>
+        </div>
+        <div class="kpi">
+          <b>Major delay</b>
+          <span>Forecast vs. baseline schedule</span>
+        </div>
+        <div class="kpi">
+          <b>Below threshold</b>
+          <span>Schedule quality (Acumen Fuse)</span>
+        </div>
+        <div class="kpi">
+          <b>Under review</b>
+          <span>Time &amp; cost claims</span>
+        </div>
+      </div>
+      <ul class="bullet-list">
+        <li><strong>Procurement lag:</strong> substantial divergence between real physical progress and certified progress; key equipment manufactured yet held at origin (EXW) alongside critical HRSG supply reassignment needs.</li>
+        <li><strong>River logistics &amp; monsoon:</strong> incomplete temporary jetty damaged by seasonal rains, constraining heavy-lift equipment transport to specific river navigability windows.</li>
+        <li><strong>Early civil works:</strong> piling foundation partially executed with pending earthworks and demobilization/claim exposure with the civil subcontractor.</li>
+      </ul>
+    </article>
+
+    <article class="card-box">
+      <span class="section-kicker">Plant 2 · Open cycle nearing PAC</span>
+      <h2>Siddhirganj · 335 MW CCGT</h2>
+      <div class="metrics-grid">
+        <div class="kpi">
+          <b class="ok">Advanced stage</b>
+          <span>Overall verified execution</span>
+        </div>
+        <div class="kpi">
+          <b>Notable delay</b>
+          <span>Variance against baseline</span>
+        </div>
+        <div class="kpi">
+          <b>Weak logic</b>
+          <span>Schedule integrity score</span>
+        </div>
+        <div class="kpi">
+          <b>High exposure</b>
+          <span>Contractual claims reviewed</span>
+        </div>
+      </div>
+      <ul class="bullet-list">
+        <li><strong>Open vs. Combined Cycle:</strong> civil works and mechanical erection substantially completed for the open-cycle phase, contrasting with markedly lower completion across the combined-cycle balance.</li>
+        <li><strong>Commissioning &amp; PAC:</strong> identification of critical punch-list items prior to Provisional Acceptance (damaged battery banks, compressors, valves, DCS interfaces, and expired warranties).</li>
+        <li><strong>Engineering audit:</strong> large-scale audit of technical deliverables (IFA–IFC), Requests for Information (RFIs), and Non-Conformance Reports (NCRs), flagging widespread absence of <em>As-Built</em> drawings.</li>
+      </ul>
+    </article>
+  </section>
+
+  <!-- FIELD METHODOLOGY + WIDE IMAGE 2 -->
+  <section class="card-box field-split" aria-labelledby="titulo-campo">
+    <div>
+      <span class="section-kicker">Document review vs. physical reality</span>
+      <h2 id="titulo-campo">On-site inspection &amp; 3D model comparison</h2>
+      <p>Document review was complemented by direct on-site inspection of both plants to cross-check actual construction unit completion against monthly progress certificates and 3D engineering models (<strong>Navisworks</strong>).</p>
+      <p>This work uncovered critical operational risks omitted from standard tracking reports: warehouse deterioration and monsoon exposure, missing material receiving logs, exhausted Technical Assistance (TA) hours, and remobilization costs for demobilized subcontractors.</p>
+    </div>
+
+    <!-- IMAGE 2 -->
+    <figure class="photo-frame">
+      <img src="../../2017/images/foto-modelo-3d-navisworks.png" alt="Side-by-side comparison between an actual site photograph in Bangladesh and the corresponding Navisworks 3D model view" style="aspect-ratio: auto; object-fit: contain;">
+      <figcaption>Side-by-side comparison between actual site status (left) and the reference Navisworks 3D model (right).</figcaption>
+    </figure>
+  </section>
+
+  <!-- CLOSING CTA -->
+  <section class="card-box cta-banner" aria-label="Professional impact summary">
+    <div>
+      <h2>Independent engineering for high-stakes financial decisions</h2>
+      <p>The engagement consolidated an objective view of actual physical progress, realistic completion scenarios, and contractual exposure across <strong>735 MW</strong> of power generation, providing direct clarity to lenders and project leadership in a complex international EPC environment.</p>
+    </div>
+    <a class="btn-back" href="../index.html">Explore more projects</a>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-inner">
+      <span>Due Diligence Bangladesh @ 2017 · Altran · Bibiyana South &amp; Siddhirganj</span>
+      <a class="foot-back" href="../index.html" title="Project index" aria-label="Project index">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Project index">
+          <g transform="rotate(-4 32 32)">
+            <rect x="4" y="14" width="56" height="36" rx="18" fill="#FFD166" stroke="#243049" stroke-width="3.2"/>
+            <circle cx="50" cy="21" r="3" fill="#fff" opacity=".7"/>
+            <g stroke="#243049" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="27" cy="32" r="11.5" fill="#fff"/>
+              <path d="M15.5 32h23M27 20.5v23M19 25c3 3 13 3 16 0M19 39c3-3 13-3 16 0" fill="none"/>
+              <circle cx="36" cy="25" r="1.8" fill="#243049" stroke="none"/>
+            </g>
+            <g>
+              <circle cx="52" cy="44" r="8.5" fill="#fff" stroke="#243049" stroke-width="2.8"/>
+              <path d="M49 47l6-6M50 41h5v5" fill="none" stroke="#243049" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </g>
+        </svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

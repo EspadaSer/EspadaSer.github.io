@@ -36,6 +36,50 @@ const PROJECTS = [
     color: "#7dd3fc"
   },
   {
+    title: "CSP Contract Management (110 MW)",
+    year: 2018,
+    category: "Energy",
+    scope: "Professional",
+    description: "Contract management and technical traceability at the Crescent Dunes molten-salt solar tower plant (Nevada, USA).",
+    icon: "sun",
+    tags: ["CSP", "Contract Mgmt", "USA"],
+    link: "2018/contract-management-csp.html",
+    color: "#fbbf24"
+  },
+  {
+    title: "Retail Electricity Invoice Audit",
+    year: 2018,
+    category: "Energy",
+    scope: "Professional",
+    description: "VBA/Power BI automation and forensic audit of POOL-OMIP electricity billing across 249 restaurant sites in Spain.",
+    icon: "grid",
+    tags: ["OMIP", "VBA", "Power BI"],
+    link: "2018/auditoria-factura-electrica-retail.html",
+    color: "#34d399"
+  },
+  {
+    title: "Municipal Energy Efficiency Audit",
+    year: 2018,
+    category: "Energy",
+    scope: "Professional",
+    description: "Field verification of street lighting, DWG/KMZ mapping, and audit support for municipal energy investments in Madrid.",
+    icon: "signal",
+    tags: ["Street Lighting", "DWG/KMZ", "ISO 2859-1"],
+    link: "2018/eficiencia-energetica-municipal.html",
+    color: "#22d3ee"
+  },
+  {
+    title: "Technical Due Diligence · Bangladesh (735 MW)",
+    year: 2017,
+    category: "Energy",
+    scope: "Professional",
+    description: "Independent technical audit and site inspection of two combined-cycle plants (Bibiyana South 400 MW and Siddhirganj 335 MW) following Isolux Corsán's insolvency.",
+    icon: "grid",
+    tags: ["Due Diligence", "CCGT", "Bangladesh"],
+    link: "2017/dd-bangladesh.html",
+    color: "#38bdf8"
+  },
+  {
     title: "SwissKitePower",
     year: 2013,
     category: "Energy",

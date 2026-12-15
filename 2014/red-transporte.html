@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cables en redes de transporte · Sergio Espada</title>
+<meta name="description" content="Herramienta de cálculo para dimensionar la sección y verificar la distancia máxima de cables en redes de transporte y distribución. Proyecto de fin de grado, 2014.">
+<meta name="theme-color" content="#0b1020">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <img src="images/torre-transporte-logo.svg" alt="">
+      </div>
+      <a href="red-transporte.html">Cables · Redes de transporte<small>Herramienta de cálculo</small></a>
+    </div>
+    <div class="head-actions">
+      <nav class="sub-nav" aria-label="Páginas del proyecto">
+        <a href="red-transporte.html" class="active" aria-current="page">Proyecto</a>
+        <a href="red-transporte-excel.html">Libro Excel</a>
+      </nav>
+      <nav class="lang-switch" aria-label="Idioma">
+        <a href="red-transporte.html" class="active" aria-current="page">ES</a>
+        <a href="../en/2014/red-transporte.html" lang="en" hreflang="en">EN</a>
+      </nav>
+      <span class="year-badge" aria-label="Año en portfolio">2014</span>
+      <a class="back" href="../index.html" title="Índice de proyectos" aria-label="Índice de proyectos"><img src="../index/links/webicont.svg" alt="Índice de proyectos"></a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card-box hero" aria-labelledby="titulo-hero">
+    <div>
+      <span class="eyebrow">Complemento para cálculos del trabajo de fin de grado</span>
+      <h1 id="titulo-hero">Sección y distancia de <span>cables</span> en redes de transporte</h1>
+      <p class="lede">Herramienta de cálculo para dimensionar la sección del conductor y comprobar el recorrido máximo admisible en líneas de transporte y distribución, verificando de forma conjunta caída de tensión y ampacidad.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#calculadora">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M6 15V9m5 6V4m5 11v-7"/></svg>
+          Abrir calculadora
+        </a>
+        <a class="btn btn-ghost" href="assets/cables-red-transporte.xlsx" download>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>
+          Descargar Excel (.xlsx)
+        </a>
+      </div>
+    </div>
+
+    <aside class="hero-card" aria-label="Resultado del ejemplo de referencia">
+      <h2>Ejemplo de referencia · 66 kV</h2>
+      <div class="stat"><strong>400 mm²</strong><span>Aluminio XLPE</span></div>
+      <div class="stat"><strong>2,059 %</strong><span>Caída de tensión</span></div>
+      <div class="stat"><strong>478,4 A</strong><span>Intensidad admisible</span></div>
+      <div class="stat"><strong>20,39 km</strong><span>Distancia máxima</span></div>
+      <div class="stat"><strong style="color:var(--good)">CUMPLE</strong><span>Caída + ampacidad + distancia</span></div>
+      <p class="small muted" style="margin:12px 0 0">Caso base: 66 kV trifásico, 45 MW, 14 km, cosφ 0,95, η 0,98, Al a 90 °C.</p>
+    </aside>
+  </section>
+
+  <section class="card-box" id="que-hace" aria-labelledby="titulo-criterios">
+    <span class="section-kicker">Metodología de dimensionamiento</span>
+    <div class="section-head">
+      <div>
+        <h2 id="titulo-criterios">Qué resuelve la herramienta</h2>
+        <p>Combina el criterio de caída de tensión con el de intensidad admisible y con la comprobación geométrica del recorrido sobre un modelo de línea corta con R y X concentrados.</p>
+      </div>
+    </div>
+    <div class="grid">
+      <article class="card" style="--c:#fbbf24">
+        <span class="tag-top">Criterio 1</span>
+        <h3>Sección por caída de tensión</h3>
+        <p>Calcula la corriente nominal, la resistividad efectiva a la temperatura de servicio, la resistencia máxima admisible y la sección teórica antes de buscar la primera sección normalizada válida.</p>
+        <div class="tags"><span class="tag">I_n</span><span class="tag">ρ_ef</span><span class="tag">S_calc</span></div>
+      </article>
+      <article class="card" style="--c:#7dd3fc">
+        <span class="tag-top">Criterio 2</span>
+        <h3>Distancia máxima admisible</h3>
+        <p>Con la sección seleccionada resuelve la longitud límite para el salto de tensión permitido y la contrasta frente al recorrido real. En el Excel se acompaña de barrido y gráfica ΔU(L).</p>
+        <div class="tags"><span class="tag">L_max</span><span class="tag">Margen</span><span class="tag">Barrido</span></div>
+      </article>
+      <article class="card" style="--c:#34d399">
+        <span class="tag-top">Criterio 3</span>
+        <h3>Comprobación de ampacidad</h3>
+        <p>Corrige la intensidad admisible base por material y sección mediante el factor k_corr y la compara con la corriente de carga. Es el filtro que descarta 240 y 300 mm² en el ejemplo de 66 kV.</p>
+        <div class="tags"><span class="tag">I_adm</span><span class="tag">k_corr</span><span class="tag">Filtro térmico</span></div>
+      </article>
+      <article class="card" style="--c:#a78bfa">
+        <span class="tag-top">Trazabilidad</span>
+        <h3>Calculadora web y libro Excel</h3>
+        <p>La calculadora reproduce en el navegador las ecuaciones principales de la hoja <code>Entrada_Calculo</code>, y el libro <code>.xlsx</code> conserva las tablas editables y la verificación completa.</p>
+        <div class="tags"><span class="tag">TFG 2014</span><span class="tag">66 kV</span><span class="tag">400 mm²</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="card-box" id="calculadora" aria-labelledby="titulo-calc">
+    <span class="section-kicker">Cálculo interactivo en el navegador</span>
+    <div class="section-head">
+      <div>
+        <h2 id="titulo-calc">Calculadora de sección y distancia</h2>
+        <p>Modifica los parámetros del tramo para observar en tiempo real la sección seleccionada, la caída de tensión, la ampacidad corregida y la distancia máxima.</p>
+      </div>
+      <span class="pill">Modelo RL · Línea corta</span>
+    </div>
+
+    <form id="calc-form" autocomplete="off">
+      <div class="calc-grid">
+        <div>
+          <div class="field-row">
+            <div class="field">
+              <label for="system">Sistema</label>
+              <select id="system" name="system">
+                <option value="Trifásico" selected>Trifásico</option>
+                <option value="Monofásico">Monofásico</option>
+                <option value="Bifásico">Bifásico</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="material">Material</label>
+              <select id="material" name="material">
+                <option value="Aluminio" selected>Aluminio</option>
+                <option value="Cobre">Cobre</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-row" style="margin-top:12px">
+            <div class="field">
+              <label for="voltage">Tensión nominal U_n (kV)</label>
+              <input id="voltage" name="voltage" type="number" step="0.1" min="0.1" value="66">
+            </div>
+            <div class="field">
+              <label for="power">Potencia activa P (MW)</label>
+              <input id="power" name="power" type="number" step="0.1" min="0" value="45">
+            </div>
+          </div>
+
+          <div class="field-row" style="margin-top:12px">
+            <div class="field">
+              <label for="cosphi">Factor de potencia cosφ</label>
+              <input id="cosphi" name="cosphi" type="number" step="0.01" min="0.0001" max="1" value="0.95">
+            </div>
+            <div class="field">
+              <label for="eta">Rendimiento η</label>
+              <input id="eta" name="eta" type="number" step="0.01" min="0.0001" max="1" value="0.98">
+            </div>
+          </div>
+
+          <div class="field-row" style="margin-top:12px">
+            <div class="field">
+              <label for="length">Longitud del recorrido L (km)</label>
+              <input id="length" name="length" type="number" step="0.1" min="0" value="14">
+            </div>
+            <div class="field">
+              <label for="frequency">Frecuencia f (Hz)</label>
+              <input id="frequency" name="frequency" type="number" step="1" min="0" value="50">
+            </div>
+          </div>
+
+          <div class="field-row" style="margin-top:12px">
+            <div class="field">
+              <label for="temp">Temperatura de servicio T (°C)</label>
+              <input id="temp" name="temp" type="number" step="1" min="-20" max="120" value="90">
+            </div>
+            <div class="field">
+              <label for="kca">Factor pelicular k_CA (S_calc)</label>
+              <input id="kca" name="kca" type="number" step="0.01" min="0" value="1.03">
+            </div>
+          </div>
+
+          <div class="field-row" style="margin-top:12px">
+            <div class="field">
+              <label for="dmax">Caída máxima admisible (%)</label>
+              <input id="dmax" name="dmax" type="number" step="0.1" min="0" value="3.0">
+            </div>
+            <div class="field">
+              <label for="xref">Reactancia X_ref (Ω/km)</label>
+              <input id="xref" name="xref" type="number" step="0.001" min="0" value="0.115">
+            </div>
+          </div>
+
+          <div class="field-row" style="margin-top:12px">
+            <div class="field">
+              <label for="ampacity">Comprobar ampacidad</label>
+              <select id="ampacity" name="ampacity">
+                <option value="Sí" selected>Sí</option>
+                <option value="No">No</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="kcorr">Factor de corrección k_corr</label>
+              <input id="kcorr" name="kcorr" type="number" step="0.01" min="0" value="0.92">
+            </div>
+          </div>
+
+          <div class="field-row" style="margin-top:12px">
+            <div class="field">
+              <label for="mode">Modo de selección</label>
+              <select id="mode" name="mode">
+                <option value="Automática" selected>Automática</option>
+                <option value="Manual">Manual</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="manualS">Sección manual (mm²)</label>
+              <select id="manualS" name="manualS" disabled>
+                <option value="16">16 mm²</option>
+                <option value="25">25 mm²</option>
+                <option value="35">35 mm²</option>
+                <option value="50">50 mm²</option>
+                <option value="70">70 mm²</option>
+                <option value="95">95 mm²</option>
+                <option value="120">120 mm²</option>
+                <option value="150">150 mm²</option>
+                <option value="185">185 mm²</option>
+                <option value="240">240 mm²</option>
+                <option value="300">300 mm²</option>
+                <option value="400" selected>400 mm²</option>
+                <option value="500">500 mm²</option>
+                <option value="630">630 mm²</option>
+                <option value="800">800 mm²</option>
+                <option value="1000">1000 mm²</option>
+                <option value="1200">1200 mm²</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="calc-foot">
+            <button class="reset" id="reset-calc" type="button">Restaurar ejemplo</button>
+            <span class="hint">Cálculo local en el navegador equivalente a <code>Entrada_Calculo</code>.</span>
+          </div>
+        </div>
+
+        <div class="calc-results" aria-live="polite">
+          <div class="result"><p class="k">Corriente nominal (A)</p><p class="v" id="out-I">—</p></div>
+          <div class="result"><p class="k">Factor de sistema k_sis</p><p class="v" id="out-ksis">—</p></div>
+          <div class="result"><p class="k">Factor de recorrido b</p><p class="v" id="out-b">—</p></div>
+          <div class="result"><p class="k">Seno φ</p><p class="v" id="out-sin">—</p></div>
+          <div class="result"><p class="k">ΔU_max admisible (V)</p><p class="v" id="out-dumax">—</p></div>
+          <div class="result"><p class="k">ρ_ef (Ω·mm²/m)</p><p class="v" id="out-rho">—</p></div>
+          <div class="result"><p class="k">R_max admisible (Ω/km)</p><p class="v" id="out-rmax">—</p></div>
+          <div class="result"><p class="k">S_calc teórica (mm²)</p><p class="v" id="out-scalc">—</p></div>
+          <div class="result accent" id="sel-card"><p class="k">Sección seleccionada</p><p class="v" id="out-sel">—</p></div>
+          <div class="result"><p class="k">R_sel a T (Ω/km)</p><p class="v" id="out-rsel">—</p></div>
+          <div class="result"><p class="k">ΔU_sel (V)</p><p class="v" id="out-duv">—</p></div>
+          <div class="result"><p class="k">ΔU_sel (%)</p><p class="v" id="out-dup">—</p></div>
+          <div class="result"><p class="k">I_adm corr. (A)</p><p class="v" id="out-iadm">—</p></div>
+          <div class="result"><p class="k">L_max (km)</p><p class="v" id="out-lmax">—</p></div>
+          <div class="result"><p class="k">Margen de caída (pp)</p><p class="v" id="out-margin-u">—</p></div>
+          <div class="result"><p class="k">Margen de ampacidad (A)</p><p class="v" id="out-margin-i">—</p></div>
+          <div class="result wide good" id="verdict-card"><p class="k">Veredicto global</p><p class="v" id="out-verdict">—</p></div>
+          <div class="result wide"><p class="k">Comentario</p><p class="v" id="out-comment">—</p></div>
+        </div>
+      </div>
+    </form>
+  </section>
+
+  <section class="card-box" id="ejemplo" aria-labelledby="titulo-ejemplo">
+    <span class="section-kicker">Caso de validación</span>
+    <div class="section-head">
+      <div>
+        <h2 id="titulo-ejemplo">Ejemplo resuelto · Subtransporte a 66 kV</h2>
+        <p>Enlace de 45 MW a lo largo de 14 km que muestra por qué el criterio térmico puede imponerse sobre el límite de caída de tensión.</p>
+      </div>
+      <span class="pill accent">Caso de referencia</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Concepto</th><th class="num">Valor</th><th>Concepto</th><th class="num">Valor</th></tr></thead>
+        <tbody>
+          <tr><td>Sistema / tensión</td><td class="num">Trifásico / 66 kV</td><td>Corriente nominal I_n</td><td class="num">422,82 A</td></tr>
+          <tr><td>Potencia / cosφ / η</td><td class="num">45 MW / 0,95 / 0,98</td><td>Resistividad efectiva ρ_ef</td><td class="num">0,037768 Ω·mm²/m</td></tr>
+          <tr><td>Longitud / material / T</td><td class="num">14 km / Al / 90 °C</td><td>Sección teórica S_calc</td><td class="num">228,23 mm²</td></tr>
+          <tr><td>Reactancia X_ref</td><td class="num">0,115 Ω/km</td><td>Sección seleccionada S_sel</td><td class="num">400 mm²</td></tr>
+          <tr><td>Caída máxima admisible</td><td class="num">3,0 %</td><td>Caída con 400 mm²</td><td class="num">2,059 %</td></tr>
+          <tr><td>Factor de corrección k_corr</td><td class="num">0,92</td><td>Intensidad admisible corregida</td><td class="num">478,4 A</td></tr>
+          <tr><td>Longitud máxima L_max</td><td class="num">20,39 km</td><td>Margen de distancia</td><td class="num">+6,39 km</td></tr>
+        </tbody>
+      </table>
+      <div class="table-note">
+        <strong>Por qué no 240 mm² ni 300 mm²:</strong> con 240 mm² cumple la caída (2,970 %), pero su intensidad admisible corregida es 368 A, inferior a los 422,82 A de carga. Con 300 mm² alcanza 414 A, todavía insuficiente; 400 mm² sí cumple ambos criterios (478,4 A).
+      </div>
+    </div>
+  </section>
+
+  <section class="card-box" id="hojas" aria-labelledby="titulo-hojas">
+    <span class="section-kicker">Estructura del libro de cálculo y alcance</span>
+    <div class="section-head">
+      <div>
+        <h2 id="titulo-hojas">Organización del Excel y supuestos</h2>
+        <p>Cinco hojas sin macros donde se separan entradas editables, tablas base y resultados, junto con las hipótesis del modelo eléctrico.</p>
+      </div>
+      <a class="btn btn-ghost" href="red-transporte-excel.html">Ver detalle de fórmulas</a>
+    </div>
+    <div class="table-wrap" style="margin-bottom:18px">
+      <table>
+        <thead><tr><th>Hoja</th><th>Contenido</th><th>Uso</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Entrada_Calculo</strong></td><td>Datos del tramo, criterios, resultados y veredicto.</td><td>Panel principal de cálculo.</td></tr>
+          <tr><td><strong>Tablas</strong></td><td>Materiales, secciones estándar, R20, k_CA, ampacidades base y evaluación por sección.</td><td>Base editable del dimensionamiento.</td></tr>
+          <tr><td><strong>Distancias</strong></td><td>L_max, margen, veredicto y barrido de distancias con gráfica.</td><td>Comprobación del recorrido.</td></tr>
+          <tr><td><strong>Ejemplo</strong></td><td>Caso de 66 kV, 45 MW y 14 km, con valores vinculados y chequeo.</td><td>Trazabilidad y validación.</td></tr>
+          <tr><td><strong>Notas_Limitaciones</strong></td><td>Supuestos, modelo, normativa a revisar y exclusiones.</td><td>Documentación técnica.</td></tr>
+        </tbody>
+      </table>
+      <div class="table-note">Las ampacidades de la hoja <code>Tablas</code> son referencias orientativas para cable XLPE enterrado; deben ajustarse a la norma y ficha del fabricante aplicables.</div>
+    </div>
+
+    <div class="prose">
+      <ul>
+        <li><strong>Modelo de línea corta:</strong> ΔU ≈ b·I·L·(R·cosφ + X·sinφ), con b = √3 en trifásico y 2 en monofásico/bifásico, bajo carga equilibrada y tensión nominal constante.</li>
+        <li><strong>Alcance no incluido:</strong> corriente capacitiva, efecto Ferranti, pérdidas en pantallas, cortocircuito térmico, cálculo mecánico (vanos, viento/hielo), distancias de seguridad, armónicos ni optimización económica.</li>
+        <li><strong>Temperatura y efecto pelicular:</strong> R(T) = R20·(1+α20·(T−20))·k_CA, con parámetros base editables.</li>
+        <li><strong>Normativa de referencia:</strong> REBT (RD 842/2002) e ITC-BT-19 en baja tensión; RLAT (RD 223/2008) e ITC-LAT 06/07 en alta tensión; UNE-EN 60228 e IEC 60287 / UNE 211435.</li>
+      </ul>
+    </div>
+    <div class="note blue">Herramienta técnica y didáctica derivada del TFG de 2014; no sustituye a la normativa vigente ni a un cálculo firmado por técnico competente.</div>
+  </section>
+
+  <section class="card-box cta-banner" aria-label="Otros proyectos del portfolio">
+    <div>
+      <h2>Cálculo eléctrico transparente y reproducible</h2>
+      <p>Combinación de modelo analítico trazable en hoja de cálculo y verificación interactiva en navegador para el predimensionamiento de líneas eléctricas.</p>
+    </div>
+    <a class="btn-back" href="../index.html">Explorar más proyectos</a>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-inner">
+      <span>Cables en redes de transporte @ 2014</span>
+      <a class="foot-back" href="../index.html" title="Índice de proyectos" aria-label="Índice de proyectos"><img src="../index/links/webicont.svg" alt="Índice de proyectos"></a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/calculator.js"></script>
+</body>
+</html>

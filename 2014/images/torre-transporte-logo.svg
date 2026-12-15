@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="Torre eléctrica de alta tensión">
+  <title>torre-transporte-logo.svg</title>
+  <path d="M3 13 Q11 14 18.5 7 M29.5 7 Q37 14 45 13 M3 26 Q7.5 26.5 11.5 19.5 M36.5 19.5 Q40.5 26.5 45 26" fill="none" stroke="#7dd3fc" stroke-width="1.9" stroke-linecap="round"/>
+  <path d="M11 17 H37 M15 17 L18.5 7 L24 14.5 L29.5 7 L33 17 M18 17 L21 25 L14 43 M30 17 L27 25 L34 43" fill="none" stroke="#fbbf24" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M11.5 17 V19.5 M36.5 17 V19.5 M11 17 L18 20 M37 17 L30 20 M19 18 L27 25 M29 18 L21 25 M20.5 27 L32.5 41 M27.5 27 L15.5 41 M17 34 H31" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

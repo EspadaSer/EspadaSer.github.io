@@ -64,6 +64,7 @@ const PROJECTS = [
     scope: "Professional",
     description: "Field verification of street lighting, DWG/KMZ mapping, and audit support for municipal energy investments in Madrid.",
     icon: "signal",
+    iconSrc: "../2018/images/alumbrado-logo.svg",
     tags: ["Street Lighting", "DWG/KMZ", "ISO 2859-1"],
     link: "2018/eficiencia-energetica-municipal.html",
     color: "#22d3ee"
@@ -92,12 +93,25 @@ const PROJECTS = [
     color: "#38bdf8"
   },
   {
+    title: "Transmission cables",
+    year: 2014,
+    category: "Energy",
+    scope: "Personal",
+    description: "Calculation tool for cable cross-section and route distance in transmission and distribution networks, derived from the 2014 final degree project.",
+    icon: "grid",
+    iconSrc: "../2014/images/torre-transporte-logo.svg",
+    tags: ["Transmission grids", "Cables", "TFG 2014"],
+    link: "2014/red-transporte.html",
+    color: "#fbbf24"
+  },
+  {
     title: "PV Analyzer",
     year: 2015,
     category: "Energy",
     scope: "Professional",
     description: "Electrical testing solution to verify and diagnose the performance of photovoltaic arrays.",
     icon: "sun",
+    iconSrc: "../index/assets/pv-logo.svg",
     tags: ["Photovoltaics", "Diagnostics"],
     link: "2015/index.html",
     color: "#fbbf24"

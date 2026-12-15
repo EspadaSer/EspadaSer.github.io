@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="Alumbrado público">
+  <title>alumbrado-logo.svg</title>
+  <defs>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>
+  <polygon points="22.5,12.5 31.5,12.5 39,40.5 18,40.5" fill="url(#beam)"/>
+  <path d="M8 42 H40" fill="none" stroke="#22d3ee" stroke-width="2.3" stroke-linecap="round"/>
+  <path d="M14 42 V10 L19 8 H32.5" fill="none" stroke="#22d3ee" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M22.5 10.8 H31" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

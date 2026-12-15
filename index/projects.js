@@ -76,6 +76,7 @@ const PROJECTS = [
     scope: "Profesional",
     description: "Inspección de campo en alumbrado público, cruce DWG/KMZ y soporte al peritaje de inversiones municipales en Madrid.",
     icon: "signal",
+    iconSrc: "2018/images/alumbrado-logo.svg",
     tags: ["Alumbrado", "DWG/KMZ", "ISO 2859-1"],
     link: "2018/eficiencia-energetica-municipal.html",
     color: "#22d3ee"
@@ -104,12 +105,25 @@ const PROJECTS = [
     color: "#38bdf8"
   },
   {
+    title: "Cables en redes de transporte",
+    year: 2014,
+    category: "Energía",
+    scope: "Personal",
+    description: "Herramienta de cálculo para la sección y la distancia de cables en redes de transporte y distribución, derivada del TFG de 2014.",
+    icon: "grid",
+    iconSrc: "2014/images/torre-transporte-logo.svg",
+    tags: ["Redes de transporte", "Cables", "TFG 2014"],
+    link: "2014/red-transporte.html",
+    color: "#fbbf24"
+  },
+  {
     title: "PV Analyzer",
     year: 2015,
     category: "Energía",
     scope: "Profesional",
     description: "Solución de pruebas eléctricas para verificar y diagnosticar el rendimiento de arrays fotovoltaicos.",
     icon: "sun",
+    iconSrc: "index/assets/pv-logo.svg",
     tags: ["Fotovoltaica", "Diagnóstico"],
     link: "2015/index.html",
     color: "#fbbf24"

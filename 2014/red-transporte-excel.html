@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Libro Excel · Cables en redes de transporte · Sergio Espada</title>
+<meta name="description" content="Estructura, fórmulas y alcance de la herramienta Excel para el cálculo de sección y distancia de cables en redes de transporte.">
+<meta name="theme-color" content="#0b1020">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <img src="images/torre-transporte-logo.svg" alt="">
+      </div>
+      <a href="red-transporte.html">Cables · Redes de transporte<small>Documentación del libro Excel</small></a>
+    </div>
+    <div class="head-actions">
+      <nav class="sub-nav" aria-label="Páginas del proyecto">
+        <a href="red-transporte.html">Proyecto</a>
+        <a href="red-transporte-excel.html" class="active" aria-current="page">Libro Excel</a>
+      </nav>
+      <nav class="lang-switch" aria-label="Idioma">
+        <a href="red-transporte-excel.html" class="active" aria-current="page">ES</a>
+        <a href="../en/2014/red-transporte-excel.html" lang="en" hreflang="en">EN</a>
+      </nav>
+      <span class="year-badge" aria-label="Año en portfolio">2014</span>
+      <a class="back" href="../index.html" title="Índice de proyectos" aria-label="Índice de proyectos"><img src="../index/links/webicont.svg" alt="Índice de proyectos"></a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card-box hero" aria-labelledby="titulo-excel">
+    <div>
+      <span class="eyebrow">Libro de cálculo</span>
+      <h1 id="titulo-excel">La hoja de cálculo para <span>sección y distancia</span></h1>
+      <p class="lede">Libro de cinco hojas con entradas diferenciadas, tablas editables, fórmulas trazables y un ejemplo resuelto. Compatible con Microsoft Excel y LibreOffice Calc.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="assets/cables-red-transporte.xlsx" download>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>
+          Descargar Excel (.xlsx)
+        </a>
+        <a class="btn btn-ghost" href="red-transporte.html#calculadora">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M6 15V9m5 6V4m5 11v-7"/></svg>
+          Probar calculadora web
+        </a>
+      </div>
+    </div>
+
+    <aside class="hero-card" aria-label="Resumen del libro Excel">
+      <h2>Resumen del libro</h2>
+      <div class="stat"><strong>5</strong><span>Hojas de cálculo</span></div>
+      <div class="stat"><strong>17</strong><span>Secciones estándar</span></div>
+      <div class="stat"><strong>2</strong><span>Materiales (Cu / Al)</span></div>
+      <div class="stat"><strong>1</strong><span>Ejemplo verificado</span></div>
+      <div class="stat"><strong style="color:var(--good)">CUMPLE</strong><span>Veredicto del ejemplo</span></div>
+      <p class="small muted" style="margin:12px 0 0">Caso de prueba: 66 kV, 45 MW, 14 km, aluminio a 90 °C, 400 mm².</p>
+    </aside>
+  </section>
+
+  <section class="card-box" id="contenido" aria-labelledby="titulo-contenido">
+    <span class="section-kicker">Estructura del archivo</span>
+    <div class="section-head">
+      <div>
+        <h2 id="titulo-contenido">Qué contiene cada hoja</h2>
+        <p>Separación deliberada entre celdas de entrada, tablas editables, comprobación de recorrido y documentación técnica.</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Hoja</th><th>Contenido</th><th>Entradas y cálculos</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Entrada_Calculo</strong></td><td>Panel principal: datos del tramo, criterios, resultados y veredicto.</td><td>Entradas en amarillo; fórmulas en azul; veredicto condicional.</td></tr>
+          <tr><td><strong>Tablas</strong></td><td>Materiales, secciones estándar, R20, k_CA, ampacidades base y evaluación de cada sección.</td><td>Valores base editables; columna APTA 0/1.</td></tr>
+          <tr><td><strong>Distancias</strong></td><td>L_max, margen, veredicto y barrido de distancias con gráfica.</td><td>Fórmulas vinculadas a la sección seleccionada.</td></tr>
+          <tr><td><strong>Ejemplo</strong></td><td>Caso de 66 kV, 45 MW y 14 km con valores vinculados y chequeo.</td><td>Referencias a Entrada_Calculo y Distancias.</td></tr>
+          <tr><td><strong>Notas_Limitaciones</strong></td><td>Supuestos, modelo, normativa a revisar y exclusiones.</td><td>Documentación de referencia sin cálculo.</td></tr>
+        </tbody>
+      </table>
+      <div class="table-note">El libro no contiene macros. Las fórmulas emplean funciones estándar compatibles con Excel y LibreOffice Calc.</div>
+    </div>
+  </section>
+
+  <section class="card-box" id="formulas" aria-labelledby="titulo-formulas">
+    <span class="section-kicker">Formulación implementada</span>
+    <div class="section-head">
+      <div>
+        <h2 id="titulo-formulas">Fórmulas clave</h2>
+        <p>La caída de tensión se evalúa con R y X concentrados y la selección busca la primera sección normalizada que cumple caída y ampacidad.</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Magnitud</th><th>Fórmula</th><th>Notas</th></tr></thead>
+        <tbody>
+          <tr><td>Corriente nominal</td><td class="mono">I_n = P·1000 / (k_sis·U_n·cosφ·η)</td><td>k_sis = √3 en trifásico; 1 en monofásico/bifásico.</td></tr>
+          <tr><td>Resistividad efectiva</td><td class="mono">ρ_ef = ρ20·(1+α20·(T−20))·k_CA</td><td>ρ20 y α20 según material seleccionado.</td></tr>
+          <tr><td>Resistencia máxima</td><td class="mono">R_max = (ΔU_max/(b·I_n·L) − X·sinφ)/cosφ</td><td>b = √3 trifásico; 2 monofásico/bifásico.</td></tr>
+          <tr><td>Sección teórica</td><td class="mono">S_calc = 1000·ρ_ef / R_max</td><td>Valor continuo previo a normalización.</td></tr>
+          <tr><td>Caída de tensión</td><td class="mono">ΔU = b·I_n·L·(R_sel·cosφ + X·sinφ)</td><td>ΔU% = ΔU/(10·U_n).</td></tr>
+          <tr><td>Intensidad admisible</td><td class="mono">I_adm = I_adm,base·k_corr</td><td>Base por material y sección.</td></tr>
+          <tr><td>Distancia máxima</td><td class="mono">L_max = ΔU_max / (b·I_n·(R_sel·cosφ + X·sinφ))</td><td>Longitud límite para la sección elegida.</td></tr>
+          <tr><td>Selección automática</td><td class="mono">Primera sección con ΔU% ≤ límite e I_adm ≥ I_n</td><td>Evaluada en columna APTA si está activa la ampacidad.</td></tr>
+        </tbody>
+      </table>
+      <div class="table-note">Todas las fórmulas utilizan referencias absolutas y entradas desbloqueadas en <code>Entrada_Calculo</code> y <code>Tablas</code>.</div>
+    </div>
+  </section>
+
+  <section class="card-box" id="ejemplo" aria-labelledby="titulo-chequeo">
+    <span class="section-kicker">Comprobación cruzada</span>
+    <div class="section-head">
+      <div>
+        <h2 id="titulo-chequeo">Ejemplo y chequeo de coherencia</h2>
+        <p>Resultados obtenidos en el caso de referencia para verificar la consistencia entre hojas.</p>
+      </div>
+      <span class="pill accent">66 kV · 45 MW · 14 km</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Concepto</th><th class="num">Valor</th><th>Concepto</th><th class="num">Valor</th></tr></thead>
+        <tbody>
+          <tr><td>Corriente nominal I_n</td><td class="num">422,82 A</td><td>Sección teórica S_calc</td><td class="num">228,23 mm²</td></tr>
+          <tr><td>Resistividad efectiva ρ_ef</td><td class="num">0,037768 Ω·mm²/m</td><td>Sección seleccionada S_sel</td><td class="num">400 mm²</td></tr>
+          <tr><td>R_sel a 90 °C</td><td class="num">0,101742 Ω/km</td><td>Caída con 400 mm²</td><td class="num">2,059 %</td></tr>
+          <tr><td>Intensidad admisible corregida</td><td class="num">478,4 A</td><td>Longitud máxima L_max</td><td class="num">20,39 km</td></tr>
+          <tr><td>Margen de caída</td><td class="num">0,941 pp</td><td>Margen de ampacidad</td><td class="num">55,58 A</td></tr>
+          <tr><td>Veredicto global</td><td class="num" style="color:var(--good)">CUMPLE</td><td>Chequeo del ejemplo</td><td class="num" style="color:var(--good)">Coherente</td></tr>
+        </tbody>
+      </table>
+      <div class="table-note"><strong>Por qué no 240 mm²:</strong> cumple caída (2,970 %) pero I_adm corregida = 368 A &lt; 422,82 A. Con 300 mm², I_adm = 414 A, todavía insuficiente. 400 mm² aporta 478,4 A y L_max = 20,39 km.</div>
+    </div>
+  </section>
+
+  <section class="card-box" id="notas" aria-labelledby="titulo-notas">
+    <span class="section-kicker">Recomendaciones y alcance</span>
+    <div class="section-head">
+      <div>
+        <h2 id="titulo-notas">Abrir, revisar y limitaciones</h2>
+        <p>Buenas prácticas de edición y límites físicos del modelo simplificado.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <ul>
+        <li><strong>Abrir:</strong> descarga <code>cables-red-transporte.xlsx</code> y ábrelo con Excel o LibreOffice Calc. Al modificar una entrada, confirma el recálculo automático del libro.</li>
+        <li><strong>Revisar:</strong> las entradas están desbloqueadas en <code>Entrada_Calculo</code>; los parámetros base en <code>Tablas</code> y el barrido de recorrido en <code>Distancias</code>.</li>
+        <li><strong>Modelo:</strong> línea corta con R y X concentrados, carga equilibrada y tensión nominal constante. No modela corriente capacitiva, efecto Ferranti, pantallas, cortocircuito ni esfuerzos mecánicos.</li>
+        <li><strong>Ampacidad y normativa:</strong> las bases son orientativas para XLPE enterrado y deben contrastarse con REBT/ITC-BT-19, RLAT/ITC-LAT 06/07, UNE-EN 60228 e IEC 60287 / UNE 211435.</li>
+      </ul>
+    </div>
+    <div class="note" style="margin-top:16px">Esta herramienta es un apoyo técnico y didáctico; no sustituye a la normativa oficial ni a un cálculo firmado por ingeniero competente.</div>
+  </section>
+
+  <section class="card-box cta-banner" aria-label="Navegación del proyecto">
+    <div>
+      <h2>¿Prefieres probar el cálculo directamente en el navegador?</h2>
+      <p>La página principal del proyecto incluye una calculadora interactiva sincronizada con estas mismas ecuaciones.</p>
+    </div>
+    <a class="btn-back" href="red-transporte.html#calculadora">Ir a la calculadora</a>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-inner">
+      <span>Cables en redes de transporte @ 2014</span>
+      <a class="foot-back" href="../index.html" title="Índice de proyectos" aria-label="Índice de proyectos"><img src="../index/links/webicont.svg" alt="Índice de proyectos"></a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

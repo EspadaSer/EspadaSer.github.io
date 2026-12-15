@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excel tool · Transmission cables · Sergio Espada</title>
+<meta name="description" content="Structure, formulas and scope of the Excel tool for cable cross-section and route distance in transmission grids.">
+<meta name="theme-color" content="#0b1020">
+<link rel="stylesheet" href="../../2014/assets/style.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <img src="../../2014/images/torre-transporte-logo.svg" alt="">
+      </div>
+      <a href="red-transporte.html">Cables · Transmission grids<small>Excel workbook guide</small></a>
+    </div>
+    <div class="head-actions">
+      <nav class="sub-nav" aria-label="Project pages">
+        <a href="red-transporte.html">Project</a>
+        <a href="red-transporte-excel.html" class="active" aria-current="page">Excel tool</a>
+      </nav>
+      <nav class="lang-switch" aria-label="Language">
+        <a href="../../2014/red-transporte-excel.html" lang="es" hreflang="es">ES</a>
+        <a href="red-transporte-excel.html" class="active" aria-current="page">EN</a>
+      </nav>
+      <span class="year-badge" aria-label="Portfolio year">2014</span>
+      <a class="back" href="../index.html" title="Projects index" aria-label="Projects index"><img src="../../index/links/webicont.svg" alt="Projects index"></a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card-box hero" aria-labelledby="titulo-excel">
+    <div>
+      <span class="eyebrow">Calculation workbook</span>
+      <h1 id="titulo-excel">The spreadsheet for <span>section and distance</span></h1>
+      <p class="lede">A five-sheet workbook with separated inputs, editable tables, traceable formulas, and a solved example. Compatible with Microsoft Excel and LibreOffice Calc.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="../../2014/assets/cables-red-transporte.xlsx" download>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>
+          Download Excel (.xlsx)
+        </a>
+        <a class="btn btn-ghost" href="red-transporte.html#calculator">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M6 15V9m5 6V4m5 11v-7"/></svg>
+          Try web calculator
+        </a>
+      </div>
+    </div>
+
+    <aside class="hero-card" aria-label="Workbook summary">
+      <h2>Workbook summary</h2>
+      <div class="stat"><strong>5</strong><span>Sheets</span></div>
+      <div class="stat"><strong>17</strong><span>Standard sections</span></div>
+      <div class="stat"><strong>2</strong><span>Materials (Cu / Al)</span></div>
+      <div class="stat"><strong>1</strong><span>Verified example</span></div>
+      <div class="stat"><strong style="color:var(--good)">COMPLIES</strong><span>Example verdict</span></div>
+      <p class="small muted" style="margin:12px 0 0">Test case: 66 kV, 45 MW, 14 km, aluminum at 90 °C, 400 mm².</p>
+    </aside>
+  </section>
+
+  <section class="card-box" id="contents" aria-labelledby="titulo-contenido">
+    <span class="section-kicker">File layout</span>
+    <div class="section-head">
+      <div>
+        <h2 id="titulo-contenido">What each sheet contains</h2>
+        <p>Deliberate separation between input cells, editable reference tables, route checks, and technical notes.</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Sheet</th><th>Contents</th><th>Inputs and calculations</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Entrada_Calculo</strong></td><td>Main panel: line data, criteria, results and verdict.</td><td>Yellow inputs; blue formulas; conditional verdict.</td></tr>
+          <tr><td><strong>Tablas</strong></td><td>Materials, standard sections, R20, k_CA, base ampacities and per-section evaluation.</td><td>Editable base values; 0/1 APTA column.</td></tr>
+          <tr><td><strong>Distancias</strong></td><td>L_max, margin, verdict and a distance sweep with chart.</td><td>Formulas linked to the selected section.</td></tr>
+          <tr><td><strong>Ejemplo</strong></td><td>66 kV, 45 MW and 14 km case with linked values and a check.</td><td>References to Entrada_Calculo and Distancias.</td></tr>
+          <tr><td><strong>Notas_Limitaciones</strong></td><td>Assumptions, model, references to review and exclusions.</td><td>Reference documentation without calculation.</td></tr>
+        </tbody>
+      </table>
+      <div class="table-note">The workbook contains no macros. Formulas use standard functions compatible with Excel and LibreOffice Calc.</div>
+    </div>
+  </section>
+
+  <section class="card-box" id="formulas" aria-labelledby="titulo-formulas">
+    <span class="section-kicker">Implemented equations</span>
+    <div class="section-head">
+      <div>
+        <h2 id="titulo-formulas">Key formulas</h2>
+        <p>Voltage drop uses lumped R and X; automatic sizing selects the first standard section meeting both drop and ampacity limits.</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Quantity</th><th>Formula</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Nominal current</td><td class="mono">I_n = P·1000 / (k_sis·U_n·cosφ·η)</td><td>k_sis = √3 for three-phase; 1 for single-/two-phase.</td></tr>
+          <tr><td>Effective resistivity</td><td class="mono">ρ_ef = ρ20·(1+α20·(T−20))·k_CA</td><td>ρ20 and α20 depend on selected material.</td></tr>
+          <tr><td>Maximum resistance</td><td class="mono">R_max = (ΔU_max/(b·I_n·L) − X·sinφ)/cosφ</td><td>b = √3 three-phase; 2 single-/two-phase.</td></tr>
+          <tr><td>Theoretical section</td><td class="mono">S_calc = 1000·ρ_ef / R_max</td><td>Continuous value before standardization.</td></tr>
+          <tr><td>Voltage drop</td><td class="mono">ΔU = b·I_n·L·(R_sel·cosφ + X·sinφ)</td><td>ΔU% = ΔU/(10·U_n).</td></tr>
+          <tr><td>Ampacity</td><td class="mono">I_adm = I_adm,base·k_corr</td><td>Base per material and section.</td></tr>
+          <tr><td>Maximum distance</td><td class="mono">L_max = ΔU_max / (b·I_n·(R_sel·cosφ + X·sinφ))</td><td>Limit length for the selected section.</td></tr>
+          <tr><td>Automatic selection</td><td class="mono">First section with ΔU% ≤ limit and I_adm ≥ I_n</td><td>Evaluated via APTA column when ampacity check is enabled.</td></tr>
+        </tbody>
+      </table>
+      <div class="table-note">All formulas use absolute references and unlocked input cells in <code>Entrada_Calculo</code> and <code>Tablas</code>.</div>
+    </div>
+  </section>
+
+  <section class="card-box" id="example" aria-labelledby="titulo-chequeo">
+    <span class="section-kicker">Cross-check</span>
+    <div class="section-head">
+      <div>
+        <h2 id="titulo-chequeo">Example and consistency check</h2>
+        <p>Reference-case results verifying consistency across sheets.</p>
+      </div>
+      <span class="pill accent">66 kV · 45 MW · 14 km</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Concept</th><th class="num">Value</th><th>Concept</th><th class="num">Value</th></tr></thead>
+        <tbody>
+          <tr><td>Nominal current I_n</td><td class="num">422.82 A</td><td>Theoretical section S_calc</td><td class="num">228.23 mm²</td></tr>
+          <tr><td>Effective resistivity ρ_ef</td><td class="num">0.037768 Ω·mm²/m</td><td>Selected section S_sel</td><td class="num">400 mm²</td></tr>
+          <tr><td>R_sel at 90 °C</td><td class="num">0.101742 Ω/km</td><td>Drop with 400 mm²</td><td class="num">2.059 %</td></tr>
+          <tr><td>Corrected ampacity</td><td class="num">478.4 A</td><td>Maximum length L_max</td><td class="num">20.39 km</td></tr>
+          <tr><td>Drop margin</td><td class="num">0.941 pp</td><td>Ampacity margin</td><td class="num">55.58 A</td></tr>
+          <tr><td>Overall verdict</td><td class="num" style="color:var(--good)">COMPLIES</td><td>Example check</td><td class="num" style="color:var(--good)">Consistent</td></tr>
+        </tbody>
+      </table>
+      <div class="table-note"><strong>Why not 240 mm²:</strong> it meets the drop (2.970 %), but corrected ampacity is 368 A &lt; 422.82 A. With 300 mm², ampacity is 414 A, still insufficient. 400 mm² provides 478.4 A and L_max = 20.39 km.</div>
+    </div>
+  </section>
+
+  <section class="card-box" id="notes" aria-labelledby="titulo-notas">
+    <span class="section-kicker">Usage and scope</span>
+    <div class="section-head">
+      <div>
+        <h2 id="titulo-notas">Open, review and limitations</h2>
+        <p>Editing guidance and physical boundaries of the simplified electrical model.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <ul>
+        <li><strong>Open:</strong> download <code>cables-red-transporte.xlsx</code> and open it in Excel or LibreOffice Calc. When changing inputs, confirm automatic workbook recalculation.</li>
+        <li><strong>Review:</strong> inputs are unlocked in <code>Entrada_Calculo</code>; base tables in <code>Tablas</code> and the distance sweep in <code>Distancias</code>.</li>
+        <li><strong>Model:</strong> short-line with lumped R and X, balanced load, and constant nominal voltage. It omits capacitive charging, Ferranti effect, sheath losses, short-circuit, and mechanical spans.</li>
+        <li><strong>Ampacity &amp; standards:</strong> base values are indicative for buried XLPE and must be verified against REBT/ITC-BT-19, RLAT/ITC-LAT 06/07, UNE-EN 60228, and IEC 60287 / UNE 211435.</li>
+      </ul>
+    </div>
+    <div class="note" style="margin-top:16px">This tool is a technical and educational aid; it does not replace official standards or a signed engineering calculation.</div>
+  </section>
+
+  <section class="card-box cta-banner" aria-label="Project navigation">
+    <div>
+      <h2>Prefer to test the calculation directly in the browser?</h2>
+      <p>The main project page includes an interactive calculator synchronized with these same equations.</p>
+    </div>
+    <a class="btn-back" href="red-transporte.html#calculator">Open calculator</a>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-inner">
+      <span>Transmission cables @ 2014</span>
+      <a class="foot-back" href="../index.html" title="Projects index" aria-label="Projects index"><img src="../../index/links/webicont.svg" alt="Projects index"></a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -48,6 +48,28 @@ const PROJECTS = [
     color: "#7dd3fc"
   },
   {
+    title: "Dimensionador Térmico de Strings FV (1000 V / 1500 V)",
+    year: 2020,
+    category: "Fotovoltaica",
+    scope: "Profesional",
+    description: "Calcula Voc en frío y Vmp en caliente según coeficientes térmicos para acotar el rango seguro de módulos en serie dentro de la ventana MPPT y Vmax.",
+    icon: "sun",
+    tags: ["1000/1500 Vdc", "Seguridad FV", "MPPT"],
+    link: "2020/dimensionado-strings-fv.html",
+    color: "#f59e0b"
+  },
+  {
+    title: "Analizador de Consumo Horario y Autoconsumo FV",
+    year: 2019,
+    category: "Energía & Datos",
+    scope: "Personal",
+    description: "Estudio horario aplicado a curvas eléctricas CSV (24h/8760h): compara autoconsumo, excedentes, efecto de batería y ahorro anual estimado.",
+    icon: "sun",
+    tags: ["Autoconsumo FV", "CSV horario", "Excel / Power BI"],
+    link: "2019/autoconsumo-horario.html",
+    color: "#fbbf24"
+  },
+  {
     title: "Contract Management CSP (110 MW)",
     year: 2018,
     category: "Energía",

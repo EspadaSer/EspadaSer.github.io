@@ -36,6 +36,28 @@ const PROJECTS = [
     color: "#7dd3fc"
   },
   {
+    title: "PV String Thermal Sizing Tool (1000 V / 1500 V)",
+    year: 2020,
+    category: "Photovoltaics",
+    scope: "Professional",
+    description: "Computes cold Voc and hot Vmp from module thermal coefficients to size safe series string counts inside inverter MPPT and Vmax limits.",
+    icon: "sun",
+    tags: ["1000/1500 Vdc", "PV Safety", "MPPT"],
+    link: "2020/dimensionado-strings-fv.html",
+    color: "#f59e0b"
+  },
+  {
+    title: "Hourly Load & PV Self-Consumption Analyzer",
+    year: 2019,
+    category: "Energy & Data",
+    scope: "Personal",
+    description: "Hourly electricity demand CSV analysis (24h/8760h): compares self-consumption ratio, grid surplus, optional battery impact, and annual savings.",
+    icon: "sun",
+    tags: ["PV Self-Use", "Hourly CSV", "Excel / Power BI"],
+    link: "2019/autoconsumo-horario.html",
+    color: "#fbbf24"
+  },
+  {
     title: "CSP Contract Management (110 MW)",
     year: 2018,
     category: "Energy",

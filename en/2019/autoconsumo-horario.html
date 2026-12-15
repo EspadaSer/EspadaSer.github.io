@@ -1,0 +1,1331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hourly Load & PV Self-Consumption · Sergio Espada</title>
+<meta name="description" content="Hourly electricity load CSV parser and PV self-consumption balance simulator.">
+<style>
+:root {
+  --bg: #0b1020;
+  --surface: rgba(255, 255, 255, 0.045);
+  --surface-2: rgba(255, 255, 255, 0.075);
+  --border: rgba(255, 255, 255, 0.10);
+  --text: #e8ecf8;
+  --muted: #9aa4c0;
+  --accent: #6ea8fe;
+  --ok: #34d399;
+  --warn: #fbbf24;
+  --bad: #f472b6;
+  --danger: #f87171;
+  --radius: 14px;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Consolas, "Liberation Mono", monospace;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  line-height: 1.55;
+  font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+  background:
+    radial-gradient(900px 480px at 10% -12%, rgba(110, 168, 254, 0.16), transparent 62%),
+    radial-gradient(700px 460px at 92% -6%, rgba(52, 211, 153, 0.10), transparent 62%),
+    var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.wrap { width: min(1100px, 100% - 32px); margin: 0 auto; }
+
+/* --- Cabecera y pie exactos del portfolio --- */
+.site-head {
+  background: color-mix(in srgb, var(--accent) 7%, var(--bg));
+  border-bottom: 1px solid var(--border);
+  padding: 18px 0 15px;
+}
+.head-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
+.brand { display: flex; align-items: center; gap: 14px; }
+.brand a {
+  display: block;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+.brand small {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 6px;
+}
+.head-actions { display: flex; align-items: center; gap: 14px; margin-left: auto; flex-wrap: wrap; }
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px;
+  gap: 2px;
+}
+.lang-switch a {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  color: var(--muted);
+  padding: 4px 9px;
+  border-radius: 999px;
+  line-height: 1.2;
+  transition: color 0.18s, background 0.18s;
+}
+.lang-switch a:hover { color: var(--text); }
+.lang-switch a.active { background: var(--accent); color: #0b1020; }
+
+.back, .foot-back {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+  border-radius: 12px;
+  text-decoration: none;
+  transition: transform 0.18s, filter 0.18s;
+}
+.back:hover, .foot-back:hover { transform: translateY(-2px); filter: brightness(1.12); text-decoration: none; }
+.back img { width: 52px; height: 52px; display: block; }
+.foot-back img { width: 44px; height: 44px; display: block; }
+
+/* --- Cajas y rejilla --- */
+.layout {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: 18px;
+  padding: 20px 0 40px;
+  align-items: start;
+}
+@media (max-width: 880px) { .layout { grid-template-columns: 1fr; } }
+
+.intro, .nota { grid-column: 1 / -1; }
+.intro p { margin: 0; font-size: 0.95rem; line-height: 1.5; text-wrap: pretty; }
+.nota p { margin: 0; font-size: 0.78rem; color: var(--muted); text-wrap: pretty; }
+
+.panel, .card-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+.panel h2, .card-box h2 {
+  margin: 0 0 12px;
+  font-size: 0.78rem;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.results { display: grid; gap: 14px; min-width: 0; }
+.stack { display: flex; flex-direction: column; gap: 12px; }
+
+.field { display: flex; flex-direction: column; gap: 5px; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 520px) { .field-row { grid-template-columns: 1fr; } }
+
+.field label, .field-label {
+  font-size: 0.75rem;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+input[type="number"], input[type="text"], input[type="file"], select {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 7px 9px;
+  font: inherit;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+
+.seg-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.seg-btn {
+  flex: 1 1 auto;
+  border: 1px solid var(--border);
+  background: rgba(0, 0, 0, 0.22);
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 7px 10px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: 0.15s;
+}
+.seg-btn:hover { color: var(--text); border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+.seg-btn.active { background: var(--accent); border-color: var(--accent); color: #0b1020; }
+
+.quick { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip-btn {
+  font: inherit;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--border);
+  transition: 0.15s;
+}
+.chip-btn:hover { color: var(--text); border-color: var(--accent); }
+.chip-btn.active { color: #0b1020; background: var(--accent); border-color: var(--accent); }
+
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn {
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 9px;
+  padding: 7px 12px;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--border);
+  transition: 0.15s;
+}
+.btn:hover { background: rgba(255, 255, 255, 0.12); border-color: var(--accent); }
+.btn.primary { background: var(--accent); color: #0b1020; border-color: var(--accent); }
+.btn.primary:hover { filter: brightness(1.08); }
+
+/* --- Métricas KPI --- */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  gap: 10px;
+}
+.kpi {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 11px 13px;
+}
+.kpi-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.kpi-val {
+  font-family: var(--mono);
+  font-size: 1.24rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  margin-top: 2px;
+}
+.kpi-sub { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+
+/* --- Alertas --- */
+.alert {
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 0.86rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.alert.ok { border-color: color-mix(in srgb, var(--ok) 45%, transparent); background: color-mix(in srgb, var(--ok) 8%, transparent); }
+.alert.warn { border-color: color-mix(in srgb, var(--warn) 45%, transparent); background: color-mix(in srgb, var(--warn) 8%, transparent); }
+.alert.danger { border-color: color-mix(in srgb, var(--bad) 50%, transparent); background: color-mix(in srgb, var(--bad) 10%, transparent); }
+
+/* --- Gráficos SVG --- */
+.chart-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+}
+.chart-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.chart-head h3 { margin: 0; font-size: 0.86rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.76rem; color: var(--muted); }
+.legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.dot { width: 9px; height: 9px; border-radius: 3px; display: inline-block; }
+.chart-readout { min-height: 20px; font-family: var(--mono); font-size: 0.76rem; color: var(--muted); margin-top: 6px; }
+svg.chart-svg { width: 100%; height: auto; display: block; user-select: none; }
+
+/* --- Tablas y details --- */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.82rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: 7px 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { font-size: 0.68rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+tbody tr:last-child td { border-bottom: 0; }
+.mono { font-family: var(--mono); }
+
+details.box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 13px 16px;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+details.box summary { cursor: pointer; color: var(--text); font-weight: 600; }
+details.box[open] summary { margin-bottom: 10px; }
+details.box code { font-family: var(--mono); font-size: 0.76rem; background: rgba(255, 255, 255, 0.06); padding: 1px 5px; border-radius: 5px; }
+
+.learn-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.learn-card { background: rgba(0, 0, 0, 0.18); border: 1px solid var(--border); border-radius: 10px; padding: 11px; }
+.learn-card h4 { margin: 0 0 5px; font-size: 0.84rem; color: var(--text); }
+.learn-card p { margin: 0; color: var(--muted); font-size: 0.8rem; }
+
+/* --- Footer exacto del portfolio --- */
+.site-foot {
+  border-top: 1px solid var(--border);
+  padding: 18px 0 30px;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+.foot-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  justify-content: space-between;
+  align-items: center;
+}
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+@media print {
+  body { background: #fff; color: #111; }
+  .site-head { background: #fff; border-color: #ccc; }
+  .brand a { color: #111; }
+  .brand small { color: #444; }
+  .panel, .site-foot, .back, .btn-row { display: none !important; }
+  .layout { display: block; }
+  .card-box, .kpi, .chart-box { background: #fff; border-color: #ccc; break-inside: avoid; }
+}
+
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <div class="brand">
+      <a href="autoconsumo-horario.html">Self-Consumption Analyzer<small>Hourly load · Solar balance & savings</small></a>
+    </div>
+    <div class="head-actions">
+      <nav class="lang-switch" aria-label="Language">
+        <a href="../../2019/autoconsumo-horario.html" lang="es" hreflang="es">ES</a>
+        <a href="autoconsumo-horario.html" class="active" aria-current="page">EN</a>
+      </nav>
+      <a class="back" href="../index.html" title="Projects index" aria-label="Projects index"><img src="../../index/links/webicont.svg" alt="Projects index"></a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap layout">
+  <section class="card-box intro">
+    <p>Analyze hourly electricity load CSVs (or synthetic reference profiles) against PV generation to estimate self-consumption ratio, solar coverage, battery storage effect, and annual savings. Runs 100% locally in your browser.</p>
+  </section>
+
+  
+  <section class="panel stack" aria-label="Simulation inputs">
+    <h2>Hourly Load Curve</h2>
+    <div class="quick" id="presetChips"></div>
+    <div class="field">
+      <label for="csvFileInput">Upload hourly CSV (24h or 8760h)</label>
+      <input id="csvFileInput" type="file" accept=".csv,.txt">
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn" id="btnSampleCsv">Download sample CSV</button>
+    </div>
+    <div id="sourceStatus" class="kpi-sub" aria-live="polite"></div>
+
+    <h2>PV Array &amp; Tariff</h2>
+
+    <div class="field">
+      <label for="pvKwpInput"><span>PV Peak Power (kWp)</span></label>
+      <div class="field-row">
+        <input id="pvKwpRange" type="range" min="0" max="20" step="0.5" value="3.5">
+        <input id="pvKwpInput" type="number" min="0" max="50" step="0.5" value="3.5">
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="field-label">Array orientation</span>
+      <div class="seg-row" id="orientationSeg">
+        <button type="button" class="seg-btn active" data-orient="south">South</button>
+        <button type="button" class="seg-btn" data-orient="east-west">East-West</button>
+        <button type="button" class="seg-btn" data-orient="east">East</button>
+        <button type="button" class="seg-btn" data-orient="west">West</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="yieldInput"><span>Net specific yield (kWh/kWp·yr)</span></label>
+      <div class="field-row">
+        <input id="yieldRange" type="range" min="900" max="2000" step="25" value="1550">
+        <input id="yieldInput" type="number" min="600" max="2400" step="25" value="1550">
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="battInput"><span>Battery storage (kWh usable)</span></label>
+      <div class="field-row">
+        <input id="battRange" type="range" min="0" max="15" step="1" value="0">
+        <input id="battInput" type="number" min="0" max="30" step="0.5" value="0">
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="importPriceInput">Import (€/kWh)</label>
+        <input id="importPriceInput" type="number" min="0" max="1" step="0.01" value="0.18">
+      </div>
+      <div class="field">
+        <label for="exportPriceInput">Surplus (€/kWh)</label>
+        <input id="exportPriceInput" type="number" min="0" max="1" step="0.01" value="0.06">
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="contractKwInput">Contracted kW</label>
+        <input id="contractKwInput" type="number" min="1.15" max="100" step="0.1" value="4.6">
+      </div>
+      <div class="field">
+        <label for="capexInput">Est. CAPEX (€/kWp)</label>
+        <input id="capexInput" type="number" min="300" max="4000" step="50" value="1250">
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="btn primary" id="btnExportCsv">Export 24h CSV</button>
+      <button type="button" class="btn" id="btnExportJson">JSON</button>
+      <button type="button" class="btn" id="btnPrint">Print</button>
+    </div>
+  </section>
+
+  <section class="results" aria-live="polite" aria-label="Results">
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">Self-Consumption</div>
+        <div class="kpi-val" id="kpiSelfCons">—</div>
+        <div class="kpi-sub" id="kpiSelfConsSub">—</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Solar Coverage</div>
+        <div class="kpi-val" id="kpiCoverage">—</div>
+        <div class="kpi-sub" id="kpiCoverageSub">—</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Est. Annual Savings</div>
+        <div class="kpi-val" id="kpiSavings">—</div>
+        <div class="kpi-sub" id="kpiSavingsSub">—</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Simple Payback</div>
+        <div class="kpi-val" id="kpiPayback">—</div>
+        <div class="kpi-sub" id="kpiPaybackSub">—</div>
+      </div>
+    </div>
+
+    <div id="diagAlert" class="alert ok"></div>
+
+    <div class="chart-box">
+      <div class="chart-head">
+        <h3>24h Hourly Balance (kWh)</h3>
+        <div class="legend">
+          <span class="legend-item"><i class="dot" style="background:#38bdf8"></i>Load</span>
+          <span class="legend-item"><i class="dot" style="background:#f59e0b"></i>PV curve</span>
+          <span class="legend-item"><i class="dot" style="background:#34d399"></i>Self-used</span>
+          <span class="legend-item"><i class="dot" style="background:#fbbf24"></i>Surplus</span>
+        </div>
+      </div>
+      <svg id="chartSvg" class="chart-svg" viewBox="0 0 760 290" role="img" aria-label="Hourly balance chart"></svg>
+      <div id="chartReadout" class="chart-readout"></div>
+    </div>
+
+    <details class="box">
+      <summary>24-hour energy table (kWh)</summary>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Hour</th>
+              <th>Load</th>
+              <th>PV</th>
+              <th>Self-Use</th>
+              <th>Surplus</th>
+              <th>Grid</th>
+              <th>Batt SoC</th>
+            </tr>
+          </thead>
+          <tbody id="hourlyTableBody"></tbody>
+        </table>
+      </div>
+    </details>
+
+    <details class="box">
+      <summary>How it is calculated</summary>
+      <div class="learn-grid">
+        <div class="learn-card">
+          <h4>1. Hourly CSV matching</h4>
+          <p>Monthly averages hide daytime mismatches. Parsing 1..24 hourly CSVs and matching them hour by hour against PV irradiance separates true self-consumption from grid export.</p>
+        </div>
+        <div class="learn-card">
+          <h4>2. Orientation &amp; battery</h4>
+          <p>East-West arrays trade ~13% annual yield for wider morning/afternoon coverage; battery storage shifts midday surplus to evening load (~90% round-trip efficiency).</p>
+        </div>
+        <div class="learn-card">
+          <h4>3. Surplus credit cap</h4>
+          <p>Annual export credit is capped against the imported variable energy cost to keep payback estimates conservative.</p>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <section class="card-box nota">
+    <p>Web layout generated with AI assistance; logic and study framework reflect my 2019–2020 self-training in Excel 2019, Power BI/DAX, Python, and hourly electricity load analysis. Default profiles are synthetic reference curves.</p>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-inner">
+      <span>Hourly Self-Consumption Analyzer @ 2019</span>
+      <a class="foot-back" href="../index.html" title="Projects index" aria-label="Projects index"><img src="../../index/links/webicont.svg" alt="Projects index"></a>
+    </div>
+  </div>
+</footer>
+
+<script>window.__LANG__ = "en";</script>
+<script>
+/**
+ * Motor de cálculo horario de consumo eléctrico y autoconsumo fotovoltaico.
+ * Diseñado como módulo puro UMD (sin dependencias externas) para ejecutarse
+ * tanto en navegador (file:// o GitHub Pages) como en tests automatizados.
+ */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) {
+    module.exports = factory();
+  } else {
+    root.AutoconsumoEngine = factory();
+  }
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  const PRESETS = {
+    'vivienda-estandar': {
+      id: 'vivienda-estandar',
+      es: 'Vivienda estándar (~10,5 kWh/día)',
+      en: 'Standard home (~10.5 kWh/day)',
+      noteEs: 'Perfil sintético de referencia: pico de desayuno y pico nocturno.',
+      noteEn: 'Synthetic reference profile: morning breakfast and evening peaks.',
+      // 24 horas (00h..23h) en kWh/h
+      hours: [
+        0.22, 0.19, 0.18, 0.17, 0.18, 0.21,
+        0.34, 0.58, 0.65, 0.46, 0.39, 0.38,
+        0.44, 0.56, 0.62, 0.48, 0.41, 0.45,
+        0.58, 0.78, 0.94, 0.89, 0.56, 0.34
+      ]
+    },
+    'teletrabajo-hibrido': {
+      id: 'teletrabajo-hibrido',
+      es: 'Teletrabajo / uso diurno (~13,2 kWh/día)',
+      en: 'Remote work / daytime use (~13.2 kWh/day)',
+      noteEs: 'Perfil sintético de referencia: consumo sostenido en horas centrales.',
+      noteEn: 'Synthetic reference profile: steady midday demand.',
+      hours: [
+        0.24, 0.20, 0.19, 0.18, 0.19, 0.23,
+        0.38, 0.62, 0.78, 0.74, 0.71, 0.69,
+        0.74, 0.85, 0.82, 0.68, 0.63, 0.59,
+        0.66, 0.77, 0.84, 0.76, 0.51, 0.30
+      ]
+    },
+    'oficina-pyme': {
+      id: 'oficina-pyme',
+      es: 'Oficina o taller PYME (~38,0 kWh/día)',
+      en: 'Small office / workshop (~38.0 kWh/day)',
+      noteEs: 'Perfil sintético de referencia: horario comercial 08:00–19:00.',
+      noteEn: 'Synthetic reference profile: daytime business hours 08:00–19:00.',
+      hours: [
+        0.42, 0.40, 0.38, 0.38, 0.40, 0.48,
+        0.75, 1.45, 2.55, 3.15, 3.40, 3.55,
+        3.45, 3.10, 2.85, 2.95, 2.80, 2.35,
+        1.55, 0.82, 0.52, 0.45, 0.42, 0.40
+      ]
+    },
+    'climatizacion-intensiva': {
+      id: 'climatizacion-intensiva',
+      es: 'Vivienda con bomba de calor / clima (~21,5 kWh/día)',
+      en: 'Home with heat pump / HVAC (~21.5 kWh/day)',
+      noteEs: 'Perfil sintético de referencia: fuerte demanda térmica en tarde.',
+      noteEn: 'Synthetic reference profile: high afternoon thermal load.',
+      hours: [
+        0.45, 0.42, 0.40, 0.39, 0.41, 0.52,
+        0.78, 1.05, 0.98, 0.86, 0.88, 1.02,
+        1.25, 1.48, 1.62, 1.54, 1.38, 1.24,
+        1.15, 1.12, 1.04, 0.84, 0.62, 0.48
+      ]
+    }
+  };
+
+  const ORIENTATION_CONFIG = {
+    south: { factor: 1.0, centerHour: 13.3, width: 3.1, es: 'Sur (óptima)', en: 'South (optimal)' },
+    'east-west': { factor: 0.87, centerHour: 13.3, width: 3.85, es: 'Este-Oeste (doble vertiente)', en: 'East-West (split roof)' },
+    east: { factor: 0.85, centerHour: 11.7, width: 3.1, es: 'Este (mañana)', en: 'East (morning)' },
+    west: { factor: 0.85, centerHour: 14.9, width: 3.1, es: 'Oeste (tarde)', en: 'West (afternoon)' }
+  };
+
+  /**
+   * Parsea números en formato español ("1.234,56" / "0,45") o inglés ("1,234.56" / "0.45").
+   */
+  function toNumber(raw) {
+    if (typeof raw === 'number') return Number.isFinite(raw) ? raw : NaN;
+    if (raw == null) return NaN;
+    let s = String(raw).trim().replace(/\s+/g, '');
+    if (!s) return NaN;
+    const hasComma = s.includes(',');
+    const hasDot = s.includes('.');
+    if (hasComma && hasDot) {
+      if (s.lastIndexOf(',') > s.lastIndexOf('.')) {
+        s = s.replace(/\./g, '').replace(',', '.');
+      } else {
+        s = s.replace(/,/g, '');
+      }
+    } else if (hasComma) {
+      const parts = s.split(',');
+      if (parts.length === 2 && parts[1].length <= 4) {
+        s = s.replace(',', '.');
+      } else if (parts.length > 2) {
+        s = s.replace(/,/g, '');
+      } else {
+        s = s.replace(',', '.');
+      }
+    }
+    const n = Number(s);
+    return Number.isFinite(n) ? n : NaN;
+  }
+
+  /**
+   * Normaliza un valor de hora ("0", "1..24", "13:00", "2019-06-15 14:00") al rango 0..23.
+   */
+  function extractHour(token, fallbackIndex) {
+    const s = String(token || '').trim();
+    const timeMatch = s.match(/(?:^|[\sT])(\d{1,2}):\d{2}/);
+    if (timeMatch) {
+      const h = Number(timeMatch[1]);
+      if (h >= 0 && h <= 23) return h;
+      if (h === 24) return 23;
+    }
+    const pureInt = toNumber(s);
+    if (Number.isInteger(pureInt)) {
+      if (pureInt >= 0 && pureInt <= 23) return pureInt;
+      if (pureInt === 24) return 23;
+    }
+    return fallbackIndex % 24;
+  }
+
+  /**
+   * Detecta si las horas de una serie van de 1..24 (formato distribuidora española) y las desplaza a 0..23.
+   */
+  function normalizeHourConvention(entries) {
+    if (!entries.length) return entries;
+    const rawHours = entries.map((e) => e.rawHour).filter((h) => Number.isInteger(h));
+    const has24 = rawHours.includes(24);
+    const has0 = rawHours.includes(0);
+    if (has24 && !has0) {
+      return entries.map((e) => ({
+        ...e,
+        hour: Number.isInteger(e.rawHour) && e.rawHour >= 1 && e.rawHour <= 24 ? e.rawHour - 1 : e.hour
+      }));
+    }
+    return entries;
+  }
+
+  /**
+   * Parsea un CSV/TSV horario (24 filas para un día tipo o N días / 8760 horas).
+   */
+  function parseHourlyCsv(text) {
+    const clean = String(text || '').replace(/^\uFEFF/, '').trim();
+    if (!clean) {
+      throw new Error('CSV vacío');
+    }
+    const lines = clean.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+    if (!lines.length) {
+      throw new Error('CSV sin filas válidas');
+    }
+
+    const first = lines[0];
+    const sep = first.includes(';') ? ';' : first.includes('\t') ? '\t' : ',';
+    const parsedEntries = [];
+    const warnings = [];
+
+    for (let i = 0; i < lines.length; i++) {
+      const cols = lines[i].split(sep).map((c) => c.trim().replace(/^"|"$/g, ''));
+      if (!cols.length) continue;
+
+      // Saltar cabecera si ninguna de las últimas columnas es numérica
+      const lastVal = toNumber(cols[cols.length - 1]);
+      if (i === 0 && !Number.isFinite(lastVal)) {
+        continue;
+      }
+
+      let kwh = NaN;
+      let rawHour = NaN;
+      let hour = parsedEntries.length % 24;
+      let dateLabel = '';
+
+      if (cols.length === 1) {
+        kwh = toNumber(cols[0]);
+      } else if (cols.length === 2) {
+        const c0 = cols[0];
+        const c1 = toNumber(cols[1]);
+        kwh = c1;
+        const intCandidate = Number(c0);
+        if (Number.isInteger(intCandidate) && intCandidate >= 0 && intCandidate <= 24) {
+          rawHour = intCandidate;
+        }
+        hour = extractHour(c0, parsedEntries.length);
+        dateLabel = c0;
+      } else {
+        // Buscar la última columna numérica válida como consumo (compatible con CUPS;Fecha;Hora;Consumo_kWh)
+        for (let c = cols.length - 1; c >= 1; c--) {
+          const candidate = toNumber(cols[c]);
+          if (Number.isFinite(candidate)) {
+            kwh = candidate;
+            // La columna anterior o la primera con ":"/entero 0..24 suele ser la hora
+            const hCol = cols[c - 1];
+            const intCandidate = Number(hCol);
+            if (Number.isInteger(intCandidate) && intCandidate >= 0 && intCandidate <= 24) {
+              rawHour = intCandidate;
+            }
+            hour = extractHour(hCol, parsedEntries.length);
+            dateLabel = cols.slice(0, c - 1).join(' ');
+            break;
+          }
+        }
+      }
+
+      if (!Number.isFinite(kwh) || kwh < 0) {
+        warnings.push(`Fila ${i + 1} ignorada (valor no válido)`);
+        continue;
+      }
+
+      parsedEntries.push({
+        index: parsedEntries.length,
+        dateLabel,
+        rawHour,
+        hour: Math.max(0, Math.min(23, hour)),
+        kwh
+      });
+    }
+
+    if (!parsedEntries.length) {
+      throw new Error('No se encontraron registros horarios de consumo válidos');
+    }
+
+    const normalized = normalizeHourConvention(parsedEntries);
+    const buckets = Array.from({ length: 24 }, () => ({ sum: 0, count: 0 }));
+    for (const row of normalized) {
+      buckets[row.hour].sum += row.kwh;
+      buckets[row.hour].count += 1;
+    }
+
+    const averageDay24h = buckets.map((b) => (b.count > 0 ? b.sum / b.count : 0));
+    const totalKwh = normalized.reduce((acc, r) => acc + r.kwh, 0);
+    const approxDays = Math.max(1, Math.round(normalized.length / 24));
+    const mode = normalized.length >= 8700 ? 'annual' : normalized.length > 24 ? 'multi-day' : '24h';
+
+    return {
+      rows: normalized,
+      averageDay24h,
+      totalUploadedKwh: totalKwh,
+      rowCount: normalized.length,
+      daysDetected: approxDays,
+      mode,
+      warnings
+    };
+  }
+
+  /**
+   * Devuelve una copia de los 24 valores horarios (kWh) para un preset dado.
+   */
+  function getPresetHours(presetId) {
+    const preset = PRESETS[presetId] || PRESETS['vivienda-estandar'];
+    return preset.hours.slice();
+  }
+
+  /**
+   * Calcula un perfil horario normalizado de generación solar (suma = 1.0 en 24h)
+   * usando una envolvente coseno/gaussiana acotada al rango diurno según orientación.
+   */
+  function buildNormalizedSolarShape24h(orientation) {
+    const cfg = ORIENTATION_CONFIG[orientation] || ORIENTATION_CONFIG.south;
+    const raw = new Array(24).fill(0);
+    for (let h = 0; h < 24; h++) {
+      const solarHour = h + 0.5;
+      const dist = (solarHour - cfg.centerHour) / cfg.width;
+      // Ventana solar entre ~06:30 y ~20:30 aprox.
+      const val = Math.exp(-0.5 * dist * dist * 1.65);
+      raw[h] = solarHour >= 6 && solarHour <= 21 && val > 0.015 ? val : 0;
+    }
+    const sum = raw.reduce((a, b) => a + b, 0);
+    return sum > 0 ? raw.map((v) => v / sum) : raw;
+  }
+
+  /**
+   * Simula el balance energético horario (24h tipo + extrapolación anual) y económico.
+   */
+  function simulateSelfConsumption(params) {
+    const p = params || {};
+    const loadInput = Array.isArray(p.hourlyLoad24h) && p.hourlyLoad24h.length === 24
+      ? p.hourlyLoad24h.map((v) => Math.max(0, toNumber(v) || 0))
+      : getPresetHours('vivienda-estandar');
+
+    const pvPeakKwp = Math.max(0, toNumber(p.pvPeakKwp) || 0);
+    const specificYield = Math.max(600, Math.min(2400, toNumber(p.specificYield) || 1550));
+    const orientation = ORIENTATION_CONFIG[p.orientation] ? p.orientation : 'south';
+    const orientCfg = ORIENTATION_CONFIG[orientation];
+    const batteryKwh = Math.max(0, toNumber(p.batteryKwh) || 0);
+    const batteryEfficiency = 0.90;
+    const importPrice = Math.max(0, toNumber(p.importPriceEurKwh) ?? 0.18);
+    const exportPrice = Math.max(0, toNumber(p.exportPriceEurKwh) ?? 0.06);
+    const contractedKw = Math.max(1.15, toNumber(p.contractedKw) || 4.6);
+    const capexPerKwp = Math.max(0, toNumber(p.capexPerKwp) ?? 1250);
+    const batteryCapexPerKwh = 450;
+
+    // Producción diaria media equivalente (kWh/día) = kWp * rendimiento específico (Sur) * factor orientación / 365
+    const annualPvKwh = pvPeakKwp * specificYield * orientCfg.factor;
+    const dailyPvKwh = annualPvKwh / 365;
+    const shape = buildNormalizedSolarShape24h(orientation);
+
+    // Primera pasada sin batería para medir energía solar y déficit horario
+    let socKwh = 0;
+    const hourly24 = [];
+
+    // Para representar estado estacionario diario de batería, hacemos 2 pasadas de 24h
+    for (let pass = 0; pass < 2; pass++) {
+      if (pass === 1) hourly24.length = 0;
+      for (let h = 0; h < 24; h++) {
+        const loadKwh = loadInput[h];
+        const pvKwh = dailyPvKwh * shape[h];
+        const directSelfKwh = Math.min(loadKwh, pvKwh);
+        let surplusAfterDirect = Math.max(0, pvKwh - loadKwh);
+        let deficitAfterDirect = Math.max(0, loadKwh - pvKwh);
+
+        let batteryChargeKwh = 0;
+        let batteryDischargeKwh = 0;
+
+        if (batteryKwh > 0) {
+          if (surplusAfterDirect > 0 && socKwh < batteryKwh) {
+            const room = (batteryKwh - socKwh) / Math.sqrt(batteryEfficiency);
+            batteryChargeKwh = Math.min(surplusAfterDirect, room);
+            socKwh += batteryChargeKwh * Math.sqrt(batteryEfficiency);
+            surplusAfterDirect -= batteryChargeKwh;
+          }
+          if (deficitAfterDirect > 0 && socKwh > 0) {
+            const availableOut = socKwh * Math.sqrt(batteryEfficiency);
+            batteryDischargeKwh = Math.min(deficitAfterDirect, availableOut);
+            socKwh -= batteryDischargeKwh / Math.sqrt(batteryEfficiency);
+            deficitAfterDirect -= batteryDischargeKwh;
+          }
+        }
+
+        const selfConsumedKwh = directSelfKwh + batteryDischargeKwh;
+        const surplusKwh = surplusAfterDirect;
+        const gridImportKwh = deficitAfterDirect;
+
+        if (pass === 1) {
+          hourly24.push({
+            hour: h,
+            loadKwh,
+            pvKwh,
+            directSelfKwh,
+            batteryChargeKwh,
+            batteryDischargeKwh,
+            selfConsumedKwh,
+            surplusKwh,
+            gridImportKwh,
+            socEndKwh: socKwh
+          });
+        }
+      }
+    }
+
+    const daily = hourly24.reduce(
+      (acc, r) => {
+        acc.loadKwh += r.loadKwh;
+        acc.pvKwh += r.pvKwh;
+        acc.directSelfKwh += r.directSelfKwh;
+        acc.batteryDischargeKwh += r.batteryDischargeKwh;
+        acc.selfConsumedKwh += r.selfConsumedKwh;
+        acc.surplusKwh += r.surplusKwh;
+        acc.gridImportKwh += r.gridImportKwh;
+        return acc;
+      },
+      {
+        loadKwh: 0,
+        pvKwh: 0,
+        directSelfKwh: 0,
+        batteryDischargeKwh: 0,
+        selfConsumedKwh: 0,
+        surplusKwh: 0,
+        gridImportKwh: 0
+      }
+    );
+
+    const annual = {
+      loadKwh: daily.loadKwh * 365,
+      pvKwh: daily.pvKwh * 365,
+      selfConsumedKwh: daily.selfConsumedKwh * 365,
+      surplusKwh: daily.surplusKwh * 365,
+      gridImportKwh: daily.gridImportKwh * 365
+    };
+
+    const selfConsumptionRatioPct = daily.pvKwh > 0 ? (daily.selfConsumedKwh / daily.pvKwh) * 100 : 0;
+    const selfSufficiencyPct = daily.loadKwh > 0 ? (daily.selfConsumedKwh / daily.loadKwh) * 100 : 0;
+
+    // Económico (compensación simplificada limitada mensualmente al término variable de red importada)
+    const billBeforeEur = annual.loadKwh * importPrice;
+    const annualDirectSavingsEur = annual.selfConsumedKwh * importPrice;
+    const rawGridBillAfterEur = annual.gridImportKwh * importPrice;
+    const rawSurplusCreditEur = annual.surplusKwh * exportPrice;
+    const annualSurplusCreditEur = Math.min(rawGridBillAfterEur, rawSurplusCreditEur);
+    const billAfterEur = Math.max(0, rawGridBillAfterEur - annualSurplusCreditEur);
+    const annualTotalSavingsEur = billBeforeEur - billAfterEur;
+
+    const estimatedCapexEur = pvPeakKwp * capexPerKwp + batteryKwh * batteryCapexPerKwh;
+    const simplePaybackYears = annualTotalSavingsEur > 0 ? estimatedCapexEur / annualTotalSavingsEur : Infinity;
+
+    const peakHourlyLoadKw = Math.max(...hourly24.map((r) => r.loadKwh));
+    const avgHourlyLoadKw = daily.loadKwh / 24;
+    const loadFactorPct = peakHourlyLoadKw > 0 ? (avgHourlyLoadKw / peakHourlyLoadKw) * 100 : 0;
+    // Margen práctico ~1.35x sobre potencia media horaria máxima como orientación básica
+    const suggestedContractKw = Number(Math.max(2.3, peakHourlyLoadKw * 1.35).toFixed(2));
+
+    let diagnosisCode = 'balanced';
+    if (pvPeakKwp === 0) {
+      diagnosisCode = 'no-pv';
+    } else if (selfConsumptionRatioPct < 35) {
+      diagnosisCode = 'oversized-pv';
+    } else if (selfSufficiencyPct < 25) {
+      diagnosisCode = 'undersized-pv';
+    } else if (selfConsumptionRatioPct >= 65 && selfSufficiencyPct >= 45) {
+      diagnosisCode = 'well-matched';
+    }
+
+    return {
+      params: {
+        pvPeakKwp,
+        specificYield,
+        orientation,
+        batteryKwh,
+        importPriceEurKwh: importPrice,
+        exportPriceEurKwh: exportPrice,
+        contractedKw,
+        capexPerKwp
+      },
+      hourly24,
+      daily,
+      annual,
+      kpis: {
+        selfConsumptionRatioPct,
+        selfSufficiencyPct,
+        billBeforeEur,
+        billAfterEur,
+        annualDirectSavingsEur,
+        annualSurplusCreditEur,
+        annualTotalSavingsEur,
+        estimatedCapexEur,
+        simplePaybackYears,
+        peakHourlyLoadKw,
+        avgHourlyLoadKw,
+        loadFactorPct,
+        suggestedContractKw,
+        contractOversized: contractedKw > suggestedContractKw * 1.35,
+        diagnosisCode
+      }
+    };
+  }
+
+  /**
+   * Genera una cadena CSV con el balance horario 24h de la simulación.
+   */
+  function exportSimulationCsv(sim, lang) {
+    const isEn = lang === 'en';
+    const header = isEn
+      ? 'Hour,Load_kWh,PV_kWh,SelfConsumed_kWh,Surplus_kWh,GridImport_kWh,BatterySoC_kWh'
+      : 'Hora,Consumo_kWh,Generacion_FV_kWh,Autoconsumo_kWh,Excedente_kWh,Importado_Red_kWh,SoC_Bateria_kWh';
+    const lines = [header];
+    for (const r of sim.hourly24) {
+      const hh = String(r.hour).padStart(2, '0') + ':00';
+      lines.push([
+        hh,
+        r.loadKwh.toFixed(3),
+        r.pvKwh.toFixed(3),
+        r.selfConsumedKwh.toFixed(3),
+        r.surplusKwh.toFixed(3),
+        r.gridImportKwh.toFixed(3),
+        r.socEndKwh.toFixed(3)
+      ].join(','));
+    }
+    return lines.join('\n');
+  }
+
+  return {
+    PRESETS,
+    ORIENTATION_CONFIG,
+    toNumber,
+    parseHourlyCsv,
+    getPresetHours,
+    buildNormalizedSolarShape24h,
+    simulateSelfConsumption,
+    exportSimulationCsv
+  };
+});
+
+</script>
+<script>
+(function () {
+  'use strict';
+  const E = window.AutoconsumoEngine;
+  const L = window.__LANG__ === 'en' ? 'en' : 'es';
+  const T = {
+    es: {
+      presetPrefix: 'Perfil cargado:',
+      csvLoaded: (n, days, mode) => `CSV cargado: ${n} registros (${days} día(s), modo ${mode}). Mostrando perfil horario medio 24 h.`,
+      csvError: (msg) => `Error al leer CSV: ${msg}`,
+      hoverHint: 'Pasa el cursor sobre cualquier hora del gráfico para inspeccionar el balance kWh.',
+      hoverHour: (r) => `${String(r.hour).padStart(2, '0')}:00–${String((r.hour + 1) % 24).padStart(2, '0')}:00 · Consumo: ${r.loadKwh.toFixed(2)} kWh · FV: ${r.pvKwh.toFixed(2)} kWh · Autoconsumo: ${r.selfConsumedKwh.toFixed(2)} kWh · Excedente: ${r.surplusKwh.toFixed(2)} kWh · Red: ${r.gridImportKwh.toFixed(2)} kWh`,
+      diag: {
+        'no-pv': ['ok', 'Sin potencia FV instalada (0 kWp)', 'Sube la potencia pico kWp para simular el impacto del autoconsumo sobre este perfil horario.'],
+        'well-matched': ['ok', 'Dimensionado muy equilibrado', 'Aprovechas más del 65 % de la energía solar producida directamente y cubres >45 % de tu consumo total.'],
+        'oversized-pv': ['warn', 'Instalación sobredimensionada para el consumo diurno', 'Gran parte de la energía generada se vierte como excedente (<35 % autoconsumo). Valora reducir kWp, desplazar cargas al mediodía o añadir batería.'],
+        'undersized-pv': ['warn', 'Cobertura solar limitada (<25 % del consumo)', 'Casi toda la generación FV se autoconsume al instante, por lo que queda margen para ampliar potencia pico si hay cubierta disponible.'],
+        'balanced': ['ok', 'Balance razonable entre autoconsumo y cobertura', 'El campo FV acompaña bien las horas centrales. Puedes ajustar orientación (Este-Oeste vs Sur) o batería para comparar sensibilidad.']
+      },
+      contractNote: (cur, sug, over) => over
+        ? `Tu potencia contratada (${cur.toFixed(1)} kW) supera ampliamente la referencia del pico medio horario (${sug.toFixed(2)} kW). Merece revisar picos reales de cuarto de hora antes de optimizar término fijo.`
+        : `Pico medio horario estimado: ${sug.toFixed(2)} kW de referencia frente a ${cur.toFixed(1)} kW contratados.`
+    },
+    en: {
+      presetPrefix: 'Loaded profile:',
+      csvLoaded: (n, days, mode) => `CSV loaded: ${n} rows (${days} day(s), ${mode} mode). Showing 24h average profile.`,
+      csvError: (msg) => `CSV read error: ${msg}`,
+      hoverHint: 'Hover over any hour bar to inspect the exact hourly kWh balance.',
+      hoverHour: (r) => `${String(r.hour).padStart(2, '0')}:00–${String((r.hour + 1) % 24).padStart(2, '0')} · Load: ${r.loadKwh.toFixed(2)} kWh · PV: ${r.pvKwh.toFixed(2)} kWh · Self-used: ${r.selfConsumedKwh.toFixed(2)} kWh · Surplus: ${r.surplusKwh.toFixed(2)} kWh · Grid: ${r.gridImportKwh.toFixed(2)} kWh`,
+      diag: {
+        'no-pv': ['ok', 'No PV capacity installed (0 kWp)', 'Increase peak kWp to simulate self-consumption against this hourly load curve.'],
+        'well-matched': ['ok', 'Well-balanced PV sizing', 'Over 65% of generated PV is consumed on-site while covering >45% of total electricity demand.'],
+        'oversized-pv': ['warn', 'PV array oversized for daytime demand', 'A large share of solar yield is exported (<35% self-consumption). Consider smaller kWp, load shifting, or battery storage.'],
+        'undersized-pv': ['warn', 'Limited solar coverage (<25% of load)', 'Almost all solar output is consumed immediately, leaving room for additional kWp if roof space allows.'],
+        'balanced': ['ok', 'Reasonable self-consumption vs coverage balance', 'PV output aligns well with daytime demand. Try comparing East-West vs South or battery storage sensitivity.']
+      },
+      contractNote: (cur, sug, over) => over
+        ? `Contracted power (${cur.toFixed(1)} kW) is notably above the hourly peak reference (${sug.toFixed(2)} kW). Worth checking 15-min maximeter peaks for fixed-charge optimization.`
+        : `Estimated hourly peak reference: ${sug.toFixed(2)} kW vs ${cur.toFixed(1)} kW contracted.`
+    }
+  }[L];
+
+  const state = {
+    presetId: 'vivienda-estandar',
+    hourlyLoad24h: E.getPresetHours('vivienda-estandar'),
+    sourceNote: '',
+    pvPeakKwp: 3.5,
+    orientation: 'south',
+    specificYield: 1550,
+    batteryKwh: 0,
+    importPriceEurKwh: 0.18,
+    exportPriceEurKwh: 0.06,
+    contractedKw: 4.6,
+    capexPerKwp: 1250,
+    lastSim: null
+  };
+
+  const $ = (id) => document.getElementById(id);
+
+  function fmtNum(n, dec) {
+    if (!Number.isFinite(n)) return '—';
+    return n.toLocaleString(L === 'en' ? 'en-US' : 'es-ES', {
+      minimumFractionDigits: dec,
+      maximumFractionDigits: dec
+    });
+  }
+
+  function renderPresetChips() {
+    const box = $('presetChips');
+    box.innerHTML = Object.values(E.PRESETS).map((p) => {
+      const active = p.id === state.presetId ? ' active' : '';
+      return `<button type="button" class="chip-btn${active}" data-preset="${p.id}">${p[L]}</button>`;
+    }).join('');
+    box.querySelectorAll('[data-preset]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.presetId = btn.dataset.preset;
+        state.hourlyLoad24h = E.getPresetHours(state.presetId);
+        const meta = E.PRESETS[state.presetId];
+        state.sourceNote = `${T.presetPrefix} ${meta[L]} — ${L === 'en' ? meta.noteEn : meta.noteEs}`;
+        renderPresetChips();
+        update();
+      });
+    });
+  }
+
+  function bindControl(rangeId, numId, key, transform) {
+    const r = $(rangeId);
+    const n = $(numId);
+    const apply = (val) => {
+      const v = transform ? transform(val) : Number(val);
+      if (!Number.isFinite(v)) return;
+      state[key] = v;
+      if (r && Number(r.value) !== v) r.value = String(v);
+      if (n && Number(n.value) !== v) n.value = String(v);
+      update();
+    };
+    if (r) r.addEventListener('input', () => apply(r.value));
+    if (n) n.addEventListener('input', () => apply(n.value));
+  }
+
+  function renderChart(sim) {
+    const svg = $('chartSvg');
+    const readout = $('chartReadout');
+    const W = 760, H = 290;
+    const pad = { top: 18, right: 16, bottom: 34, left: 46 };
+    const iw = W - pad.left - pad.right;
+    const ih = H - pad.top - pad.bottom;
+
+    const maxVal = Math.max(
+      1,
+      ...sim.hourly24.map((r) => Math.max(r.loadKwh, r.pvKwh, r.selfConsumedKwh + r.surplusKwh))
+    ) * 1.12;
+
+    const y = (v) => pad.top + ih - (v / maxVal) * ih;
+    const barSlot = iw / 24;
+    const barW = Math.max(8, barSlot * 0.66);
+
+    let grid = '';
+    const ticks = 4;
+    for (let i = 0; i <= ticks; i++) {
+      const val = (maxVal / ticks) * i;
+      const py = y(val);
+      grid += `<line x1="${pad.left}" y1="${py.toFixed(1)}" x2="${W - pad.right}" y2="${py.toFixed(1)}" stroke="#1e2a4a" stroke-dasharray="3 4"/>`;
+      grid += `<text x="${pad.left - 8}" y="${(py + 4).toFixed(1)}" text-anchor="end" fill="#94a3c4" font-size="11">${val.toFixed(1)}</text>`;
+    }
+
+    let bars = '';
+    let loadPts = [];
+    let pvPts = [];
+
+    sim.hourly24.forEach((r, i) => {
+      const xCenter = pad.left + (i + 0.5) * barSlot;
+      const xBar = xCenter - barW / 2;
+
+      // Barra inferior: autoconsumo (directo + batería)
+      const hSelf = Math.max(0, (r.selfConsumedKwh / maxVal) * ih);
+      const ySelf = y(r.selfConsumedKwh);
+      if (hSelf > 0.5) {
+        bars += `<rect x="${xBar.toFixed(1)}" y="${ySelf.toFixed(1)}" width="${barW.toFixed(1)}" height="${hSelf.toFixed(1)}" rx="2" fill="#34d399" fill-opacity="0.82"/>`;
+      }
+
+      // Barra superior apilada: excedente solar vertido
+      const yTopStack = y(r.selfConsumedKwh + r.surplusKwh);
+      const hSurplus = Math.max(0, ySelf - yTopStack);
+      if (hSurplus > 0.5) {
+        bars += `<rect x="${xBar.toFixed(1)}" y="${yTopStack.toFixed(1)}" width="${barW.toFixed(1)}" height="${hSurplus.toFixed(1)}" rx="2" fill="#fbbf24" fill-opacity="0.72"/>`;
+      }
+
+      loadPts.push(`${xCenter.toFixed(1)},${y(r.loadKwh).toFixed(1)}`);
+      pvPts.push(`${xCenter.toFixed(1)},${y(r.pvKwh).toFixed(1)}`);
+
+      if (i % 2 === 0) {
+        bars += `<text x="${xCenter.toFixed(1)}" y="${H - 10}" text-anchor="middle" fill="#94a3c4" font-size="11">${String(i).padStart(2, '0')}h</text>`;
+      }
+    });
+
+    const loadPath = `M ${loadPts.join(' L ')}`;
+    const pvPath = `M ${pvPts.join(' L ')}`;
+
+    svg.innerHTML = `
+      ${grid}
+      ${bars}
+      <path d="${pvPath}" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4 3" opacity="0.85"/>
+      <path d="${loadPath}" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+      <line id="crosshairLine" x1="-10" y1="${pad.top}" x2="-10" y2="${H - pad.bottom}" stroke="#e6ecfa" stroke-opacity="0.45" stroke-dasharray="2 2"/>
+      <rect id="chartHit" x="${pad.left}" y="${pad.top}" width="${iw}" height="${ih}" fill="transparent" style="cursor:crosshair"/>
+    `;
+
+    readout.textContent = T.hoverHint;
+    const hit = $('chartHit');
+    const cross = $('crosshairLine');
+    const onMove = (ev) => {
+      const rect = svg.getBoundingClientRect();
+      const clientX = ev.touches ? ev.touches[0].clientX : ev.clientX;
+      const svgX = ((clientX - rect.left) / rect.width) * W;
+      const idx = Math.max(0, Math.min(23, Math.floor((svgX - pad.left) / barSlot)));
+      const xCenter = pad.left + (idx + 0.5) * barSlot;
+      cross.setAttribute('x1', xCenter.toFixed(1));
+      cross.setAttribute('x2', xCenter.toFixed(1));
+      readout.textContent = T.hoverHour(sim.hourly24[idx]);
+    };
+    hit.addEventListener('mousemove', onMove);
+    hit.addEventListener('touchmove', onMove, { passive: true });
+    hit.addEventListener('mouseleave', () => {
+      cross.setAttribute('x1', '-10');
+      cross.setAttribute('x2', '-10');
+      readout.textContent = T.hoverHint;
+    });
+  }
+
+  function update() {
+    const sim = E.simulateSelfConsumption(state);
+    state.lastSim = sim;
+
+    $('sourceStatus').textContent = state.sourceNote;
+    $('kpiSelfCons').textContent = fmtNum(sim.kpis.selfConsumptionRatioPct, 1) + ' %';
+    $('kpiSelfConsSub').textContent = `${fmtNum(sim.annual.selfConsumedKwh, 0)} / ${fmtNum(sim.annual.pvKwh, 0)} kWh`;
+
+    $('kpiCoverage').textContent = fmtNum(sim.kpis.selfSufficiencyPct, 1) + ' %';
+    $('kpiCoverageSub').textContent = `${fmtNum(sim.annual.selfConsumedKwh, 0)} / ${fmtNum(sim.annual.loadKwh, 0)} kWh`;
+
+    $('kpiSavings').textContent = fmtNum(sim.kpis.annualTotalSavingsEur, 0) + ' €/año';
+    if (L === 'en') $('kpiSavings').textContent = fmtNum(sim.kpis.annualTotalSavingsEur, 0) + ' €/yr';
+    const pctSave = sim.kpis.billBeforeEur > 0 ? (sim.kpis.annualTotalSavingsEur / sim.kpis.billBeforeEur) * 100 : 0;
+    $('kpiSavingsSub').textContent = `${fmtNum(sim.kpis.billBeforeEur, 0)} € → ${fmtNum(sim.kpis.billAfterEur, 0)} € (-${fmtNum(pctSave, 0)} %)`;
+
+    $('kpiPayback').textContent = Number.isFinite(sim.kpis.simplePaybackYears)
+      ? fmtNum(sim.kpis.simplePaybackYears, 1) + (L === 'en' ? ' yrs' : ' años')
+      : '—';
+    $('kpiPaybackSub').textContent = `CAPEX est. ${fmtNum(sim.kpis.estimatedCapexEur, 0)} €`;
+
+    const [level, title, body] = T.diag[sim.kpis.diagnosisCode] || T.diag.balanced;
+    const alertBox = $('diagAlert');
+    alertBox.className = 'alert ' + level;
+    alertBox.innerHTML = `<strong>${title}</strong><span>${body}</span><span style="opacity:.88">${T.contractNote(state.contractedKw, sim.kpis.suggestedContractKw, sim.kpis.contractOversized)}</span>`;
+
+    $('hourlyTableBody').innerHTML = sim.hourly24.map((r) => `
+      <tr>
+        <td>${String(r.hour).padStart(2, '0')}:00</td>
+        <td>${fmtNum(r.loadKwh, 2)}</td>
+        <td>${fmtNum(r.pvKwh, 2)}</td>
+        <td>${fmtNum(r.selfConsumedKwh, 2)}</td>
+        <td>${fmtNum(r.surplusKwh, 2)}</td>
+        <td>${fmtNum(r.gridImportKwh, 2)}</td>
+        <td>${fmtNum(r.socEndKwh, 2)}</td>
+      </tr>
+    `).join('');
+
+    renderChart(sim);
+  }
+
+  function downloadFile(filename, content, mime) {
+    const blob = new Blob([content], { type: mime });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  }
+
+  function init() {
+    const meta = E.PRESETS[state.presetId];
+    state.sourceNote = `${T.presetPrefix} ${meta[L]} — ${L === 'en' ? meta.noteEn : meta.noteEs}`;
+    renderPresetChips();
+
+    bindControl('pvKwpRange', 'pvKwpInput', 'pvPeakKwp');
+    bindControl('yieldRange', 'yieldInput', 'specificYield');
+    bindControl('battRange', 'battInput', 'batteryKwh');
+    bindControl(null, 'importPriceInput', 'importPriceEurKwh');
+    bindControl(null, 'exportPriceInput', 'exportPriceEurKwh');
+    bindControl(null, 'contractKwInput', 'contractedKw');
+    bindControl(null, 'capexInput', 'capexPerKwp');
+
+    $('orientationSeg').querySelectorAll('[data-orient]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.orientation = btn.dataset.orient;
+        $('orientationSeg').querySelectorAll('[data-orient]').forEach((b) => b.classList.toggle('active', b === btn));
+        update();
+      });
+    });
+
+    $('csvFileInput').addEventListener('change', (ev) => {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = E.parseHourlyCsv(String(reader.result || ''));
+          state.presetId = '';
+          state.hourlyLoad24h = parsed.averageDay24h;
+          state.sourceNote = T.csvLoaded(parsed.rowCount, parsed.daysDetected, parsed.mode);
+          renderPresetChips();
+          update();
+        } catch (err) {
+          state.sourceNote = T.csvError(err.message || String(err));
+          $('sourceStatus').textContent = state.sourceNote;
+        }
+      };
+      reader.readAsText(file, 'utf-8');
+    });
+
+    $('btnSampleCsv').addEventListener('click', () => {
+      const hours = E.getPresetHours('teletrabajo-hibrido');
+      const lines = ['Fecha;Hora;Consumo_kWh'];
+      hours.forEach((v, idx) => {
+        lines.push(`2019-06-15;${idx + 1};${v.toFixed(3).replace('.', ',')}`);
+      });
+      downloadFile('consumo_horario_ejemplo_2019.csv', lines.join('\n'), 'text/csv;charset=utf-8');
+    });
+
+    $('btnExportCsv').addEventListener('click', () => {
+      if (!state.lastSim) return;
+      downloadFile('simulacion_autoconsumo_24h.csv', E.exportSimulationCsv(state.lastSim, L), 'text/csv;charset=utf-8');
+    });
+
+    $('btnExportJson').addEventListener('click', () => {
+      if (!state.lastSim) return;
+      downloadFile('simulacion_autoconsumo.json', JSON.stringify(state.lastSim, null, 2), 'application/json');
+    });
+
+    $('btnPrint').addEventListener('click', () => window.print());
+
+    update();
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+})();
+
+</script>
+</body>
+</html>

@@ -173,37 +173,15 @@ const PROJECTS = [
     color: "#34d399"
   },
   {
-    title: "Bingo de Multiplicaciones",
+    title: "Suite de Bingo Interactivo",
     year: 2025,
     category: "Educación",
     scope: "Personal",
-    description: "Bingo interactivo para practicar las tablas de multiplicar de forma divertida.",
+    description: "Menú unificado con tres utilidades: Bingo de Multiplicaciones, locutor por voz (Speaker) y generador de cartones de 90 bolas.",
     icon: "dice",
-    tags: ["Educación", "Interactivo"],
-    link: "personal/bingo100.html",
+    tags: ["Bingo", "Educación", "Interactivo"],
+    link: "personal/bingo.html",
     color: "#f472b6"
-  },
-  {
-    title: "Bingo Speaker",
-    year: 2025,
-    category: "Educación",
-    scope: "Personal",
-    description: "Complemento de voz que anuncia los números cantados durante el juego del bingo.",
-    icon: "volume",
-    tags: ["Voz", "Bingo"],
-    link: "personal/bingospeaker.html",
-    color: "#fb923c"
-  },
-  {
-    title: "Generador de Cartones",
-    year: 2025,
-    category: "Herramientas",
-    scope: "Personal",
-    description: "Genera cartones de bingo de 90 números listos para imprimir o compartir.",
-    icon: "cards",
-    tags: ["Bingo", "Generador"],
-    link: "personal/cartonbingo.html",
-    color: "#22d3ee"
   }
 ];
 

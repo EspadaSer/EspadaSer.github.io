@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Suite de Bingo · Sergio Espada</title>
+  <meta name="description" content="Menú unificado con acceso al Bingo de Multiplicaciones, Bingo Speaker y Generador de Cartones.">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      margin: 0;
+      padding: 20px;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+      color: #1f2937;
+    }
+    .top-bar {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto 24px;
+      display: grid;
+      grid-template-columns: 42px 1fr 42px;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255,255,255,0.22);
+      border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 999px;
+      padding: 8px 16px;
+      backdrop-filter: blur(6px);
+    }
+    .top-bar h1 {
+      grid-column: 2;
+      margin: 0;
+      font-size: clamp(1.1rem, 2.5vw, 1.45rem);
+      color: #fff;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.25);
+      text-align: center;
+    }
+    .top-bar .back {
+      grid-column: 3;
+      justify-self: end;
+      display: inline-flex;
+      align-items: center;
+      line-height: 0;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: transform 0.18s, filter 0.18s;
+    }
+    .top-bar .back:hover { transform: translateY(-2px); filter: brightness(1.12); }
+    .top-bar .back img { width: 42px; height: 42px; display: block; }
+
+    .wrap {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .lead {
+      text-align: center;
+      color: #fff;
+      font-size: 1.02rem;
+      font-weight: 500;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.2);
+      margin: 0 auto 24px;
+      max-width: 640px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    @media (max-width: 620px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: rgba(255,255,255,0.95);
+      border-radius: 18px;
+      padding: 24px 22px;
+      text-decoration: none;
+      color: #1f2937;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.14);
+      transition: transform 0.18s, box-shadow 0.18s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 34px rgba(0,0,0,0.2);
+    }
+    .emoji {
+      font-size: 2.2rem;
+      line-height: 1;
+    }
+    .card h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      color: #0f3a66;
+    }
+    .card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: #4b5563;
+      line-height: 1.45;
+      flex: 1;
+    }
+    .cta {
+      display: inline-block;
+      margin-top: 8px;
+      align-self: flex-start;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #4facfe, #00c6fb);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <h1>🎲 Suite de Bingo Interactivo</h1>
+    <a class="back" href="../index.html" title="Índice de proyectos" aria-label="Índice de proyectos">
+      <img src="../index/links/webicont.svg" alt="Índice de proyectos">
+    </a>
+  </header>
+
+  <main class="wrap">
+    <section class="grid" aria-label="Herramientas de bingo">
+      <a class="card" href="bingo100.html">
+        <span class="emoji" aria-hidden="true">✖️</span>
+        <h2>Bingo de Multiplicaciones</h2>
+        <p>Genera operaciones aleatorias de las tablas del 1 al 10 con modo automático y cartón interactivo de resultados del 1 al 100.</p>
+        <span class="cta">Abrir juego →</span>
+      </a>
+
+      <a class="card" href="bingospeaker.html">
+        <span class="emoji" aria-hidden="true">🔊</span>
+        <h2>Bingo Speaker</h2>
+        <p>Locutor automático por voz para partidas de 90 bolas con intervalo configurable y tablero visual de números cantados.</p>
+        <span class="cta">Abrir speaker →</span>
+      </a>
+
+      <a class="card" href="cartonbingo.html">
+        <span class="emoji" aria-hidden="true">🎟️</span>
+        <h2>Generador de Cartones</h2>
+        <p>Crea cartones válidos de 90 bolas listos para jugar desde el móvil o imprimir, con detección automática de línea y bingo.</p>
+        <span class="cta">Abrir cartón →</span>
+      </a>
+
+      <a class="card" href="https://palcole.es/" target="_blank" rel="noopener">
+        <span class="emoji" aria-hidden="true">🎒</span>
+        <h2>PalCole.es</h2>
+        <p>Accede a la web externa de PalCole con más recursos y juegos educativos.</p>
+        <span class="cta">Visitar palcole.es ↗</span>
+      </a>
+    </section>
+  </main>
+</body>
+</html>

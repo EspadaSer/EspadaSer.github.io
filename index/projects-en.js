@@ -161,37 +161,15 @@ const PROJECTS = [
     color: "#34d399"
   },
   {
-    title: "Multiplication Bingo",
+    title: "Interactive Bingo Suite (ES)",
     year: 2025,
     category: "Education",
     scope: "Personal",
-    description: "Interactive bingo game to practice multiplication tables in a fun way.",
+    description: "Unified menu linking three Spanish interactive tools: Multiplication Bingo, 90-ball Voice Speaker, and Bingo Card Generator.",
     icon: "dice",
-    tags: ["Education", "Interactive"],
-    link: "personal/bingo100.html",
+    tags: ["Bingo", "Education", "Interactive"],
+    link: "../personal/bingo.html",
     color: "#f472b6"
-  },
-  {
-    title: "Bingo Speaker",
-    year: 2025,
-    category: "Education",
-    scope: "Personal",
-    description: "Voice companion that announces called numbers during a 90-ball bingo game.",
-    icon: "volume",
-    tags: ["Speech", "Bingo"],
-    link: "personal/bingospeaker.html",
-    color: "#fb923c"
-  },
-  {
-    title: "Bingo Card Generator",
-    year: 2025,
-    category: "Tools",
-    scope: "Personal",
-    description: "Generates 90-ball bingo cards ready to play, print, or share.",
-    icon: "cards",
-    tags: ["Bingo", "Generator"],
-    link: "personal/cartonbingo.html",
-    color: "#22d3ee"
   }
 ];
 

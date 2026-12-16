@@ -261,33 +261,23 @@
     <priority>0.70</priority>
   </url>
   <url>
-    <loc>https://espadaser.github.io/personal/bingo100.html</loc>
-    <lastmod>2026-12-10T11:00:00Z</lastmod>
-    <priority>0.50</priority>
+    <loc>https://espadaser.github.io/personal/bingo.html</loc>
+    <lastmod>2026-12-16T10:06:00Z</lastmod>
+    <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://espadaser.github.io/en/personal/bingo100.html</loc>
-    <lastmod>2026-12-10T11:00:00Z</lastmod>
+    <loc>https://espadaser.github.io/personal/bingo100.html</loc>
+    <lastmod>2026-12-16T10:06:00Z</lastmod>
     <priority>0.50</priority>
   </url>
   <url>
     <loc>https://espadaser.github.io/personal/bingospeaker.html</loc>
-    <lastmod>2026-12-10T11:00:00Z</lastmod>
-    <priority>0.50</priority>
-  </url>
-  <url>
-    <loc>https://espadaser.github.io/en/personal/bingospeaker.html</loc>
-    <lastmod>2026-12-10T11:00:00Z</lastmod>
+    <lastmod>2026-12-16T10:06:00Z</lastmod>
     <priority>0.50</priority>
   </url>
   <url>
     <loc>https://espadaser.github.io/personal/cartonbingo.html</loc>
-    <lastmod>2026-12-10T11:00:00Z</lastmod>
-    <priority>0.50</priority>
-  </url>
-  <url>
-    <loc>https://espadaser.github.io/en/personal/cartonbingo.html</loc>
-    <lastmod>2026-12-10T11:00:00Z</lastmod>
+    <lastmod>2026-12-16T10:06:00Z</lastmod>
     <priority>0.50</priority>
   </url>
 </urlset>
